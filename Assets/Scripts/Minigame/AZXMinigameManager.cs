@@ -26,6 +26,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+#endif
 
 /// <summary>
 /// Controller for the AZX "make-10" minigame: owns the grid, timer, score,
@@ -65,7 +69,7 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
     public int basePointsPerTile = 100;
 
     [Tooltip("Combo step for the old-osu style multiplier: multiplier = 1 + combo / comboStep.")]
-    public int comboStep = 25;
+    public int comboStep = 3;
 
     // ---------------------------------------------------------------------
     //  Scene references
@@ -160,6 +164,23 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
         GenerateGrid();
     }
 
+    [ContextMenu("Regenerate Grid")]
+    private void RegenerateGridContextMenu()
+    {
+        GenerateGrid();
+    }
+
+    [ContextMenu("Clear Grid")]
+    private void ClearGridContextMenu()
+    {
+        DestroyAllGridChildren();
+        grid = null;
+#if UNITY_EDITOR
+        EditorUtility.SetDirty(this);
+        EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+    }
+
     /// <summary>
     /// "Give up" / shuffle: keeps the accumulated score but rolls a completely
     /// new board so the round can continue. The current combo resets (new board
@@ -210,8 +231,7 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
         }
 
         // Discard the previous board entirely.
-        foreach (Transform child in gridContainer)
-            Destroy(child.gameObject);
+        DestroyAllGridChildren();
 
         grid = new NumberTile[columns, rows];
         GridMetrics metrics = ComputeGridMetrics();
@@ -237,6 +257,23 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
                 grid[x, y] = tile;
             }
         }
+    }
+
+    private void DestroyAllGridChildren()
+    {
+        if (gridContainer == null) return;
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+        {
+            for (int i = gridContainer.childCount - 1; i >= 0; i--)
+                DestroyImmediate(gridContainer.GetChild(i).gameObject);
+            return;
+        }
+#endif
+
+        foreach (Transform child in gridContainer)
+            Destroy(child.gameObject);
     }
 
     /// <summary>Pre-computes the layout constants for the current grid settings.</summary>
@@ -433,20 +470,23 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
 
     /// <summary>
     /// A successful match. Old-osu style combo handling:
-    ///   * the current combo picks a multiplier (1 + combo / comboStep),
-    ///     evaluated BEFORE this hit, so an empty combo is base points only;
-    ///   * every cleared tile counts as one "note" and grows the combo.
+    ///   * combo counts completed MATCHES, +1 per match (NOT per tile);
+    ///   * the multiplier (1 + combo / comboStep) is derived from the UPDATED
+    ///     combo, so each comboStep consecutive matches raises the multiplier.
     /// </summary>
     private void ResolveMatch()
     {
-        int comboMultiplier = 1 + currentCombo / Mathf.Max(1, comboStep);
         int cleared = currentlySelectedTiles.Count;
 
         foreach (NumberTile tile in currentlySelectedTiles)
             tile.ClearTile();
 
+        // Combo grows by 1 per completed match.
+        AddCombo(1);
+
+        // Old-osu style multiplier based on the current combo.
+        int comboMultiplier = 1 + currentCombo / Mathf.Max(1, comboStep);
         AddScore(basePointsPerTile * cleared * comboMultiplier);
-        AddCombo(cleared);
 
         if (popupText != null) StartCoroutine(ShowPopup("NICE!", Color.green));
     }
