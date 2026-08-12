@@ -624,7 +624,7 @@ public class AZXMinigameManager : MonoBehaviour, IPointerDownHandler, IDragHandl
         if (force || currentCombo != lastRenderedCombo)
         {
             lastRenderedCombo = currentCombo;
-            comboText.text = currentCombo.ToString();
+            comboText.text = currentCombo.ToString()+" X";
         }
     }
 
