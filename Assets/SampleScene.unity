@@ -448,11 +448,13 @@ MonoBehaviour:
   y: 7
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1082291709}
   bgImage: {fileID: 18130762}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &18130762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -683,11 +685,13 @@ MonoBehaviour:
   y: 12
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 422271021}
   bgImage: {fileID: 40905642}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &40905642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -781,11 +785,13 @@ MonoBehaviour:
   y: 5
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 370396673}
   bgImage: {fileID: 45018466}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &45018466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1153,11 +1159,13 @@ MonoBehaviour:
   y: 3
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1390352860}
   bgImage: {fileID: 55036936}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &55036936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1388,11 +1396,13 @@ MonoBehaviour:
   y: 3
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1041274120}
   bgImage: {fileID: 59392296}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &59392296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1760,11 +1770,13 @@ MonoBehaviour:
   y: 9
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 87427633}
   bgImage: {fileID: 95423495}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &95423495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2070,11 +2082,13 @@ MonoBehaviour:
   y: 12
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1811210914}
   bgImage: {fileID: 115699721}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &115699721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2442,11 +2456,13 @@ MonoBehaviour:
   y: 5
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 134829526}
   bgImage: {fileID: 142633303}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &142633303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2540,11 +2556,13 @@ MonoBehaviour:
   y: 5
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1218881559}
   bgImage: {fileID: 153624168}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &153624168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3871,11 +3889,13 @@ MonoBehaviour:
   y: 9
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 7099713}
   bgImage: {fileID: 222240939}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &222240939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4106,11 +4126,13 @@ MonoBehaviour:
   y: 2
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1210836006}
   bgImage: {fileID: 303786402}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &303786402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4204,11 +4226,13 @@ MonoBehaviour:
   y: 5
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1728707462}
   bgImage: {fileID: 305669682}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &305669682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4302,11 +4326,13 @@ MonoBehaviour:
   y: 10
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1699212896}
   bgImage: {fileID: 311245223}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &311245223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4400,11 +4426,13 @@ MonoBehaviour:
   y: 10
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1757308659}
   bgImage: {fileID: 319107678}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &319107678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4635,11 +4663,13 @@ MonoBehaviour:
   y: 9
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1533638952}
   bgImage: {fileID: 323119248}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &323119248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4733,11 +4763,13 @@ MonoBehaviour:
   y: 1
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 619314654}
   bgImage: {fileID: 330193935}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &330193935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5217,11 +5249,13 @@ MonoBehaviour:
   y: 3
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1562464558}
   bgImage: {fileID: 346771331}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &346771331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5315,11 +5349,13 @@ MonoBehaviour:
   y: 10
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 2030456259}
   bgImage: {fileID: 348337060}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &348337060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5413,11 +5449,13 @@ MonoBehaviour:
   y: 9
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 48970941}
   bgImage: {fileID: 352776675}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &352776675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5511,11 +5549,13 @@ MonoBehaviour:
   y: 11
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1436337321}
   bgImage: {fileID: 353130023}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &353130023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5746,11 +5786,13 @@ MonoBehaviour:
   y: 1
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 189496545}
   bgImage: {fileID: 387812055}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &387812055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5981,11 +6023,13 @@ MonoBehaviour:
   y: 2
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 968152777}
   bgImage: {fileID: 395289811}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &395289811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6079,11 +6123,13 @@ MonoBehaviour:
   y: 12
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1186428942}
   bgImage: {fileID: 402683932}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &402683932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6314,11 +6360,13 @@ MonoBehaviour:
   y: 0
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1134224133}
   bgImage: {fileID: 418636188}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &418636188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6686,11 +6734,13 @@ MonoBehaviour:
   y: 4
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 520467363}
   bgImage: {fileID: 427361813}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &427361813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6784,11 +6834,13 @@ MonoBehaviour:
   y: 3
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1417009227}
   bgImage: {fileID: 451693067}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &451693067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7019,11 +7071,13 @@ MonoBehaviour:
   y: 5
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1217470201}
   bgImage: {fileID: 466309271}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &466309271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7305,11 +7359,13 @@ MonoBehaviour:
   y: 4
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1765745519}
   bgImage: {fileID: 495189346}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &495189346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7814,11 +7870,13 @@ MonoBehaviour:
   y: 8
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 407601400}
   bgImage: {fileID: 525471493}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &525471493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8597,11 +8655,13 @@ MonoBehaviour:
   y: 8
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 753570284}
   bgImage: {fileID: 600813933}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &600813933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8695,11 +8755,13 @@ MonoBehaviour:
   y: 7
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1730464733}
   bgImage: {fileID: 604413662}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &604413662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9288,11 +9350,13 @@ MonoBehaviour:
   y: 6
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 890443992}
   bgImage: {fileID: 641094652}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &641094652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9386,11 +9450,13 @@ MonoBehaviour:
   y: 0
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1016700652}
   bgImage: {fileID: 647650480}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &647650480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9621,11 +9687,13 @@ MonoBehaviour:
   y: 7
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 61991532}
   bgImage: {fileID: 658201543}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &658201543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9856,11 +9924,13 @@ MonoBehaviour:
   y: 11
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 181380964}
   bgImage: {fileID: 663192448}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &663192448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10044,11 +10114,13 @@ MonoBehaviour:
   y: 2
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1924979675}
   bgImage: {fileID: 679412486}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &679412486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10142,11 +10214,13 @@ MonoBehaviour:
   y: 4
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 2009833310}
   bgImage: {fileID: 696999065}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &696999065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10873,11 +10947,13 @@ MonoBehaviour:
   y: 9
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1523154466}
   bgImage: {fileID: 780615604}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &780615604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11108,11 +11184,13 @@ MonoBehaviour:
   y: 7
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 199092161}
   bgImage: {fileID: 838735156}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &838735156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11206,11 +11284,13 @@ MonoBehaviour:
   y: 7
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 425702186}
   bgImage: {fileID: 842708721}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &842708721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11441,11 +11521,13 @@ MonoBehaviour:
   y: 10
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 153733333}
   bgImage: {fileID: 844192766}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &844192766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11539,11 +11621,13 @@ MonoBehaviour:
   y: 0
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1387247920}
   bgImage: {fileID: 850214857}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &850214857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11637,11 +11721,13 @@ MonoBehaviour:
   y: 12
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 654451749}
   bgImage: {fileID: 880282590}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &880282590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11735,11 +11821,13 @@ MonoBehaviour:
   y: 8
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1030405895}
   bgImage: {fileID: 889539104}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &889539104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11970,11 +12058,13 @@ MonoBehaviour:
   y: 3
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 565053267}
   bgImage: {fileID: 894662868}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &894662868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12479,11 +12569,13 @@ MonoBehaviour:
   y: 9
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 136294545}
   bgImage: {fileID: 955126194}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &955126194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12577,11 +12669,13 @@ MonoBehaviour:
   y: 2
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1594584288}
   bgImage: {fileID: 958168771}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &958168771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12675,11 +12769,13 @@ MonoBehaviour:
   y: 11
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 585666291}
   bgImage: {fileID: 963607997}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &963607997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13217,11 +13313,13 @@ MonoBehaviour:
   y: 2
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1937378736}
   bgImage: {fileID: 988075474}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &988075474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13315,11 +13413,13 @@ MonoBehaviour:
   y: 6
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1585099285}
   bgImage: {fileID: 1005299711}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1005299711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14098,11 +14198,13 @@ MonoBehaviour:
   y: 12
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1810483840}
   bgImage: {fileID: 1059294570}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1059294570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14196,11 +14298,13 @@ MonoBehaviour:
   y: 7
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 661540016}
   bgImage: {fileID: 1074008942}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1074008942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14431,11 +14535,13 @@ MonoBehaviour:
   y: 4
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 742318570}
   bgImage: {fileID: 1081886490}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1081886490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14666,11 +14772,13 @@ MonoBehaviour:
   y: 5
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1263361379}
   bgImage: {fileID: 1082939288}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1082939288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14764,11 +14872,13 @@ MonoBehaviour:
   y: 0
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1181708209}
   bgImage: {fileID: 1092071893}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1092071893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15136,11 +15246,13 @@ MonoBehaviour:
   y: 7
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1045751931}
   bgImage: {fileID: 1137467663}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1137467663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15371,11 +15483,13 @@ MonoBehaviour:
   y: 4
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 916041934}
   bgImage: {fileID: 1157969256}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1157969256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15469,11 +15583,13 @@ MonoBehaviour:
   y: 10
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1900582748}
   bgImage: {fileID: 1160114329}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1160114329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15704,11 +15820,13 @@ MonoBehaviour:
   y: 11
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1162648307}
   bgImage: {fileID: 1180871919}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1180871919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16076,11 +16194,13 @@ MonoBehaviour:
   y: 0
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 550343911}
   bgImage: {fileID: 1198008391}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1198008391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16722,11 +16842,13 @@ MonoBehaviour:
   y: 6
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1143784722}
   bgImage: {fileID: 1255973276}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1255973276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16957,11 +17079,13 @@ MonoBehaviour:
   y: 10
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 553944102}
   bgImage: {fileID: 1263493589}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1263493589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17055,11 +17179,13 @@ MonoBehaviour:
   y: 6
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 749783715}
   bgImage: {fileID: 1280252698}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1280252698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17153,11 +17279,13 @@ MonoBehaviour:
   y: 2
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 637638092}
   bgImage: {fileID: 1287789825}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1287789825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17251,11 +17379,13 @@ MonoBehaviour:
   y: 9
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1226608614}
   bgImage: {fileID: 1288268530}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1288268530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17349,11 +17479,13 @@ MonoBehaviour:
   y: 10
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1997107915}
   bgImage: {fileID: 1294209436}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1294209436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17447,11 +17579,13 @@ MonoBehaviour:
   y: 8
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 320513850}
   bgImage: {fileID: 1300234451}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1300234451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17545,11 +17679,13 @@ MonoBehaviour:
   y: 7
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1076874927}
   bgImage: {fileID: 1347383352}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1347383352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17780,11 +17916,13 @@ MonoBehaviour:
   y: 0
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1414870240}
   bgImage: {fileID: 1383664667}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1383664667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17878,11 +18016,13 @@ MonoBehaviour:
   y: 8
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 19558609}
   bgImage: {fileID: 1384972946}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1384972946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18387,11 +18527,13 @@ MonoBehaviour:
   y: 1
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 57403903}
   bgImage: {fileID: 1398572427}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1398572427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18485,11 +18627,13 @@ MonoBehaviour:
   y: 6
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1620287395}
   bgImage: {fileID: 1412474634}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1412474634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18994,11 +19138,13 @@ MonoBehaviour:
   y: 11
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 104664688}
   bgImage: {fileID: 1433126796}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1433126796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19582,11 +19728,13 @@ MonoBehaviour:
   y: 11
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 2145160316}
   bgImage: {fileID: 1447928271}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1447928271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19817,11 +19965,13 @@ MonoBehaviour:
   y: 4
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1437680357}
   bgImage: {fileID: 1473913874}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1473913874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20189,11 +20339,13 @@ MonoBehaviour:
   y: 8
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 342383747}
   bgImage: {fileID: 1495488607}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1495488607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20424,11 +20576,13 @@ MonoBehaviour:
   y: 6
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1981213910}
   bgImage: {fileID: 1508465641}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1508465641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20796,11 +20950,13 @@ MonoBehaviour:
   y: 11
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1473202825}
   bgImage: {fileID: 1553172603}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1553172603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21442,11 +21598,13 @@ MonoBehaviour:
   y: 5
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1651390464}
   bgImage: {fileID: 1617693864}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1617693864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21677,11 +21835,13 @@ MonoBehaviour:
   y: 3
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1108579702}
   bgImage: {fileID: 1626679009}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1626679009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21775,11 +21935,13 @@ MonoBehaviour:
   y: 1
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 8832858}
   bgImage: {fileID: 1630119291}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1630119291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22010,11 +22172,13 @@ MonoBehaviour:
   y: 0
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 391010959}
   bgImage: {fileID: 1665467392}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1665467392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22108,11 +22272,13 @@ MonoBehaviour:
   y: 1
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1497427200}
   bgImage: {fileID: 1687190101}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1687190101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22206,11 +22372,13 @@ MonoBehaviour:
   y: 12
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 521067647}
   bgImage: {fileID: 1688284078}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1688284078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22304,11 +22472,13 @@ MonoBehaviour:
   y: 2
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 949879253}
   bgImage: {fileID: 1692913621}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1692913621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23010,11 +23180,13 @@ MonoBehaviour:
   y: 0
   value: 5
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 464866760}
   bgImage: {fileID: 1733355078}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1733355078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23245,11 +23417,13 @@ MonoBehaviour:
   y: 8
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 2007505276}
   bgImage: {fileID: 1759703091}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1759703091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23343,11 +23517,13 @@ MonoBehaviour:
   y: 2
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 843009659}
   bgImage: {fileID: 1760673802}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1760673802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23715,11 +23891,13 @@ MonoBehaviour:
   y: 1
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 489991353}
   bgImage: {fileID: 1802162423}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1802162423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23813,11 +23991,13 @@ MonoBehaviour:
   y: 8
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 337317794}
   bgImage: {fileID: 1804017254}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1804017254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24185,11 +24365,13 @@ MonoBehaviour:
   y: 10
   value: 6
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1420631994}
   bgImage: {fileID: 1813715032}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1813715032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24283,11 +24465,13 @@ MonoBehaviour:
   y: 5
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 156187957}
   bgImage: {fileID: 1870512036}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1870512036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24593,11 +24777,13 @@ MonoBehaviour:
   y: 3
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 544101624}
   bgImage: {fileID: 1908193978}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1908193978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24828,11 +25014,13 @@ MonoBehaviour:
   y: 3
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 200381275}
   bgImage: {fileID: 1932866600}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1932866600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25055,6 +25243,8 @@ MonoBehaviour:
   grid: {fileID: 1728737179}
   score: {fileID: 494858407}
   timeLimit: 95
+  missJumpHeight: 40
+  missJumpDuration: 0.8
   selectionBox: {fileID: 108725385}
   sumPreviewText: {fileID: 814944432}
   popupText: {fileID: 1789214471}
@@ -25117,11 +25307,13 @@ MonoBehaviour:
   y: 4
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1024965011}
   bgImage: {fileID: 1946506083}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1946506083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25215,11 +25407,13 @@ MonoBehaviour:
   y: 6
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 628861423}
   bgImage: {fileID: 1956784861}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &1956784861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25587,11 +25781,13 @@ MonoBehaviour:
   y: 4
   value: 3
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1434631894}
   bgImage: {fileID: 2005953297}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2005953297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25959,11 +26155,13 @@ MonoBehaviour:
   y: 1
   value: 2
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 52541114}
   bgImage: {fileID: 2014435109}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2014435109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26057,11 +26255,13 @@ MonoBehaviour:
   y: 11
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 980027935}
   bgImage: {fileID: 2024419914}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2024419914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26292,11 +26492,13 @@ MonoBehaviour:
   y: 6
   value: 4
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1493838900}
   bgImage: {fileID: 2037309985}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2037309985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26390,11 +26592,13 @@ MonoBehaviour:
   y: 12
   value: 8
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1492905564}
   bgImage: {fileID: 2073041050}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2073041050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26488,11 +26692,13 @@ MonoBehaviour:
   y: 9
   value: 1
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1592129263}
   bgImage: {fileID: 2093913379}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2093913379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26586,11 +26792,13 @@ MonoBehaviour:
   y: 12
   value: 7
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 162960798}
   bgImage: {fileID: 2112123301}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2112123301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26684,11 +26892,13 @@ MonoBehaviour:
   y: 1
   value: 9
   isCleared: 0
+  gridPosition: {x: 0, y: 0}
   numberText: {fileID: 1385876897}
   bgImage: {fileID: 2125770964}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!114 &2125770964
 MonoBehaviour:
   m_ObjectHideFlags: 0
