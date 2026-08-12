@@ -1,0 +1,403 @@
+// ============================================================================
+//  ScoreController
+//  ---------------
+//  The "score controller" part of the AZX minigame. Owns the running score, the
+//  old-osu style combo multiplier, and -- crucially -- the WIN CONDITION: a list
+//  of goals the player must fully satisfy to end the round as a victory.
+//
+//  Goals come from an AZXGoalConfig ScriptableObject. Each goal is
+//  "make a selection whose sum == itemValue, needAmount times". A selection only
+//  counts toward a goal when its sum exactly equals that goal's value, a single
+//  selection satisfies at most one goal, and when EVERY goal has 0 remaining the
+//  round is complete (IsRoundComplete) so the game controller can end the game.
+//
+//  When no ScriptableObject is assigned (or its list is empty) a default goal of
+//  "10 amounts of 10" is used: successfully make sum 10 exactly ten times.
+//
+//  Goal progress is shown in a left-corner HUD (goalListRoot) with one row per
+//  goal reading e.g. "5 more Pupuk (20) needed".
+// ============================================================================
+
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Owns the score, combo and the goal-based win condition for the AZX minigame.
+/// </summary>
+public class ScoreController : MonoBehaviour
+{
+    // ---------------------------------------------------------------------
+    //  Scoring & combo tuning  (Inspector)
+    // ---------------------------------------------------------------------
+
+    [Header("Scoring")]
+    [Tooltip("Base points per cleared tile, before the combo multiplier.")]
+    public int basePointsPerTile = 100;
+
+    [Tooltip("Combo step for the old-osu style multiplier: multiplier = 1 + combo / comboStep.")]
+    public int comboStep = 3;
+
+    // ---------------------------------------------------------------------
+    //  Win-condition goals
+    // ---------------------------------------------------------------------
+
+    [Header("Goals")]
+    [Tooltip("ScriptableObject holding the goal list (name / value / amount / sprite). " +
+             "When null or empty the classic '10 amounts of 10' goal is used.")]
+    public AZXGoalConfig goalConfig;
+
+    /// <summary>Fallback goal used when no ScriptableObject is configured.</summary>
+    public const string DefaultGoalName = "Target";
+    public const int DefaultGoalValue = 10;
+    public const int DefaultGoalAmount = 10;
+
+    // ---------------------------------------------------------------------
+    //  Goal HUD (left corner)
+    // ---------------------------------------------------------------------
+
+    [Header("Goal HUD")]
+    [Tooltip("Vertical list of goal rows shown in the left corner. Optional; rows are rebuilt on Reset().")]
+    public RectTransform goalListRoot;
+
+    [Tooltip("Optional prefab for a goal row (must contain a TextMeshProUGUI; add an " +
+             "Image child to show the item sprite). When empty a simple Icon + text row is built at runtime.")]
+    public GameObject goalRowPrefab;
+
+    // ---------------------------------------------------------------------
+    //  UI references
+    // ---------------------------------------------------------------------
+
+    [Header("HUD References")]
+    [Tooltip("Live score label (only rewritten when the score changes).")]
+    public TextMeshProUGUI scoreText;
+
+    [Tooltip("Optional live combo label. Leave empty to keep the HUD unchanged.")]
+    public TextMeshProUGUI comboText;
+
+    // ---------------------------------------------------------------------
+    //  Runtime state
+    // ---------------------------------------------------------------------
+
+    /// <summary>A goal plus its live "how many still needed" counter.</summary>
+    private sealed class GoalRuntime
+    {
+        public readonly ScoreGoal template;
+        public int remaining;
+
+        public GoalRuntime(ScoreGoal template)
+        {
+            this.template = template;
+            remaining = Mathf.Max(0, template.needAmount);
+        }
+    }
+
+    /// <summary>One generated HUD row (icon + label) driven by a GoalRuntime.</summary>
+    private sealed class GoalRow
+    {
+        public readonly GameObject root;
+        public readonly Image icon; // may be null (no sprite / row without an Image)
+        public readonly TextMeshProUGUI label;
+
+        public GoalRow(GameObject root, Image icon, TextMeshProUGUI label)
+        {
+            this.root = root;
+            this.icon = icon;
+            this.label = label;
+        }
+
+        public void SetProgress(int remaining, ScoreGoal goal)
+        {
+            if (label == null) return;
+            label.color = remaining > 0 ? Color.white : new Color(0.4f, 1f, 0.4f);
+            label.text = remaining > 0
+                ? string.Format("{0} more {1} ({2}) needed", remaining, goal.itemName, goal.itemValue)
+                : goal.itemName + " complete!";
+            if (icon != null)
+            {
+                icon.color = remaining > 0 ? Color.white : new Color(1f, 1f, 1f, 0.5f);
+            }
+        }
+    }
+
+    private readonly List<GoalRuntime> activeGoals = new List<GoalRuntime>();
+    private readonly List<GoalRow> goalRows = new List<GoalRow>();
+
+    private int score = 0;                  // Total round score (NOT reset by a grid reset).
+    private int currentCombo = 0;           // Consecutive successfully-cleared matches.
+    private int maxCombo = 0;               // Best combo this session.
+
+    private int lastRenderedScore = int.MinValue;
+    private int lastRenderedCombo = int.MinValue;
+
+    // ---------------------------------------------------------------------
+    //  Public API
+    // ---------------------------------------------------------------------
+
+    public int Score => score;
+    public int CurrentCombo => currentCombo;
+    public int MaxCombo => maxCombo;
+    public int GoalCount => activeGoals.Count;
+
+    /// <summary>True once every goal has been satisfied (the victory condition).</summary>
+    public bool IsRoundComplete { get; private set; }
+
+    /// <summary>
+    /// True when a selection summing to <paramref name="sum"/> can still count
+    /// towards an incomplete goal (used to colour the live sum preview).
+    /// </summary>
+    public bool IsAnyGoalValue(int sum)
+    {
+        foreach (GoalRuntime goal in activeGoals)
+            if (goal.remaining > 0 && goal.template.itemValue == sum) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Highest value among the still-open goals, or -1 when every goal is done.
+    /// A selection above this can never match anything and may be shown red.
+    /// </summary>
+    public int MaxRemainingGoalValue
+    {
+        get
+        {
+            int max = -1;
+            foreach (GoalRuntime goal in activeGoals)
+                if (goal.remaining > 0 && goal.template.itemValue > max)
+                    max = goal.template.itemValue;
+            return max;
+        }
+    }
+
+    /// <summary>
+    /// Resets score, combo and goals for a brand-new round. Also rebuilds the
+    /// goal HUD rows from the current configuration.
+    /// </summary>
+    public void Reset()
+    {
+        BuildGoals();
+        score = 0;
+        currentCombo = 0;
+        maxCombo = 0;
+        IsRoundComplete = false;
+        UpdateScoreUI(true);
+        UpdateComboUI(true);
+        RebuildGoalHUD();
+    }
+
+    /// <summary>
+    /// Tries to apply a selection to the goals. When the selection's sum equals
+    /// an incomplete goal's value it is registered: that goal loses one needed
+    /// count, combo grows and score is awarded. Returns the matched goal when
+    /// the selection was a winning match, otherwise null.
+    /// </summary>
+    public ScoreGoal RegisterMatch(int sum, int clearedTiles)
+    {
+        GoalRuntime goal = FindOpenGoalForSum(sum);
+        if (goal == null) return null;
+
+        goal.remaining--;
+
+        // Each goal can define its own points per tile; 0 (or unset) falls back to
+        // the controller-wide basePointsPerTile, which defaults to 100.
+        int goalPoints = goal.template.pointsPerTile > 0 ? goal.template.pointsPerTile : basePointsPerTile;
+        float comboMultiplier = 1 + currentCombo /(float)Mathf.Max(1, comboStep);
+        AddScore((int)(goalPoints * comboMultiplier));
+        AddCombo(1);
+
+        // Refresh just this goal's HUD row.
+        int index = activeGoals.IndexOf(goal);
+        if (index >= 0 && index < goalRows.Count)
+            goalRows[index].SetProgress(goal.remaining, goal.template);
+
+        IsRoundComplete = true;
+        foreach (GoalRuntime g in activeGoals)
+            if (g.remaining > 0) { IsRoundComplete = false; break; }
+
+        return goal.template;
+    }
+
+    /// <summary>Breaks the combo (a miss). Keeps the accumulated score.</summary>
+    public void ResetCombo()
+    {
+        currentCombo = 0;
+        UpdateComboUI();
+    }
+
+    // ---------------------------------------------------------------------
+    //  Internals: goal setup
+    // ---------------------------------------------------------------------
+
+    private void BuildGoals()
+    {
+        activeGoals.Clear();
+
+        if (goalConfig != null && !goalConfig.IsEmpty)
+        {
+            foreach (ScoreGoal configGoal in goalConfig.goals)
+            {
+                if (configGoal == null || configGoal.itemValue <= 0 || configGoal.needAmount <= 0) continue;
+                activeGoals.Add(new GoalRuntime(configGoal));
+            }
+        }
+
+        // Fallback: classic "10 amounts of 10".
+        if (activeGoals.Count == 0)
+        {
+            activeGoals.Add(new GoalRuntime(new ScoreGoal
+            {
+                itemName = DefaultGoalName,
+                itemValue = DefaultGoalValue,
+                needAmount = DefaultGoalAmount,
+            }));
+        }
+    }
+
+    private GoalRuntime FindOpenGoalForSum(int sum)
+    {
+        foreach (GoalRuntime goal in activeGoals)
+            if (goal.remaining > 0 && goal.template.itemValue == sum) return goal;
+        return null;
+    }
+
+    // ---------------------------------------------------------------------
+    //  Internals: goal HUD rows
+    // ---------------------------------------------------------------------
+
+    private void RebuildGoalHUD()
+    {
+        for (int i = goalRows.Count - 1; i >= 0; i--) DestroyRow(goalRows[i]);
+        goalRows.Clear();
+
+        if (goalListRoot == null) return; // HUD is optional
+
+        for (int i = 0; i < activeGoals.Count; i++)
+        {
+            GoalRuntime goal = activeGoals[i];
+            GoalRow row = CreateGoalRow(goal.template);
+            if (row == null) continue;
+            row.SetProgress(goal.remaining, goal.template);
+            goalRows.Add(row);
+        }
+    }
+
+    private void DestroyRow(GoalRow row)
+    {
+        if (row == null || row.root == null) return;
+#if UNITY_EDITOR
+        if (!Application.isPlaying) DestroyImmediate(row.root);
+        else
+#endif
+            Destroy(row.root);
+    }
+
+    private GoalRow CreateGoalRow(ScoreGoal goal)
+    {
+        GameObject rowGO;
+
+        if (goalRowPrefab != null)
+        {
+            rowGO = Instantiate(goalRowPrefab, goalListRoot);
+        }
+        else
+        {
+            rowGO = new GameObject("GoalRow", typeof(RectTransform));
+            rowGO.transform.SetParent(goalListRoot, false);
+
+            var layout = rowGO.AddComponent<HorizontalLayoutGroup>();
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = true;
+            layout.spacing = 6f;
+
+            var fitter = rowGO.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        }
+
+        Image icon = goal.itemSprite != null ? ExtractIcon(rowGO, goal.itemSprite) : null;
+
+        TextMeshProUGUI label = rowGO.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (label == null)
+        {
+            var labelGO = new GameObject("Label", typeof(RectTransform));
+            labelGO.transform.SetParent(rowGO.transform, false);
+
+            label = labelGO.AddComponent<TextMeshProUGUI>();
+            label.fontSize = 24;
+            label.color = Color.white;
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            if (scoreText != null)
+            {
+                label.font = scoreText.font;
+                label.fontSharedMaterial = scoreText.fontSharedMaterial;
+            }
+        }
+
+        return new GoalRow(rowGO, icon, label);
+    }
+
+    /// <summary>
+    /// Finds the row's icon Image (first one found) and assigns the sprite; when
+    /// no Image exists one is created with a fixed 32x32 layout slot.
+    /// </summary>
+    private static Image ExtractIcon(GameObject row, Sprite sprite)
+    {
+        Image image = row.GetComponentInChildren<Image>(true);
+        if (image == null)
+        {
+            var iconGO = new GameObject("Icon", typeof(RectTransform));
+            iconGO.transform.SetParent(row.transform, false);
+
+            image = iconGO.AddComponent<Image>();
+            var layoutElement = iconGO.AddComponent<LayoutElement>();
+            layoutElement.preferredWidth = 32f;
+            layoutElement.preferredHeight = 32f;
+        }
+
+        image.sprite = sprite;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    // ---------------------------------------------------------------------
+    //  Internals: score / combo
+    // ---------------------------------------------------------------------
+
+    private void AddScore(int amount)
+    {
+        score += amount;
+        UpdateScoreUI(); // event-driven: the label is rewritten only if the value changed
+    }
+
+    private void AddCombo(int amount)
+    {
+        currentCombo += amount;
+        if (currentCombo > maxCombo) maxCombo = currentCombo; // background tracking
+        UpdateComboUI();
+    }
+
+    /// <summary>Rewrites the score label only when the score has actually changed.</summary>
+    private void UpdateScoreUI(bool force = false)
+    {
+        if (scoreText == null) return;
+        if (force || score != lastRenderedScore)
+        {
+            lastRenderedScore = score;
+            scoreText.text = score.ToString();
+        }
+    }
+
+    /// <summary>Rewrites the (optional) combo label only when the combo changes.</summary>
+    private void UpdateComboUI(bool force = false)
+    {
+        if (comboText == null) return;
+        if (force || currentCombo != lastRenderedCombo)
+        {
+            lastRenderedCombo = currentCombo;
+            comboText.text = currentCombo.ToString() + " X";
+        }
+    }
+}

@@ -1,0 +1,336 @@
+// ============================================================================
+//  AZXGameController
+//  -----------------
+//  The "game controller" part of the AZX minigame: owns the round lifecycle
+//  (timer / start / game over), coordinates the other two parts, and drives
+//  the HUD elements that sit outside the grid.
+//
+//  Responsibilities:
+//    * Round lifecycle: timeLimit countdown, StartGame / EndGame, ResetGrid.
+//    * Coordination: tells NumberGrid the target so it can generate tiles, and
+//      passes winning selections to ScoreController (which owns the goals).
+//    * Drag visuals: subscribes to NumberGrid.SelectionChanged / SelectionResolved
+//      to move the SelectionBox, colour the SumPreview and resolve match/miss.
+//    * Feedback: popup text (NICE! / MISS / RESET!) and the game-over panel.
+//
+//  Ending the round: EndGame() fires either when the timer expires OR when the
+//  ScoreController signals that every goal has been satisfied (victory).
+//
+//  This class deliberately owns NO pointer input (NumberGrid handles the drag
+//  and notifies us) and NO score state (ScoreController owns that), so this
+//  GameObject needs no raycast-target Graphic.
+// ============================================================================
+
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Round controller for the AZX minigame. Coordinates the grid and the score
+/// controller, runs the timer and drives the out-of-grid HUD.
+/// </summary>
+public class AZXGameController : MonoBehaviour
+{
+    // ---------------------------------------------------------------------
+    //  The other two parts
+    // ---------------------------------------------------------------------
+
+    [Header("Components")]
+    [Tooltip("The grid object (NumberGrid on GridContainer).")]
+    public NumberGrid grid;
+
+    [Tooltip("The score object (ScoreController).")]
+    public ScoreController score;
+
+    // ---------------------------------------------------------------------
+    //  Gameplay tuning
+    // ---------------------------------------------------------------------
+
+    [Header("Gameplay Settings")]
+    [Tooltip("Seconds available each round. Editable here in the Inspector.")]
+    public float timeLimit = 95f;
+
+    [Header("Miss Animation")]
+    [Tooltip("How far wrongly-selected tiles fall DOWN and stay (the -x^3 + 2x drop). They become unusable for the rest of the round.")]
+    public float missJumpHeight = 40f;
+
+    [Tooltip("Duration in seconds of the wrong-selection fall animation.")]
+    public float missJumpDuration = 0.5f;
+
+    // ---------------------------------------------------------------------
+    //  Scene references (out-of-grid HUD)
+    // ---------------------------------------------------------------------
+
+    [Header("References")]
+    [Tooltip("Rectangle highlight shown while dragging.")]
+    public RectTransform selectionBox;
+
+    [Tooltip("Running sum preview shown next to the selection box.")]
+    public TextMeshProUGUI sumPreviewText;
+
+    [Tooltip("Floating feedback text (NICE! / MISS / RESET!).")]
+    public TextMeshProUGUI popupText;
+
+    [Tooltip("Live timer label (only rewritten when the shown second changes).")]
+    public TextMeshProUGUI timerText;
+
+    [Tooltip("Panel shown when time runs out.")]
+    public GameObject gameOverPanel;
+
+    [Tooltip("Final-score label on the game-over panel.")]
+    public TextMeshProUGUI finalScoreText;
+
+    [Tooltip("Optional max-combo label on the game-over panel. Leave empty to skip.")]
+    public TextMeshProUGUI finalComboText;
+
+    // ---------------------------------------------------------------------
+    //  Runtime state
+    // ---------------------------------------------------------------------
+
+    private bool isGameActive = false;      // Frozen while the round is over.
+    private float timeLeft;                 // Seconds remaining (initialised from timeLimit).
+
+    private int lastRenderedSeconds = int.MinValue;
+
+    // =====================================================================
+    //  Unity lifecycle
+    // =====================================================================
+
+    private void Start()
+    {
+        if (grid != null)
+        {
+            grid.SelectionChanged += OnSelectionChanged;
+            grid.SelectionResolved += OnSelectionResolved;
+        }
+        StartGame();
+    }
+
+    private void OnDisable()
+    {
+        if (grid != null)
+        {
+            grid.SelectionChanged -= OnSelectionChanged;
+            grid.SelectionResolved -= OnSelectionResolved;
+        }
+    }
+
+    private void Update()
+    {
+        if (!isGameActive) return;
+
+        timeLeft -= Time.deltaTime;
+        if (timeLeft <= 0f)
+        {
+            timeLeft = 0f;
+            EndGame();
+        }
+        UpdateTimerUI(); // Cheap no-op unless the displayed second changed.
+    }
+
+    // =====================================================================
+    //  Round lifecycle  (safe to call from UI buttons)
+    // =====================================================================
+
+    /// <summary>
+    /// Starts / fully restarts a round: resets the score via the score
+    /// controller, restarts the timer and regenerates the board.
+    /// </summary>
+    public void StartGame()
+    {
+        if (grid == null || score == null)
+        {
+            Debug.LogWarning("AZXGameController: assign the grid and score controllers before starting.", this);
+            return;
+        }
+
+        score.Reset();
+        timeLeft = timeLimit;
+        isGameActive = true;
+
+        if (grid != null) grid.InteractionEnabled = true;
+
+        SetActive(gameOverPanel, false);
+        SetActive(selectionBox, false);
+        SetActive(sumPreviewText, false);
+        SetActive(popupText, false);
+
+        UpdateTimerUI(true);
+
+        grid.Generate();
+    }
+
+    /// <summary>
+    /// "Give up" / shuffle: keeps the accumulated score but rolls a completely
+    /// new board so the round can continue. The current combo resets (new board
+    /// = new run) while maxCombo is preserved for the session.
+    /// Wire this to a Reset button in the scene.
+    /// </summary>
+    public void ResetGrid()
+    {
+        if (!isGameActive || grid == null || score == null) return;
+
+        score.ResetCombo();
+        grid.Generate();
+        ShowPopup("RESET!", new Color(0.2f, 0.8f, 1f));
+    }
+
+    /// <summary>
+    /// Ends the round: freezes input, reveals the game-over panel and writes the
+    /// results. Called with <paramref name="victory"/>=true when all goals are
+    /// satisfied, otherwise when the timer expires.
+    /// </summary>
+    private void EndGame(bool victory = false)
+    {
+        isGameActive = false;
+        if (grid != null) grid.InteractionEnabled = false;
+
+        SetActive(selectionBox, false);
+        SetActive(sumPreviewText, false);
+
+        SetActive(gameOverPanel, true);
+        if (finalScoreText != null)
+        {
+            finalScoreText.text = victory
+                ? $"ALL GOALS COMPLETE!\nYOU WIN\nFinal score: {score.Score}"
+                : $"TIME'S UP\nFINAL SCORE\n{score.Score}";
+        }
+        if (finalComboText != null) finalComboText.text = $"MAX COMBO\n{score.MaxCombo}";
+    }
+
+    // =====================================================================
+    //  NumberGrid event handlers  (drag visuals + match/miss resolution)
+    // =====================================================================
+
+    /// <summary>
+    /// Fired on every drag frame: draw the selection box around the box
+    /// rectangle and colour the sum preview against the current target.
+    /// </summary>
+    private void OnSelectionChanged(IReadOnlyList<NumberTile> tiles, int sum, Vector2 min, Vector2 max)
+    {
+        if (selectionBox != null)
+        {
+            selectionBox.gameObject.SetActive(true);
+            selectionBox.anchoredPosition = min + (max - min) / 2f;
+            selectionBox.sizeDelta = max - min;
+        }
+
+        if (sumPreviewText != null)
+        {
+            sumPreviewText.gameObject.SetActive(true);
+            sumPreviewText.text = sum.ToString();
+
+            // Colour the preview against the goal list:
+            //   green  -> the sum exactly matches a still-open goal;
+            //   red    -> the sum is above every still-open goal, so it can never be a match;
+            //   white  -> otherwise (still buildable).
+            bool matchesGoal = score != null && score.IsAnyGoalValue(sum);
+            bool impossible  = !matchesGoal && score != null && sum > score.MaxRemainingGoalValue;
+            sumPreviewText.color = matchesGoal ? Color.green
+                                 : impossible  ? Color.red
+                                 : Color.white;
+
+            // Keep the preview glued to the selection box.
+            if (selectionBox != null) sumPreviewText.rectTransform.position = selectionBox.position;
+        }
+    }
+
+    /// <summary>Fired once at drag release: hide the drag visuals and resolve.</summary>
+    private void OnSelectionResolved(IReadOnlyList<NumberTile> tiles, int sum)
+    {
+        SetActive(selectionBox, false);
+        SetActive(sumPreviewText, false);
+
+        if (!isGameActive || tiles.Count == 0) return;
+
+        // A selection wins when the ScoreController can register it against one
+        // of the still-open goals (sum == that goal's value).
+        ScoreGoal matched = score != null ? score.RegisterMatch(sum, tiles.Count) : null;
+
+        if (matched != null)
+            ResolveMatch(tiles);
+        else
+            ResolveMiss(tiles, sum);
+    }
+
+    // =====================================================================
+    //  Match resolution
+    // =====================================================================
+
+    /// <summary>
+    /// A successful match: the score, combo and goal progress for this selection
+    /// were already registered by ScoreController (see score.RegisterMatch) before
+    /// this runs, so here we only clear the tiles, show feedback and check whether
+    /// this was the final goal needed (victory).
+    /// </summary>
+    private void ResolveMatch(IReadOnlyList<NumberTile> tiles)
+    {
+        if (grid != null) grid.ClearTiles(tiles);
+
+        ShowPopup("NICE!", Color.green);
+
+        // If satisfying this goal was the last one needed, the player has won.
+        if (score != null && score.IsRoundComplete)
+            EndGame(true);
+    }
+
+    /// <summary>An invalid selection: drop the highlight and break the combo.</summary>
+    private void ResolveMiss(IReadOnlyList<NumberTile> tiles, int sum)
+    {
+        if (grid != null) grid.ClearSelection();
+
+        if (sum > 0) // dragging over empty space shouldn't break the combo
+        {
+            if (score != null) score.ResetCombo();
+
+            // The wrongly-selected tiles drop down (y = -x^3 + 2x) and STAY down,
+            // becoming unusable for the rest of the round. The animation and the
+            // "fallen" state live in NumberTile.
+            for (int i = 0; i < tiles.Count; i++)
+                if (tiles[i] != null)
+                    tiles[i].StartMissFall(missJumpHeight, missJumpDuration);
+
+            ShowPopup("MISS", Color.red);
+        }
+    }
+
+    // =====================================================================
+    //  UI helpers
+    // =====================================================================
+
+    /// <summary>Rewrites the timer label only when the shown whole second changes.</summary>
+    private void UpdateTimerUI(bool force = false)
+    {
+        if (timerText == null) return;
+        int seconds = Mathf.CeilToInt(timeLeft);
+        if (force || seconds != lastRenderedSeconds)
+        {
+            lastRenderedSeconds = seconds;
+            timerText.text = seconds.ToString();
+        }
+    }
+
+    /// <summary>Safely toggles a Component/GameObject without null-checking at each call site.</summary>
+    private static void SetActive(Component target, bool active)
+    {
+        if (target != null) target.gameObject.SetActive(active);
+    }
+
+    private static void SetActive(GameObject target, bool active)
+    {
+        if (target != null) target.SetActive(active);
+    }
+
+    /// <summary>Flashes a short-lived message in the popup label.</summary>
+    private IEnumerator ShowPopup(string text, Color color)
+    {
+        if (popupText == null) yield break;
+        popupText.text = text;
+        popupText.color = color;
+        popupText.gameObject.SetActive(true);
+        yield return new WaitForSeconds(0.5f);
+        popupText.gameObject.SetActive(false);
+    }
+}
