@@ -1,0 +1,220 @@
+fileFormatVersion: 2
+guid: c1bf283ff43acaa42846fa6b55e7fcec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5871698985253107066
+    second: Judul_0
+  - first:
+      213: 4868341786747539328
+    second: Judul_1
+  - first:
+      213: 5826607440707882447
+    second: Judul_2
+  - first:
+      213: 4760000961687673449
+    second: Judul_3
+  - first:
+      213: -2338658002074769233
+    second: Judul_4
+  - first:
+      213: 9149238495635500065
+    second: Judul_5
+  - first:
+      213: -4505906168238077389
+    second: Judul_6
+  - first:
+      213: -4668250538948822944
+    second: Judul_7
+  - first:
+      213: -2761028728010019556
+    second: Judul_8
+  - first:
+      213: -6099394276561691635
+    second: Judul_9
+  - first:
+      213: -6307010499991201863
+    second: Judul_10
+  - first:
+      213: -6993639991518112057
+    second: Judul_11
+  - first:
+      213: -2013699011746637960
+    second: Judul_12
+  - first:
+      213: -6037813319929652683
+    second: Judul_13
+  - first:
+      213: 9060960873366611107
+    second: Judul_14
+  - first:
+      213: -6679204286995219851
+    second: Judul_15
+  - first:
+      213: -8215413565982925664
+    second: Judul_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Judul_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 473
+        width: 695
+        height: 342
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a87fbe1e8838ea0800000000000000
+      internalID: -5871698985253107066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1b92f6356f1612543ab5db7f54bc24e4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Judul_0: -5871698985253107066
+      Judul_1: 4868341786747539328
+      Judul_10: -6307010499991201863
+      Judul_11: -6993639991518112057
+      Judul_12: -2013699011746637960
+      Judul_13: -6037813319929652683
+      Judul_14: 9060960873366611107
+      Judul_15: -6679204286995219851
+      Judul_16: -8215413565982925664
+      Judul_2: 5826607440707882447
+      Judul_3: 4760000961687673449
+      Judul_4: -2338658002074769233
+      Judul_5: 9149238495635500065
+      Judul_6: -4505906168238077389
+      Judul_7: -4668250538948822944
+      Judul_8: -2761028728010019556
+      Judul_9: -6099394276561691635
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
