@@ -8,14 +8,14 @@
 //  Goals come from an AZXGoalConfig ScriptableObject. Each goal is
 //  "make a selection whose sum == itemValue, needAmount times". A selection only
 //  counts toward a goal when its sum exactly equals that goal's value, a single
-//  selection satisfies at most one goal, and when EVERY goal has 0 remaining the
+//  selection satisfies at most one goal, and when EVERY goal is complete the
 //  round is complete (IsRoundComplete) so the game controller can end the game.
 //
 //  When no ScriptableObject is assigned (or its list is empty) a default goal of
 //  "10 amounts of 10" is used: successfully make sum 10 exactly ten times.
 //
 //  Goal progress is shown in a left-corner HUD (goalListRoot) with one row per
-//  goal reading e.g. "5 more Pupuk (20) needed".
+//  goal reading e.g. "5 of 10 Pupuk (20)".
 // ============================================================================
 
 using System.Collections.Generic;
@@ -66,6 +66,15 @@ public class ScoreController : MonoBehaviour
     public GameObject goalRowPrefab;
 
     // ---------------------------------------------------------------------
+    //  Game Options
+    // ---------------------------------------------------------------------
+
+    [Header("Game Options")]
+    [Tooltip("If true, the game will not be limited by time.")]
+    public bool ignoreTimeLimit = false;
+
+
+    // ---------------------------------------------------------------------
     //  UI references
     // ---------------------------------------------------------------------
 
@@ -80,17 +89,23 @@ public class ScoreController : MonoBehaviour
     //  Runtime state
     // ---------------------------------------------------------------------
 
-    /// <summary>A goal plus its live "how many still needed" counter.</summary>
+    /// <summary>A goal plus its live "how many matched out of the total" counter.</summary>
     private sealed class GoalRuntime
     {
         public readonly ScoreGoal template;
-        public int remaining;
+        public int progress;
 
         public GoalRuntime(ScoreGoal template)
         {
             this.template = template;
-            remaining = Mathf.Max(0, template.needAmount);
+            progress = 0;
         }
+
+        /// <summary>Total number of matches required to complete this goal.</summary>
+        public int Total => Mathf.Max(0, template.TotalAmount);
+
+        /// <summary>True while the goal still has matches left to complete.</summary>
+        public bool IsOpen => progress < Total;
     }
 
     /// <summary>One generated HUD row (icon + label) driven by a GoalRuntime.</summary>
@@ -107,16 +122,18 @@ public class ScoreController : MonoBehaviour
             this.label = label;
         }
 
-        public void SetProgress(int remaining, ScoreGoal goal)
+        public void SetProgress(int progress, ScoreGoal goal)
         {
             if (label == null) return;
-            label.color = remaining > 0 ? Color.white : new Color(0.4f, 1f, 0.4f);
-            label.text = remaining > 0
-                ? string.Format("{0} more {1} ({2}) needed", remaining, goal.itemName, goal.itemValue)
-                : goal.itemName + " complete!";
+            bool complete = progress >= goal.TotalAmount;
+            label.color = complete ? new Color(0.4f, 1f, 0.4f) : Color.white;
+            label.text = complete
+                ?  goal.itemName + " Cukup!":  
+                 string.Format("{0}({1}) {2}% dari {3}% yang dibutuhkan ", goal.itemName , goal.itemValue, progress, goal.TotalAmount);
+                
             if (icon != null)
             {
-                icon.color = remaining > 0 ? Color.white : new Color(1f, 1f, 1f, 0.5f);
+                icon.color = complete ? new Color(1f, 1f, 1f, 0.5f) : Color.white;
             }
         }
     }
@@ -150,7 +167,7 @@ public class ScoreController : MonoBehaviour
     public bool IsAnyGoalValue(int sum)
     {
         foreach (GoalRuntime goal in activeGoals)
-            if (goal.remaining > 0 && goal.template.itemValue == sum) return true;
+            if (goal.IsOpen && goal.template.itemValue == sum) return true;
         return false;
     }
 
@@ -158,13 +175,13 @@ public class ScoreController : MonoBehaviour
     /// Highest value among the still-open goals, or -1 when every goal is done.
     /// A selection above this can never match anything and may be shown red.
     /// </summary>
-    public int MaxRemainingGoalValue
+    public int MaxOpenGoalValue
     {
         get
         {
             int max = -1;
             foreach (GoalRuntime goal in activeGoals)
-                if (goal.remaining > 0 && goal.template.itemValue > max)
+                if (goal.IsOpen && goal.template.itemValue > max)
                     max = goal.template.itemValue;
             return max;
         }
@@ -187,8 +204,34 @@ public class ScoreController : MonoBehaviour
     }
 
     /// <summary>
+    /// Resets the goals and HUD for grid regeneration (e.g., when no moves left)
+    /// without affecting the current score or combo streak.
+    /// </summary>
+    public void ResetForGridRegen()
+    {
+        BuildGoals();
+        IsRoundComplete = false;
+        RebuildGoalHUD();
+        // Note: score and combo are intentionally left unchanged to preserve streak
+    }
+
+    public void ResetForGridRegenPunishment()
+    {
+        BuildGoals();
+        currentCombo = 0;
+        IsRoundComplete = false;
+        RebuildGoalHUD();
+        // Note: score and combo are intentionally left unchanged to preserve streak
+    }
+
+    // ---------------------------------------------------------------------
+    //  Internals: goal setup
+    // ---------------------------------------------------------------------
+
+
+    /// <summary>
     /// Tries to apply a selection to the goals. When the selection's sum equals
-    /// an incomplete goal's value it is registered: that goal loses one needed
+    /// an incomplete goal's value it is registered: that goal gains one progress
     /// count, combo grows and score is awarded. Returns the matched goal when
     /// the selection was a winning match, otherwise null.
     /// </summary>
@@ -197,7 +240,7 @@ public class ScoreController : MonoBehaviour
         GoalRuntime goal = FindOpenGoalForSum(sum);
         if (goal == null) return null;
 
-        goal.remaining--;
+        goal.progress = Mathf.Min(goal.Total, goal.progress + goal.template.RegisterValue); // increment progress, but never exceed the total
 
         // Each goal can define its own points per tile; 0 (or unset) falls back to
         // the controller-wide basePointsPerTile, which defaults to 100.
@@ -209,11 +252,11 @@ public class ScoreController : MonoBehaviour
         // Refresh just this goal's HUD row.
         int index = activeGoals.IndexOf(goal);
         if (index >= 0 && index < goalRows.Count)
-            goalRows[index].SetProgress(goal.remaining, goal.template);
+            goalRows[index].SetProgress(goal.progress, goal.template);
 
         IsRoundComplete = true;
         foreach (GoalRuntime g in activeGoals)
-            if (g.remaining > 0) { IsRoundComplete = false; break; }
+            if (g.IsOpen) { IsRoundComplete = false; break; }
 
         return goal.template;
     }
@@ -237,7 +280,7 @@ public class ScoreController : MonoBehaviour
         {
             foreach (ScoreGoal configGoal in goalConfig.goals)
             {
-                if (configGoal == null || configGoal.itemValue <= 0 || configGoal.needAmount <= 0) continue;
+                if (configGoal == null || configGoal.itemValue <= 0 || configGoal.PercentageNeedAmount <= 0) continue;
                 activeGoals.Add(new GoalRuntime(configGoal));
             }
         }
@@ -249,7 +292,7 @@ public class ScoreController : MonoBehaviour
             {
                 itemName = DefaultGoalName,
                 itemValue = DefaultGoalValue,
-                needAmount = DefaultGoalAmount,
+                PercentageNeedAmount = DefaultGoalAmount,
             }));
         }
     }
@@ -257,7 +300,7 @@ public class ScoreController : MonoBehaviour
     private GoalRuntime FindOpenGoalForSum(int sum)
     {
         foreach (GoalRuntime goal in activeGoals)
-            if (goal.remaining > 0 && goal.template.itemValue == sum) return goal;
+            if (goal.IsOpen && goal.template.itemValue == sum) return goal;
         return null;
     }
 
@@ -277,7 +320,7 @@ public class ScoreController : MonoBehaviour
             GoalRuntime goal = activeGoals[i];
             GoalRow row = CreateGoalRow(goal.template);
             if (row == null) continue;
-            row.SetProgress(goal.remaining, goal.template);
+            row.SetProgress(goal.progress, goal.template);
             goalRows.Add(row);
         }
     }

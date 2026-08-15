@@ -8940,6 +8940,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668260765}
   m_CullTransparentMesh: 1
+--- !u!1 &677574756
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 677574758}
+  - component: {fileID: 677574757}
+  m_Layer: 0
+  m_Name: PlayerStatsDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &677574757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677574756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 313e561fe5c2a8f439db6b186966a23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsDataManager
+  Playerdata:
+    Day: 0
+--- !u!4 &677574758
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677574756}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1072.99, y: 481.33322, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &724793890
 GameObject:
   m_ObjectHideFlags: 0
@@ -22135,7 +22181,7 @@ MonoBehaviour:
   comboStep: 3
   goalConfig: {fileID: 11400000, guid: 0fb77b3c9261fd24b801b7ce099dd0c2, type: 2}
   goalListRoot: {fileID: 350778648}
-  goalRowPrefab: {fileID: 0}
+  goalRowPrefab: {fileID: 1412008122851385847, guid: 15edc909c2171d64b8912c51ee596250, type: 3}
   scoreText: {fileID: 288692101}
   comboText: {fileID: 1573982704}
 --- !u!4 &1806018976
@@ -23406,7 +23452,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Data:
-    day: 0
+    Day: 0
+  DayText: {fileID: 0}
+  minigameController: {fileID: 2068807287}
 --- !u!4 &1921740163
 Transform:
   m_ObjectHideFlags: 0
@@ -27194,3 +27242,4 @@ SceneRoots:
   - {fileID: 2068807288}
   - {fileID: 1806018976}
   - {fileID: 1921740163}
+  - {fileID: 677574758}

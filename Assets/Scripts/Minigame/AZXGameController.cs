@@ -227,7 +227,7 @@ public class AZXGameController : MonoBehaviour
             //   red    -> the sum is above every still-open goal, so it can never be a match;
             //   white  -> otherwise (still buildable).
             bool matchesGoal = score != null && score.IsAnyGoalValue(sum);
-            bool impossible  = !matchesGoal && score != null && sum > score.MaxRemainingGoalValue;
+            bool impossible  = !matchesGoal && score != null && sum > score.MaxOpenGoalValue;
             sumPreviewText.color = matchesGoal ? Color.green
                                  : impossible  ? Color.red
                                  : Color.white;

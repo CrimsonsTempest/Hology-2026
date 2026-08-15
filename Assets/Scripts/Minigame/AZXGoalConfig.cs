@@ -23,6 +23,7 @@ public class AZXGoalConfig : ScriptableObject
         "the goal's itemValue; after needAmount such selections the goal is done. " +
         "The round is won once every goal is done. " +
         "Leave empty to fall back to a single '10 amounts of 10' goal.")]
+
     public List<ScoreGoal> goals = new List<ScoreGoal>();
 
     /// <summary>True when there is nothing to do because the list is empty.</summary>

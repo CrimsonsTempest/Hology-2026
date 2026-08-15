@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AZXGoalConfig
   goals:
   - itemName: Pupuk
-    itemValue: 20
-    needAmount: 1
-    pointsPerTile: 250
+    itemValue: 10
+    PercentageNeedAmount: 30
+    RegisterValue: 2
+    pointsPerTile: 0
     itemSprite: {fileID: 0}
   - itemName: Air
-    itemValue: 10
-    needAmount: 4
-    pointsPerTile: 0
+    itemValue: 20
+    PercentageNeedAmount: 50
+    RegisterValue: 2
+    pointsPerTile: 250
     itemSprite: {fileID: 0}
