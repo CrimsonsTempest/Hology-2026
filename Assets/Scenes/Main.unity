@@ -22182,6 +22182,7 @@ MonoBehaviour:
   goalConfig: {fileID: 11400000, guid: 0fb77b3c9261fd24b801b7ce099dd0c2, type: 2}
   goalListRoot: {fileID: 350778648}
   goalRowPrefab: {fileID: 1412008122851385847, guid: 15edc909c2171d64b8912c51ee596250, type: 3}
+  ignoreTimeLimit: 1
   scoreText: {fileID: 288692101}
   comboText: {fileID: 1573982704}
 --- !u!4 &1806018976
