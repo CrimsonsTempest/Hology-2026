@@ -121,13 +121,18 @@ public class AZXGameController : MonoBehaviour
     {
         if (!isGameActive) return;
 
-        timeLeft -= Time.deltaTime;
-        if (timeLeft <= 0f)
+        // When ignoreTimeLimit is enabled (ScoreController) time never expires;
+        // the round can only end by satisfying every goal (victory).
+        if (score == null || !score.ignoreTimeLimit)
         {
-            timeLeft = 0f;
-            EndGame();
+            timeLeft -= Time.deltaTime;
+            if (timeLeft <= 0f)
+            {
+                timeLeft = 0f;
+                EndGame();
+            }
+            UpdateTimerUI(); // Cheap no-op unless the displayed second changed.
         }
-        UpdateTimerUI(); // Cheap no-op unless the displayed second changed.
     }
 
     // =====================================================================
@@ -160,6 +165,7 @@ public class AZXGameController : MonoBehaviour
         UpdateTimerUI(true);
 
         grid.Generate();
+        EnsureAvailableMoves();
     }
 
     /// <summary>
@@ -253,6 +259,10 @@ public class AZXGameController : MonoBehaviour
             ResolveMatch(tiles);
         else
             ResolveMiss(tiles, sum);
+
+        // After tiles were cleared or fell away, make sure at least one valid
+        // selection still exists; otherwise regenerate the board automatically.
+        EnsureAvailableMoves();
     }
 
     // =====================================================================
@@ -332,5 +342,53 @@ public class AZXGameController : MonoBehaviour
         popupText.gameObject.SetActive(true);
         yield return new WaitForSeconds(0.5f);
         popupText.gameObject.SetActive(false);
+    }
+
+
+    /// <summary>
+    /// True when at least one still-open goal can still be made with the tiles
+    /// currently on the board. When no goal config is assigned it falls back to
+    /// the classic "10 amounts of 10" goal (value 10).
+    /// </summary>
+    private bool HasAnyAvailableMoves()
+    {
+        if (grid == null || score == null) return false;
+
+        AZXGoalConfig config = score.goalConfig;
+        if (config == null || config.IsEmpty)
+            return grid.HasAvailableMoves(ScoreController.DefaultGoalValue);
+
+        foreach (ScoreGoal goal in config.goals)
+        {
+            if (goal == null || goal.itemValue <= 0) continue;
+            if (grid.HasAvailableMoves(goal.itemValue)) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Regenerates the board whenever no selection can be made any more. Unlike a
+    /// full round reset this does NOT touch the score or the combo streak -- the
+    /// round simply continues on a freshly generated board.
+    /// </summary>
+    private void EnsureAvailableMoves()
+    {
+        if (!isGameActive) return;
+
+        const int maxRegenAttempts = 10; // safety valve against infinite regeneration
+        bool showedPopup = false;
+
+        for (int attempt = 0; attempt < maxRegenAttempts && !HasAnyAvailableMoves(); attempt++)
+        {
+            if (score != null) score.ResetForGridRegen();
+            if (grid != null) grid.Generate();
+
+            if (!showedPopup)
+            {
+                showedPopup = true;
+                ShowPopup("SHUFFLE!", new Color(0.2f, 0.8f, 1f));
+            }
+        }
     }
 }
