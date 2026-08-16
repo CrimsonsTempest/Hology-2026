@@ -37,7 +37,7 @@ public class UIController : MonoBehaviour
     }
 
     [ContextMenu("Change Day")]
-    public void ChangeDay()
+    public Coroutine  ChangeDay()
     {
         if (dayNightRoutine != null)
         {
@@ -45,6 +45,7 @@ public class UIController : MonoBehaviour
         }
 
         dayNightRoutine = StartCoroutine(AnimateDayNightLinear());
+        return dayNightRoutine;
     }
 
     IEnumerator AnimateDayNightLinear()

@@ -248,6 +248,7 @@ public class AZXGameController : MonoBehaviour
         }
         if (finalComboText != null) finalComboText.text = $"MAX COMBO\n{score.MaxCombo}";
         // Let the flow controller (LifeController) drive the panel entrance animation.
+        if (PlayerStatsDataManager.instance != null) PlayerStatsDataManager.instance.SaveData();
         GameOver?.Invoke();
     }
 

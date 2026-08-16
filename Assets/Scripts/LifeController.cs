@@ -43,6 +43,10 @@ public class LifeController : MonoBehaviour
     [Tooltip("The 'Press Space to Continue' label (gets a soft blinking pulse).")]
     public TextMeshProUGUI pressSpaceText;
 
+    public RectTransform slideGroup1;
+    public RectTransform setactivegroup;
+
+
     // =====================================================================
     //  Minigame canvas / grid
     // =====================================================================
@@ -80,12 +84,15 @@ public class LifeController : MonoBehaviour
 
     [Header("Timing (seconds)")]
     public float introFadeDuration = 0.4f;
-    public float canvasSlideDuration = 0.8f;
+    public float canvasSlideDuration = 2;
     public float gridDelay = 3f;
     public float gridSlideDuration = 0.6f;
     public float panelSlideDuration = 0.5f;
     public float countdownStepDuration = 1f;
-    public float changeDayBackgroundDuration = 5f;
+    public float slideDuration = 1f;
+    public float CanvasOffsetMultiplier = 2f;
+    
+    [Tooltip("Wait Seconds After Animation done before going to next day")]
     public float changeDayAnimationWait = 3f;
 
     [Header("Countdown")]
@@ -144,7 +151,7 @@ public class LifeController : MonoBehaviour
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(false);
-            continueButton.onClick.AddListener(OnContinuePressed);
+            //continueButton.onClick.AddListener(OnContinuePressed);
         }
         if (changeDayBackground != null) changeDayBackground.SetActive(false);
         if (sunObject != null) sunObject.SetActive(false);
@@ -162,13 +169,6 @@ public class LifeController : MonoBehaviour
 
     private void Update()
     {
-        // Existing behaviour: keep the saved data fresh every frame.
-        if (PlayerStatsDataManager.instance != null)
-        {
-            PlayerStatsDataManager.instance.LoadData();
-            Data = PlayerStatsDataManager.instance.Playerdata;
-        }
-
         if (State == FlowState.Intro)
         {
 #if ENABLE_INPUT_SYSTEM
@@ -369,13 +369,20 @@ public class LifeController : MonoBehaviour
             State = FlowState.Intro;
             yield break;
         }
-        if (gridContainerRoot == null)
-            gridContainerRoot = minigameCanvasRoot.Find("GridContainer") as RectTransform;
+        // if (gridContainerRoot == null)
+        //     gridContainerRoot = minigameCanvasRoot.Find("GridContainer") as RectTransform;
 
         minigameCanvasRoot.gameObject.SetActive(true);
+        slideGroup1.gameObject.SetActive(true);
+        
+        // float bottomOffset = -minigameCanvasRoot.rect.height * 1.2f;
+        // minigameCanvasRoot.anchoredPosition = new Vector2(0, bottomOffset);
+        // minigameCanvasRoot.DOAnchorPos(Vector2.zero, slideDuration).SetEase(Ease.OutBack);
+
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
 
-        yield return SlideFromBelow(minigameCanvasRoot, canvasSlideDuration);
+        yield return SlideFromBelow(slideGroup1, canvasSlideDuration,minigameCanvasRoot,CanvasOffsetMultiplier);
+
         State = FlowState.GridDelayed;
 
         // ---- 3. Short pause, then the grid slides in -------------------------------
@@ -384,9 +391,12 @@ public class LifeController : MonoBehaviour
         if (gridContainerRoot != null)
         {
             State = FlowState.GridSlidingIn;
+            setactivegroup.gameObject.SetActive(true);
             gridContainerRoot.gameObject.SetActive(true);
             yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
         }
+
+      
 
         // ---- 4. 3 - 2 - 1 - GO! ---------------------------------------------------
         State = FlowState.Countdown;
@@ -413,6 +423,16 @@ public class LifeController : MonoBehaviour
         Vector2 home = target.anchoredPosition;
         Vector2 start = home;
         start.y -= target.rect.height * 1.2f; // clearly below the visible area
+        target.anchoredPosition = start;
+        yield return target.DOAnchorPos(home, duration).SetEase(Ease.OutBack).WaitForCompletion();
+        target.anchoredPosition = home;
+    }
+    private IEnumerator SlideFromBelow(RectTransform target, float duration,RectTransform offsetReference, float OffsetMultiplier)
+    {
+        if (target == null) yield break;
+        Vector2 home = target.anchoredPosition;
+        Vector2 start = home;
+        start.y -= offsetReference.rect.height * OffsetMultiplier; // clearly below the visible area
         target.anchoredPosition = start;
         yield return target.DOAnchorPos(home, duration).SetEase(Ease.OutBack).WaitForCompletion();
         target.anchoredPosition = home;
@@ -505,9 +525,7 @@ public class LifeController : MonoBehaviour
         }
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
         
-        // 2. The DIFFERENT background, shown alone for a few seconds.
-        if (changeDayBackground != null) changeDayBackground.SetActive(true);
-        yield return new WaitForSeconds(changeDayBackgroundDuration);
+        
 
         // 3. Next day begins.
         State = FlowState.Changing;
@@ -516,10 +534,11 @@ public class LifeController : MonoBehaviour
         LoadDayUI();
 
        
-        if (UIController.instance != null) UIController.instance.ChangeDay();
+        if (UIController.instance != null){ 
+            
+            yield return UIController.instance.ChangeDay();}
 
-        Debug.Log("Waiting for the ChangeDay animation to finish before returning to the intro screen.");
-        // 4. Let the sun/moon curve finish before returning to the intro.
+        
         yield return new WaitForSeconds(changeDayAnimationWait);
         
 
