@@ -52,6 +52,11 @@ public class AZXGameController : MonoBehaviour
     [Tooltip("Seconds available each round. Editable here in the Inspector.")]
     public float timeLimit = 95f;
 
+    [Header("Lifecycle")]
+    [Tooltip("When false, Start() skips StartGame() so an external flow controller " +
+             "(e.g. LifeController) decides when the round actually begins.")]
+    public bool autoStartOnStart = true;
+
     [Header("Miss Animation")]
     [Tooltip("How far wrongly-selected tiles fall DOWN and stay (the -x^3 + 2x drop). They become unusable for the rest of the round.")]
     public float missJumpHeight = 40f;
@@ -85,6 +90,13 @@ public class AZXGameController : MonoBehaviour
     [Tooltip("Optional max-combo label on the game-over panel. Leave empty to skip.")]
     public TextMeshProUGUI finalComboText;
 
+    /// <summary>
+    /// Raised at the very end of EndGame(), AFTER the game-over panel has been
+    /// activated and its labels written. Lets an external flow controller
+    /// (LifeController) play the panel's entrance animation.
+    /// </summary>
+    public event System.Action GameOver;
+
     // ---------------------------------------------------------------------
     //  Runtime state
     // ---------------------------------------------------------------------
@@ -105,7 +117,7 @@ public class AZXGameController : MonoBehaviour
             grid.SelectionChanged += OnSelectionChanged;
             grid.SelectionResolved += OnSelectionResolved;
         }
-        StartGame();
+        if (autoStartOnStart) StartGame();
     }
 
     private void OnDisable()
@@ -151,11 +163,20 @@ public class AZXGameController : MonoBehaviour
             return;
         }
 
+        // A previous round may have left popup / tile animations running and the
+        // grid in a stale drag state; cancel them so this round starts clean.
+        StopAllCoroutines();
+        lastRenderedSeconds = int.MinValue; // force the timer label to repaint
+
         score.Reset();
         timeLeft = timeLimit;
         isGameActive = true;
 
-        if (grid != null) grid.InteractionEnabled = true;
+        if (grid != null)
+        {
+            grid.InteractionEnabled = true;
+            grid.CancelSelection(); // drop a drag left over from the previous round
+        }
 
         SetActive(gameOverPanel, false);
         SetActive(selectionBox, false);
@@ -184,18 +205,40 @@ public class AZXGameController : MonoBehaviour
     }
 
     /// <summary>
+    /// Stops the round without revealing the game-over panel. Freezes input,
+    /// cancels any in-flight popup / drag state and hides the interactive HUD.
+    /// Called from outside (e.g. a life/level controller) when the level ends so
+    /// the minigame goes quiet; StartGame() always restarts cleanly from here.
+    /// </summary>
+    public void StopGame()
+    {
+        isGameActive = false;
+        StopAllCoroutines(); // kill any popup coroutine still running from the old round
+
+        if (grid != null)
+        {
+            grid.InteractionEnabled = false;
+            grid.CancelSelection(); // abort a drag that was in flight at level end
+        }
+
+        SetActive(selectionBox, false);
+        SetActive(sumPreviewText, false);
+        SetActive(popupText, false);
+        SetActive(gameOverPanel, false);
+    }
+
+    /// <summary>
     /// Ends the round: freezes input, reveals the game-over panel and writes the
     /// results. Called with <paramref name="victory"/>=true when all goals are
     /// satisfied, otherwise when the timer expires.
     /// </summary>
+    [ContextMenu("End Game")]
+    void EndGameContextMenu() => EndGame(true);
     private void EndGame(bool victory = false)
     {
-        isGameActive = false;
-        if (grid != null) grid.InteractionEnabled = false;
+        StopGame(); // freeze the round, cancel animations and clear the drag HUD
 
-        SetActive(selectionBox, false);
-        SetActive(sumPreviewText, false);
-
+        // Now reveal the panel so the player can review the results.
         SetActive(gameOverPanel, true);
         if (finalScoreText != null)
         {
@@ -204,6 +247,8 @@ public class AZXGameController : MonoBehaviour
                 : $"TIME'S UP\nFINAL SCORE\n{score.Score}";
         }
         if (finalComboText != null) finalComboText.text = $"MAX COMBO\n{score.MaxCombo}";
+        // Let the flow controller (LifeController) drive the panel entrance animation.
+        GameOver?.Invoke();
     }
 
     // =====================================================================

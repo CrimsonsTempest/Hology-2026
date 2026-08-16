@@ -1,30 +1,24 @@
 using System.Collections;
-using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class UIController : MonoBehaviour
 {
-
-    //singleton
-    public static UIController instance{ get; private set; }
+    public static UIController instance { get; private set; }
 
     public GameObject MoonObject;
     public GameObject SunObject;
+    public GameObject BackgroundObject;
 
-    [Header("Day/Night Curve Animation")]
-    [Tooltip("Duration in seconds the moon and sun take to follow the curve.")]
-    [SerializeField] private float curveDuration = 3f;
+    [Header("Linear Slide Animation")]
+    [Tooltip("Duration in seconds for the sun and moon to slide.")]
+    [SerializeField] private float slideDuration = 3f;
 
-    [Tooltip("Starting x position on the curve y = 0.1 * x * x.")]
-    [SerializeField] private int curveStartX = -10;
-
-    [Tooltip("x position where the Sun is 'in the middle' - the animation stops here.")]
-    [SerializeField] private int curveMiddleX = 0;
-
-    [Tooltip("Z coordinate used when placing the moon and sun.")]
-    [SerializeField] private float moveZ = 0f;
+    [Tooltip("Extra padding in pixels to ensure objects go completely off-screen.")]
+    [SerializeField] private float offScreenPadding = 100f;
 
     private Coroutine dayNightRoutine;
+    [SerializeField] 
+    RectTransform canvasRect;
 
     void Awake()
     {
@@ -37,68 +31,74 @@ public class UIController : MonoBehaviour
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-    }
 
-
-
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+        // Fetch the root Canvas RectTransform to calculate screen edges dynamically
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    float CalculateCurve(int x)
-    {
-        return 0.1f * x * x;
-    }
-
+    [ContextMenu("Change Day")]
     public void ChangeDay()
     {
-        // Implementation for changing the day.
-        // Make the moon and sun follow the curve y = 0.1 * x * x (see CalculateCurve)
-        // for curveDuration seconds, stopping when the Sun reaches the middle.
         if (dayNightRoutine != null)
         {
             StopCoroutine(dayNightRoutine);
         }
 
-        dayNightRoutine = StartCoroutine(AnimateDayNight());
+        dayNightRoutine = StartCoroutine(AnimateDayNightLinear());
     }
 
-    IEnumerator AnimateDayNight()
+    IEnumerator AnimateDayNightLinear()
     {
+        if (canvasRect == null)
+        {
+            Debug.LogError("No Canvas found! The UIController must be a child of a Canvas for dynamic scaling.");
+            yield break;
+        }
+
         float elapsed = 0f;
 
-        // Move the moon and sun along the curve until the time has elapsed, at which
-        // point the Sun has arrived in the middle.
-        while (elapsed < curveDuration)
+        if (SunObject != null) SunObject.SetActive(true);
+        if (MoonObject != null) MoonObject.SetActive(true);
+        if (BackgroundObject != null) BackgroundObject.SetActive(true);
+
+        // Dynamically calculate exact screen boundaries based on current resolution
+        float halfScreenWidth = canvasRect.rect.width / 2f;
+        
+        // Assuming your objects are anchored to the Center
+        float rightEdgeX = halfScreenWidth + offScreenPadding; // Spot A
+        float centerX = 0f;                                    // Spot B
+        float leftEdgeX = -halfScreenWidth - offScreenPadding; // Spot C
+
+        // Preserve current Y and Z positions so they don't snap vertically
+        float startYSun = SunObject.transform.localPosition.y;
+        float startYMoon = MoonObject.transform.localPosition.y;
+        float startZ = SunObject.transform.localPosition.z;
+
+
+        Debug.Log("Starting day-night animation: Sun from right to center, Moon from center to left.");
+        while (elapsed < slideDuration)
         {
             elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / curveDuration);
+            float t = Mathf.Clamp01(elapsed / slideDuration);
 
-            // Drive x from the start to the middle over the duration; y follows 0.1 * x * x.
-            int x = Mathf.RoundToInt(Mathf.Lerp(curveStartX, curveMiddleX, t));
-            float y = CalculateCurve(x);
+            // Pure linear interpolation moving left
+            float xSun = Mathf.Lerp(rightEdgeX, centerX, t);
+            float xMoon = Mathf.Lerp(centerX, leftEdgeX, t);
 
-            // The Sun follows the curve; the Moon mirrors it on the opposite side.
-            SetObjectPosition(SunObject,  new Vector3(x,  y, moveZ));
-            SetObjectPosition(MoonObject, new Vector3(-x, y, moveZ));
+            SetObjectPosition(SunObject, new Vector3(xSun, startYSun, startZ));
+            SetObjectPosition(MoonObject, new Vector3(xMoon, startYMoon, startZ));
 
             yield return null;
         }
 
-        // Finish exactly with the Sun in the middle.
-        float endY = CalculateCurve(curveMiddleX);
-        SetObjectPosition(SunObject,  new Vector3(curveMiddleX, endY, moveZ));
-        SetObjectPosition(MoonObject, new Vector3(-curveMiddleX, endY, moveZ));
+       
+
+        Debug.Log("Optional pause at the end of the animation");
+        yield return new WaitForSeconds(1f); // Optional pause at the end of the animation
+
+        if (MoonObject != null) MoonObject.SetActive(false);
+        if (SunObject != null) SunObject.SetActive(false);
+        if (BackgroundObject != null) BackgroundObject.SetActive(false);
 
         dayNightRoutine = null;
     }
@@ -114,7 +114,7 @@ public class UIController : MonoBehaviour
         }
         else
         {
-            go.transform.position = position;
+            go.transform.localPosition = position;
         }
     }
 }

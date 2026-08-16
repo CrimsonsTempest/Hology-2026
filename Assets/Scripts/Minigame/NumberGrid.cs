@@ -191,6 +191,18 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
         currentlySelectedTiles.Clear();
     }
 
+    /// <summary>
+    /// Aborts any drag in progress: clears the drag flag and un-highlights /
+    /// forgets the current selection. Called by the game controller when a round
+    /// stops or restarts so stale pointer state from a previous board can never
+    /// leak into the next one.
+    /// </summary>
+    public void CancelSelection()
+    {
+        isDragging = false;
+        ClearSelection();
+    }
+
     // =====================================================================
     //  Pointer input & drag selection
     // =====================================================================
