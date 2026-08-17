@@ -20,6 +20,10 @@ public class UIController : MonoBehaviour
     [SerializeField] 
     RectTransform canvasRect;
 
+    public GameObject PauseMenu;
+    public GameObject SettingsMenu;
+
+
     void Awake()
     {
         if (FindObjectsOfType<UIController>().Length > 1)
@@ -34,6 +38,16 @@ public class UIController : MonoBehaviour
 
         // Fetch the root Canvas RectTransform to calculate screen edges dynamically
         
+    }
+
+
+    void Update()
+    {
+        
+        if (KeyboardController.Instance.IsKeyPressed("Escape"))
+        {
+            PauseMenu.SetActive(!PauseMenu.activeSelf);
+        }
     }
 
     [ContextMenu("Change Day")]
@@ -116,6 +130,32 @@ public class UIController : MonoBehaviour
         else
         {
             go.transform.localPosition = position;
+        }
+    }
+
+
+   public void TogglePauseMenu()
+    {
+        if (PauseMenu != null)
+        {
+            PauseMenu.SetActive(!PauseMenu.activeSelf);
+        }
+    }
+
+   public void ExitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+  public  void ToggleSettings()
+    {
+        if (SettingsMenu != null)
+        {
+            SettingsMenu.SetActive(!SettingsMenu.activeSelf);
         }
     }
 }

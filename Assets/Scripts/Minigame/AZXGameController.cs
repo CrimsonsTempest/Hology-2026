@@ -185,7 +185,6 @@ public class AZXGameController : MonoBehaviour
 
         UpdateTimerUI(true);
 
-        grid.Generate();
         EnsureAvailableMoves();
     }
 

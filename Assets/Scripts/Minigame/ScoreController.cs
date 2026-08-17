@@ -84,6 +84,8 @@ public class ScoreController : MonoBehaviour
 
     [Tooltip("Optional live combo label. Leave empty to keep the HUD unchanged.")]
     public TextMeshProUGUI comboText;
+    public NumberGrid grid;
+
 
     // ---------------------------------------------------------------------
     //  Runtime state
@@ -114,19 +116,21 @@ public class ScoreController : MonoBehaviour
         public readonly GameObject root;
         public readonly Image icon; // may be null (no sprite / row without an Image)
         public readonly TextMeshProUGUI label;
+        public readonly Slider progressBar; // optional progress bar (may be null)
 
-        public GoalRow(GameObject root, Image icon, TextMeshProUGUI label)
+        public GoalRow(GameObject root, Image icon, TextMeshProUGUI label, Slider progressBar )
         {
             this.root = root;
             this.icon = icon;
             this.label = label;
+            this.progressBar = progressBar;
         }
 
         public void SetProgress(int progress, ScoreGoal goal)
         {
             if (label == null) return;
             bool complete = progress >= goal.TotalAmount;
-            label.color = complete ? new Color(0.4f, 1f, 0.4f) : Color.white;
+            label.color = complete ? new Color(0.4f, 1f, 0.4f) : Color.black;
             label.text = complete
                 ?  goal.itemName + " Cukup!":  
                  string.Format("{0}({1}) {2}% dari {3}% yang dibutuhkan ", goal.itemName , goal.itemValue, progress, goal.TotalAmount);
@@ -134,6 +138,10 @@ public class ScoreController : MonoBehaviour
             if (icon != null)
             {
                 icon.color = complete ? new Color(1f, 1f, 1f, 0.5f) : Color.white;
+            }
+            if (progressBar != null)
+            {
+                progressBar.value = Mathf.Clamp01((float)progress / Mathf.Max(1, goal.TotalAmount));
             }
         }
     }
@@ -215,13 +223,11 @@ public class ScoreController : MonoBehaviour
         // Note: score and combo are intentionally left unchanged to preserve streak
     }
 
-    public void ResetForGridRegenPunishment()
+    public void ResetGridPunishment()
     {
-        BuildGoals();
-        currentCombo = 0;
-        IsRoundComplete = false;
-        RebuildGoalHUD();
-        // Note: score and combo are intentionally left unchanged to preserve streak
+        ResetForGridRegen();
+        ResetCombo();
+        grid.Generate();
     }
 
     // ---------------------------------------------------------------------
@@ -310,6 +316,11 @@ public class ScoreController : MonoBehaviour
 
     private void RebuildGoalHUD()
     {
+        foreach (Transform child in goalListRoot )
+{
+    Destroy(child.gameObject);
+}
+
         for (int i = goalRows.Count - 1; i >= 0; i--) DestroyRow(goalRows[i]);
         goalRows.Clear();
 
@@ -378,7 +389,10 @@ public class ScoreController : MonoBehaviour
             }
         }
 
-        return new GoalRow(rowGO, icon, label);
+        Slider progressBar = rowGO.GetComponentInChildren<Slider>(true);
+        
+
+        return new GoalRow(rowGO, icon, label, progressBar);
     }
 
     /// <summary>
@@ -429,7 +443,7 @@ public class ScoreController : MonoBehaviour
         if (force || score != lastRenderedScore)
         {
             lastRenderedScore = score;
-            scoreText.text = score.ToString();
+            scoreText.text = score.ToString()+" pts";
         }
     }
 

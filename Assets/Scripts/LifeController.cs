@@ -99,6 +99,15 @@ public class LifeController : MonoBehaviour
     [Tooltip("Phrases shown one after another, Plants-vs-Zombies style.")]
     public string[] countdownSteps = { "3", "2", "1", "GO!" };
 
+
+    // =====================================================================
+    //  Refrences to other scripts
+    // =====================================================================
+
+    ScoreController scoreController;
+
+
+
     // =====================================================================
     //  Runtime state
     // =====================================================================
@@ -172,8 +181,8 @@ public class LifeController : MonoBehaviour
         if (State == FlowState.Intro)
         {
 #if ENABLE_INPUT_SYSTEM
-            if (UnityEngine.InputSystem.Keyboard.current != null &&
-                UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (KeyboardController.Instance != null &&
+                KeyboardController.Instance.IsKeyPressed("Space"))
                 StartFlow();
 #else
             if (Input.GetKeyDown(KeyCode.Space)) StartFlow();
@@ -375,13 +384,22 @@ public class LifeController : MonoBehaviour
         minigameCanvasRoot.gameObject.SetActive(true);
         slideGroup1.gameObject.SetActive(true);
         
-        // float bottomOffset = -minigameCanvasRoot.rect.height * 1.2f;
-        // minigameCanvasRoot.anchoredPosition = new Vector2(0, bottomOffset);
-        // minigameCanvasRoot.DOAnchorPos(Vector2.zero, slideDuration).SetEase(Ease.OutBack);
+ 
+        if (minigameController != null)
+        {
+            if (minigameController.grid != null) minigameController.grid.Generate();
+            if (minigameController.score != null) minigameController.score.ResetForGridRegen();
+        }
 
+
+  
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
+        if (setactivegroup != null) setactivegroup.gameObject.SetActive(false);
 
         yield return SlideFromBelow(slideGroup1, canvasSlideDuration,minigameCanvasRoot,CanvasOffsetMultiplier);
+
+        
+        // Regenerate grid and reset goals before sliding in
 
         State = FlowState.GridDelayed;
 
@@ -391,9 +409,11 @@ public class LifeController : MonoBehaviour
         if (gridContainerRoot != null)
         {
             State = FlowState.GridSlidingIn;
-            setactivegroup.gameObject.SetActive(true);
             gridContainerRoot.gameObject.SetActive(true);
             yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
+            yield return new WaitForSeconds(0.2f); // a short pause before the countdown
+            setactivegroup.gameObject.SetActive(true);
+
         }
 
       
