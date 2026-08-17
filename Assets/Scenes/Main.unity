@@ -175,7 +175,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 37.5, y: 375}
-  numberText: {fileID: 2044197904}
   bgImage: {fileID: 9505109}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -275,7 +274,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -37.5, y: 300}
-  numberText: {fileID: 1845037471}
   bgImage: {fileID: 13307036}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1127,7 +1125,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 187.5, y: -75}
-  numberText: {fileID: 2083520857}
   bgImage: {fileID: 91220829}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1439,7 +1436,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: -112.5, y: 450}
-  numberText: {fileID: 1081648102}
   bgImage: {fileID: 118756505}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1676,7 +1672,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -262.5, y: -300}
-  numberText: {fileID: 421288019}
   bgImage: {fileID: 130663838}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -1913,7 +1908,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 187.5, y: -225}
-  numberText: {fileID: 1081204604}
   bgImage: {fileID: 157102069}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -2013,7 +2007,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: 112.5, y: -450}
-  numberText: {fileID: 668260767}
   bgImage: {fileID: 160317047}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -2113,7 +2106,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 112.5, y: 150}
-  numberText: {fileID: 200112619}
   bgImage: {fileID: 160897289}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -2487,7 +2479,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 187.5, y: 450}
-  numberText: {fileID: 423534754}
   bgImage: {fileID: 170874977}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -2587,7 +2578,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 262.5, y: 75}
-  numberText: {fileID: 2131275093}
   bgImage: {fileID: 185667576}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -3098,7 +3088,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: 37.5, y: -375}
-  numberText: {fileID: 1581938202}
   bgImage: {fileID: 210630112}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -3609,7 +3598,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 37.5, y: 75}
-  numberText: {fileID: 1946241631}
   bgImage: {fileID: 281669085}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -3709,7 +3697,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 37.5, y: 300}
-  numberText: {fileID: 1223149528}
   bgImage: {fileID: 283635061}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -4085,7 +4072,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 262.5, y: -150}
-  numberText: {fileID: 512473358}
   bgImage: {fileID: 313343593}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -4459,7 +4445,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: -262.5, y: 300}
-  numberText: {fileID: 1996926320}
   bgImage: {fileID: 340612772}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -5147,7 +5132,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -187.5, y: -375}
-  numberText: {fileID: 2059587259}
   bgImage: {fileID: 361581368}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -5247,7 +5231,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -262.5, y: 450}
-  numberText: {fileID: 835662743}
   bgImage: {fileID: 383263137}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6032,7 +6015,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: -187.5, y: -150}
-  numberText: {fileID: 726372414}
   bgImage: {fileID: 460431997}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6269,7 +6251,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -262.5, y: 150}
-  numberText: {fileID: 738618306}
   bgImage: {fileID: 483714571}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6369,7 +6350,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -112.5, y: 375}
-  numberText: {fileID: 339092553}
   bgImage: {fileID: 484799501}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6469,7 +6449,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -37.5, y: -75}
-  numberText: {fileID: 309993050}
   bgImage: {fileID: 487793401}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6569,7 +6548,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 37.5, y: 225}
-  numberText: {fileID: 2099710216}
   bgImage: {fileID: 491195644}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6669,7 +6647,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -37.5, y: 450}
-  numberText: {fileID: 270142568}
   bgImage: {fileID: 502121434}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -6769,7 +6746,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -37.5, y: 150}
-  numberText: {fileID: 800010779}
   bgImage: {fileID: 507593158}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7006,7 +6982,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 187.5, y: -150}
-  numberText: {fileID: 83524898}
   bgImage: {fileID: 517207326}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7243,7 +7218,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -187.5, y: 0}
-  numberText: {fileID: 1825538367}
   bgImage: {fileID: 523073546}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7480,7 +7454,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: -112.5, y: -75}
-  numberText: {fileID: 1524162596}
   bgImage: {fileID: 534935080}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7580,7 +7553,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 262.5, y: 150}
-  numberText: {fileID: 1798426692}
   bgImage: {fileID: 544489870}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7680,7 +7652,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 112.5, y: 0}
-  numberText: {fileID: 62088081}
   bgImage: {fileID: 549926201}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7867,7 +7838,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 37.5, y: 450}
-  numberText: {fileID: 1372685095}
   bgImage: {fileID: 567074028}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -7967,7 +7937,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: -37.5, y: -150}
-  numberText: {fileID: 918414486}
   bgImage: {fileID: 568474885}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -8204,7 +8173,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -187.5, y: 300}
-  numberText: {fileID: 2086081192}
   bgImage: {fileID: 606103156}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -8662,7 +8630,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: 112.5, y: -150}
-  numberText: {fileID: 1565748246}
   bgImage: {fileID: 645277657}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -8899,7 +8866,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -187.5, y: -450}
-  numberText: {fileID: 1694719067}
   bgImage: {fileID: 647209161}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -9302,7 +9268,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: -112.5, y: 150}
-  numberText: {fileID: 230231907}
   bgImage: {fileID: 724793893}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -9676,7 +9641,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: 37.5, y: 0}
-  numberText: {fileID: 1507310519}
   bgImage: {fileID: 746293626}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -10050,7 +10014,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -37.5, y: 0}
-  numberText: {fileID: 885799022}
   bgImage: {fileID: 767284553}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -10150,7 +10113,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 262.5, y: 450}
-  numberText: {fileID: 882572733}
   bgImage: {fileID: 783239386}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -10425,7 +10387,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: -112.5, y: -300}
-  numberText: {fileID: 331269076}
   bgImage: {fileID: 803612079}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -10525,7 +10486,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: -262.5, y: 75}
-  numberText: {fileID: 900874136}
   bgImage: {fileID: 803775746}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -10762,7 +10722,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: -37.5, y: -300}
-  numberText: {fileID: 1440643033}
   bgImage: {fileID: 821603972}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -11136,7 +11095,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 112.5, y: -75}
-  numberText: {fileID: 1727539572}
   bgImage: {fileID: 870809644}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -11236,7 +11194,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: -187.5, y: 450}
-  numberText: {fileID: 1202540848}
   bgImage: {fileID: 875413882}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -11336,7 +11293,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: -187.5, y: 75}
-  numberText: {fileID: 612109358}
   bgImage: {fileID: 878701104}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12121,7 +12077,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 37.5, y: -75}
-  numberText: {fileID: 1335956925}
   bgImage: {fileID: 904790577}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12221,7 +12176,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -37.5, y: -225}
-  numberText: {fileID: 1974886337}
   bgImage: {fileID: 910815789}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12458,7 +12412,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -37.5, y: -450}
-  numberText: {fileID: 1095415905}
   bgImage: {fileID: 961495967}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12595,7 +12548,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: -112.5, y: 0}
-  numberText: {fileID: 1230358873}
   bgImage: {fileID: 966119742}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12695,7 +12647,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 37.5, y: -300}
-  numberText: {fileID: 999493332}
   bgImage: {fileID: 975227020}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -12795,7 +12746,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -112.5, y: -375}
-  numberText: {fileID: 1476398336}
   bgImage: {fileID: 994064705}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -13032,7 +12982,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: 262.5, y: -225}
-  numberText: {fileID: 169787623}
   bgImage: {fileID: 1003804292}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -13269,7 +13218,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: 187.5, y: 0}
-  numberText: {fileID: 1752310650}
   bgImage: {fileID: 1020862491}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -13369,7 +13317,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: 262.5, y: -375}
-  numberText: {fileID: 122884276}
   bgImage: {fileID: 1023214865}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -13469,7 +13416,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: 112.5, y: 450}
-  numberText: {fileID: 1765481351}
   bgImage: {fileID: 1023811464}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -13569,7 +13515,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: -262.5, y: -150}
-  numberText: {fileID: 352759040}
   bgImage: {fileID: 1027118043}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -14010,7 +13955,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -112.5, y: 225}
-  numberText: {fileID: 452985659}
   bgImage: {fileID: 1040573543}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -14110,7 +14054,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: 187.5, y: -375}
-  numberText: {fileID: 766559373}
   bgImage: {fileID: 1044223252}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -14347,7 +14290,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 37.5, y: -450}
-  numberText: {fileID: 618011219}
   bgImage: {fileID: 1079216636}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -14858,7 +14800,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -112.5, y: -225}
-  numberText: {fileID: 526102607}
   bgImage: {fileID: 1110673655}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -15162,7 +15103,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 187.5, y: 75}
-  numberText: {fileID: 1530544248}
   bgImage: {fileID: 1141118213}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -15399,7 +15339,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 187.5, y: -300}
-  numberText: {fileID: 1057806561}
   bgImage: {fileID: 1151902557}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -15636,7 +15575,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 37.5, y: -225}
-  numberText: {fileID: 646047555}
   bgImage: {fileID: 1187213023}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -15873,7 +15811,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -262.5, y: -75}
-  numberText: {fileID: 1147964539}
   bgImage: {fileID: 1211341202}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -15973,7 +15910,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 112.5, y: 300}
-  numberText: {fileID: 1019753848}
   bgImage: {fileID: 1214560111}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -16073,7 +16009,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 262.5, y: 0}
-  numberText: {fileID: 1411213583}
   bgImage: {fileID: 1222467937}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -16584,7 +16519,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: 187.5, y: 300}
-  numberText: {fileID: 147917406}
   bgImage: {fileID: 1262646102}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -16684,7 +16618,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 187.5, y: 375}
-  numberText: {fileID: 902888808}
   bgImage: {fileID: 1263951142}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -16784,7 +16717,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: 112.5, y: 375}
-  numberText: {fileID: 1177939507}
   bgImage: {fileID: 1264456657}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -16884,7 +16816,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 262.5, y: -450}
-  numberText: {fileID: 1036784331}
   bgImage: {fileID: 1271703319}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -17470,7 +17401,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 37.5, y: 150}
-  numberText: {fileID: 2036160222}
   bgImage: {fileID: 1340942399}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -17570,7 +17500,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 262.5, y: 225}
-  numberText: {fileID: 888371369}
   bgImage: {fileID: 1342894271}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -18083,7 +18012,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: -37.5, y: 375}
-  numberText: {fileID: 1765554969}
   bgImage: {fileID: 1388811680}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -18798,7 +18726,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -37.5, y: -375}
-  numberText: {fileID: 198792030}
   bgImage: {fileID: 1442269937}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -19114,7 +19041,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: -112.5, y: 300}
-  numberText: {fileID: 1994699299}
   bgImage: {fileID: 1497845237}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -19313,7 +19239,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -187.5, y: -75}
-  numberText: {fileID: 1562911585}
   bgImage: {fileID: 1504231073}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -19961,7 +19886,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: 112.5, y: 225}
-  numberText: {fileID: 1535896118}
   bgImage: {fileID: 1543732972}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -20061,7 +19985,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -112.5, y: 75}
-  numberText: {fileID: 63985569}
   bgImage: {fileID: 1546177797}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -20161,7 +20084,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: 262.5, y: -75}
-  numberText: {fileID: 1241853493}
   bgImage: {fileID: 1550919550}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -20674,7 +20596,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: -37.5, y: 225}
-  numberText: {fileID: 429498161}
   bgImage: {fileID: 1579835078}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -21048,7 +20969,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -262.5, y: -225}
-  numberText: {fileID: 1040521365}
   bgImage: {fileID: 1613714322}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -21148,7 +21068,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: 112.5, y: -300}
-  numberText: {fileID: 245117365}
   bgImage: {fileID: 1644226672}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -21385,7 +21304,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 262.5, y: -300}
-  numberText: {fileID: 458892442}
   bgImage: {fileID: 1693515816}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -21622,7 +21540,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 262.5, y: 300}
-  numberText: {fileID: 95312497}
   bgImage: {fileID: 1697787233}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -21837,7 +21754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1728737175
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22016,6 +21933,16 @@ MonoBehaviour:
   spacing: 5
   tileSize: {x: 70, y: 70}
   tilePrefab: {fileID: 4599861811495494000, guid: e066f68b7224db54297498ef47ee80a8, type: 3}
+  numberSprites:
+  - {fileID: -3599744706277592492, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -752585499927504765, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -3111062308285965307, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -2679612207400207359, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: 8098943311738534697, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -3373150572312754690, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -5097917104567112414, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: -3442915224072741398, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
+  - {fileID: 8959630293263918861, guid: d5e33c72b67ec7c409bd306989b922b4, type: 3}
 --- !u!1 &1734402975
 GameObject:
   m_ObjectHideFlags: 0
@@ -22072,7 +21999,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -187.5, y: 225}
-  numberText: {fileID: 1806722158}
   bgImage: {fileID: 1734402978}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -22172,7 +22098,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -262.5, y: 375}
-  numberText: {fileID: 1606226811}
   bgImage: {fileID: 1750038947}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -22484,7 +22409,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 112.5, y: -225}
-  numberText: {fileID: 1966657494}
   bgImage: {fileID: 1757769519}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -22858,7 +22782,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: -187.5, y: 150}
-  numberText: {fileID: 2103093929}
   bgImage: {fileID: 1770103705}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -23558,7 +23481,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: -262.5, y: 225}
-  numberText: {fileID: 2086808963}
   bgImage: {fileID: 1834340528}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -23870,7 +23792,6 @@ MonoBehaviour:
   value: 9
   isCleared: 0
   gridPosition: {x: 187.5, y: 150}
-  numberText: {fileID: 77501598}
   bgImage: {fileID: 1849362351}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -24045,7 +23966,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: -262.5, y: 0}
-  numberText: {fileID: 2018837958}
   bgImage: {fileID: 1876824063}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -24145,7 +24065,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: 37.5, y: -150}
-  numberText: {fileID: 1899126087}
   bgImage: {fileID: 1892160856}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -24245,7 +24164,6 @@ MonoBehaviour:
   value: 5
   isCleared: 0
   gridPosition: {x: -112.5, y: -450}
-  numberText: {fileID: 761250424}
   bgImage: {fileID: 1897892456}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -24482,7 +24400,6 @@ MonoBehaviour:
   value: 1
   isCleared: 0
   gridPosition: {x: -112.5, y: -150}
-  numberText: {fileID: 1113166864}
   bgImage: {fileID: 1913340848}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -24792,7 +24709,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: 187.5, y: 225}
-  numberText: {fileID: 1330497816}
   bgImage: {fileID: 1947370068}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -25029,7 +24945,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: 112.5, y: -375}
-  numberText: {fileID: 569693414}
   bgImage: {fileID: 1970626724}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -25677,7 +25592,6 @@ MonoBehaviour:
   value: 7
   isCleared: 0
   gridPosition: {x: -262.5, y: -375}
-  numberText: {fileID: 1303564936}
   bgImage: {fileID: 1996594122}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -25914,7 +25828,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 262.5, y: 375}
-  numberText: {fileID: 1355527342}
   bgImage: {fileID: 2013217581}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -26249,7 +26162,6 @@ MonoBehaviour:
   value: 2
   isCleared: 0
   gridPosition: {x: -262.5, y: -450}
-  numberText: {fileID: 1972144658}
   bgImage: {fileID: 2026732137}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -26623,7 +26535,6 @@ MonoBehaviour:
   value: 4
   isCleared: 0
   gridPosition: {x: -187.5, y: 375}
-  numberText: {fileID: 344522756}
   bgImage: {fileID: 2056000630}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -26860,7 +26771,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: 187.5, y: -450}
-  numberText: {fileID: 846459078}
   bgImage: {fileID: 2060699223}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -27017,7 +26927,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -187.5, y: -225}
-  numberText: {fileID: 88046764}
   bgImage: {fileID: 2082346632}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -27391,7 +27300,6 @@ MonoBehaviour:
   value: 8
   isCleared: 0
   gridPosition: {x: -187.5, y: -300}
-  numberText: {fileID: 161517386}
   bgImage: {fileID: 2086249566}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -27815,7 +27723,6 @@ MonoBehaviour:
   value: 3
   isCleared: 0
   gridPosition: {x: 112.5, y: 75}
-  numberText: {fileID: 2119977702}
   bgImage: {fileID: 2100399232}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
@@ -28052,7 +27959,6 @@ MonoBehaviour:
   value: 6
   isCleared: 0
   gridPosition: {x: -37.5, y: 75}
-  numberText: {fileID: 207523407}
   bgImage: {fileID: 2113776098}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

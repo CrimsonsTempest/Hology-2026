@@ -93,11 +93,12 @@ MonoBehaviour:
   y: 0
   value: 0
   isCleared: 0
-  numberText: {fileID: 0}
-  bgImage: {fileID: 0}
+  gridPosition: {x: 0, y: 0}
+  bgImage: {fileID: 3897790212936178181}
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   clearedColor: {r: 0, g: 0, b: 0, a: 0}
+  fallenColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.55}
 --- !u!1 &7987993254814477415
 GameObject:
   m_ObjectHideFlags: 0

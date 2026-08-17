@@ -56,6 +56,10 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     [Tooltip("Prefab carrying a NumberTile component (one per grid cell).")]
     public GameObject tilePrefab;
 
+[Tooltip("Sprites for the numbered tiles")]
+    [SerializeField] Sprite[] numberSprites; // Sprites for numbers 0..9
+
+
     // ---------------------------------------------------------------------
     //  Events  (consumed by AZXGameController)
     // ---------------------------------------------------------------------
@@ -81,6 +85,7 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
 
     private NumberTile[,] grid;                 // [x, y] lookup of every tile on the board.
     private int lastTargetSum = 10;             // Remembered so editor re-generate uses the same rule.
+    private int _tileval; 
 
     private Vector2 startDragPosition;          // Drag start in grid-local space.
     private bool isDragging;
@@ -139,8 +144,10 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
                 rt.sizeDelta = tileSize;
 
                 NumberTile tile = tileObj.GetComponent<NumberTile>();
-                tile.AutoBind();                                 
-                tile.Setup(x, y, UnityEngine.Random.Range(1, 10));
+                tile.AutoBind();             
+
+                _tileval = UnityEngine.Random.Range(1, 10);
+                tile.Setup(x, y, _tileval, numberSprites[_tileval-1]);
                 tile.gridPosition = rt.anchoredPosition;   // remember the slot for the miss-jump settle
                 grid[x, y] = tile;
             }

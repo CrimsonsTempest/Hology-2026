@@ -34,7 +34,7 @@
         // --- Visual references ------------------------------------------------
 
         [Header("Visual References")]
-        [SerializeField] private TextMeshProUGUI numberText;   // Label displaying 'value'.
+
         [SerializeField] private Image bgImage;                 // Coloured tile background.
 
         [Header("Colours")]
@@ -47,19 +47,17 @@
         /// (Re)initialises the tile with a fresh position, value and visual state.
         /// Called both at board generation and when a tile must be re-rolled.
         /// </summary>
-        public void Setup(int x, int y, int val)
+        public void Setup(int x, int y, int val, Sprite numberSprite)
         {
             this.x = x;
             this.y = y;
             this.value = val;
             this.isCleared = false;
 
-            if (numberText != null)
+            if (bgImage != null)
             {
-                numberText.text = val.ToString();
-                numberText.gameObject.SetActive(true);
+                bgImage.sprite = numberSprite;
             }
-            if (bgImage != null) bgImage.color = defaultColor;
         }
 
         /// <summary>Highlights (or un-highlights) the tile. Cleared tiles are ignored.</summary>
@@ -73,7 +71,6 @@
         public void ClearTile()
         {
             isCleared = true;
-            if (numberText != null) numberText.gameObject.SetActive(false);
             if (bgImage != null) bgImage.color = clearedColor;
         }
 
@@ -84,7 +81,6 @@
         /// </summary>
         public void AutoBind()
         {
-            if (numberText == null) numberText = GetComponentInChildren<TextMeshProUGUI>();
             if (bgImage == null) bgImage = GetComponent<Image>();
         }
 
@@ -159,6 +155,5 @@
         {
             isCleared = true;
             if (bgImage != null) bgImage.color = fallenColor;
-            if (numberText != null) numberText.color = fallenColor;
         }
     }
