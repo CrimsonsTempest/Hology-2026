@@ -19027,7 +19027,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 170, y: 170}
+  m_SizeDelta: {x: 340, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1333283749
 MonoBehaviour:
@@ -19042,14 +19042,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.95, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 5171620052182643515, guid: 3f65a430c67e8594e900ae2ea5b8851c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -19864,8 +19864,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3013173806797179950, guid: dbefeaaf75d7b2f43adf97f14833b2e6, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -25107,14 +25107,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 944841639488940509, guid: 52698ef3acb1b984ebd42e523d1c5ada, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -25149,7 +25149,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1047.1, y: 0}
-  m_SizeDelta: {x: 170, y: 170}
+  m_SizeDelta: {x: 340, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1758743319
 GameObject:
@@ -28535,14 +28535,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8a69c8403a24eb47b18037a06808b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIController
-  MoonObject: {fileID: 1333283747}
-  SunObject: {fileID: 1757250587}
-  BackgroundObject: {fileID: 1413232239}
-  slideDuration: 3
+  MoonObject: {fileID: 1333283748}
+  SunObject: {fileID: 1757250590}
+  BackgroundObject: {fileID: 1413232241}
+  slideDuration: 1
   offScreenPadding: 100
   canvasRect: {fileID: 558071864}
-  PauseMenu: {fileID: 0}
-  SettingsMenu: {fileID: 0}
+  PauseMenu: {fileID: 725803015}
+  SettingsMenu: {fileID: 725803015}
+  WaitSun: 1
+  WaitMoon: 1
+  WaitEnd: 2
+  BounceModifier: 0.1
+  ease: 24
+  sunBGColor: {r: 0.9607844, g: 0.8705883, b: 0.7019608, a: 1}
+  moonBGColor: {r: 0.09803922, g: 0.09803922, b: 0.4392157, a: 1}
 --- !u!4 &2099353295
 Transform:
   m_ObjectHideFlags: 0
