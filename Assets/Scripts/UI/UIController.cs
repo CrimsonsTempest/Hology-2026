@@ -1,17 +1,20 @@
 using System.Collections;
 using UnityEngine;
+using DG.Tweening;
+using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class UIController : MonoBehaviour
 {
     public static UIController instance { get; private set; }
 
-    public GameObject MoonObject;
-    public GameObject SunObject;
-    public GameObject BackgroundObject;
+    public RectTransform MoonObject;
+    public RectTransform SunObject;
+    public Image BackgroundObject;
 
     [Header("Linear Slide Animation")]
     [Tooltip("Duration in seconds for the sun and moon to slide.")]
-    [SerializeField] private float slideDuration = 3f;
+    [SerializeField]  float slideDuration = 3f;
 
     [Tooltip("Extra padding in pixels to ensure objects go completely off-screen.")]
     [SerializeField] private float offScreenPadding = 100f;
@@ -22,6 +25,8 @@ public class UIController : MonoBehaviour
 
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
+
+
 
 
     void Awake()
@@ -44,7 +49,7 @@ public class UIController : MonoBehaviour
     void Update()
     {
         
-        if (KeyboardController.Instance.IsKeyPressed("Escape"))
+        if (KeyboardController.Instance!=null && KeyboardController.Instance.IsKeyPressed("Escape"))
         {
             PauseMenu.SetActive(!PauseMenu.activeSelf);
         }
@@ -62,6 +67,20 @@ public class UIController : MonoBehaviour
         return dayNightRoutine;
     }
 
+
+
+
+    public float WaitSun;
+    public float WaitMoon;
+    public float WaitEnd;
+    public float BounceModifier;
+    [SerializeField]
+    public Ease ease;
+    public Color sunBGColor = Color.wheat;
+    public Color moonBGColor = Color.midnightBlue;
+
+
+
     IEnumerator AnimateDayNightLinear()
     {
         if (canvasRect == null)
@@ -70,50 +89,55 @@ public class UIController : MonoBehaviour
             yield break;
         }
 
-        float elapsed = 0f;
 
-        if (SunObject != null) SunObject.SetActive(true);
-        if (MoonObject != null) MoonObject.SetActive(true);
-        if (BackgroundObject != null) BackgroundObject.SetActive(true);
+        if (SunObject != null) SunObject.gameObject.SetActive(true);
+        if (MoonObject != null) MoonObject.gameObject.SetActive(true);
+        if (BackgroundObject != null) BackgroundObject.gameObject.SetActive(true);
 
         // Dynamically calculate exact screen boundaries based on current resolution
-        float halfScreenWidth = canvasRect.rect.width / 2f;
+        float OneThreeQuartersScreenWidth = canvasRect.rect.width *7/4f;
         
         // Assuming your objects are anchored to the Center
-        float rightEdgeX = halfScreenWidth + offScreenPadding; // Spot A
-        float centerX = 0f;                                    // Spot B
-        float leftEdgeX = -halfScreenWidth - offScreenPadding; // Spot C
+        Vector2 Middle =canvasRect.rect.center;
+        Vector2 FirstQueue=Middle + new Vector2(0, OneThreeQuartersScreenWidth);
+        Vector2 OffScreen = Middle + new Vector2(0, -OneThreeQuartersScreenWidth);
 
         // Preserve current Y and Z positions so they don't snap vertically
-        float startYSun = SunObject.transform.localPosition.y;
-        float startYMoon = MoonObject.transform.localPosition.y;
-        float startZ = SunObject.transform.localPosition.z;
+
+        // 1. Spawn Sun in middle, Moon on FirstQueue, wait $WaitSun secs
+        BackgroundObject.color = sunBGColor;
+       SunObject.anchoredPosition = Middle;
+       MoonObject.anchoredPosition = FirstQueue;
+       yield return new WaitForSeconds(WaitSun);
 
 
-        Debug.Log("Starting day-night animation: Sun from right to center, Moon from center to left.");
-        while (elapsed < slideDuration)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / slideDuration);
+        // 2. Animate Sun to Offscreen, Moon to Middle
 
-            // Pure linear interpolation moving left
-            float xSun = Mathf.Lerp(rightEdgeX, centerX, t);
-            float xMoon = Mathf.Lerp(centerX, leftEdgeX, t);
+        BackgroundObject.DOColor(moonBGColor,slideDuration).SetEase(Ease.InOutSine);
+        SunObject.DOAnchorPos( OffScreen, slideDuration).SetEase(ease,BounceModifier);
+        MoonObject.DOAnchorPos( Middle, slideDuration).SetEase(ease,BounceModifier);
+        yield return new WaitForSeconds(slideDuration + WaitMoon);
 
-            SetObjectPosition(SunObject, new Vector3(xSun, startYSun, startZ));
-            SetObjectPosition(MoonObject, new Vector3(xMoon, startYMoon, startZ));
+        // 3. Animate Moon to Offscreen, Sun from FirstQueue to Middle
+        BackgroundObject.DOColor(sunBGColor,slideDuration).SetEase(Ease.InOutSine);
+        SunObject.anchoredPosition = FirstQueue;
+        MoonObject.DOAnchorPos( OffScreen, slideDuration).SetEase(ease,BounceModifier);
+        SunObject.DOAnchorPos( Middle, slideDuration).SetEase(ease,BounceModifier);
+        yield return new WaitForSeconds(slideDuration + WaitEnd);
 
-            yield return null;
-        }
+
+
+
+       
 
        
 
         Debug.Log("Optional pause at the end of the animation");
         yield return new WaitForSeconds(1f); // Optional pause at the end of the animation
 
-        if (MoonObject != null) MoonObject.SetActive(false);
-        if (SunObject != null) SunObject.SetActive(false);
-        if (BackgroundObject != null) BackgroundObject.SetActive(false);
+        if (MoonObject != null) MoonObject.gameObject.SetActive(false);
+        if (SunObject != null) SunObject.gameObject.SetActive(false);
+        if (BackgroundObject != null) BackgroundObject.gameObject.SetActive(false);
 
         dayNightRoutine = null;
     }
@@ -158,4 +182,7 @@ public class UIController : MonoBehaviour
             SettingsMenu.SetActive(!SettingsMenu.activeSelf);
         }
     }
+
+
+  
 }

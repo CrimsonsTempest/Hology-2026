@@ -61,6 +61,8 @@ public class LifeController : MonoBehaviour
     [Tooltip("Big centre label used by the 3, 2, 1, GO! countdown.")]
     public TextMeshProUGUI countdownText;
 
+    public RectTransform TasksToThrow;
+
     // =====================================================================
     //  Next day
     // =====================================================================
@@ -416,6 +418,11 @@ public class LifeController : MonoBehaviour
 
         }
 
+        // 3.5 task is thrown from face
+
+        yield return ThrowToWallFakedZ(TasksToThrow,Vector2.zero,TasksToThrow.anchoredPosition,0.5f,5).WaitForCompletion();
+
+
       
 
         // ---- 4. 3 - 2 - 1 - GO! ---------------------------------------------------
@@ -617,5 +624,42 @@ public class LifeController : MonoBehaviour
             promptPulseTween.Kill();
         promptPulseTween = null;
         if (pressSpaceText != null) pressSpaceText.alpha = 1f;
+    }
+
+
+
+    /// <summary>
+    /// Fakes Z-depth by animating scale and position to make a UI element look like it's thrown at the wall.
+    /// </summary>
+    public static Sequence ThrowToWallFakedZ(
+        RectTransform uiElement, 
+        Vector2 startPos, 
+        Vector2 endPos, 
+        float duration = 0.5f, 
+        float startScale = 5f)
+    {
+        // 1. Instantly snap to the starting "in your face" state
+        uiElement.anchoredPosition = startPos;
+        uiElement.localScale = Vector3.one * startScale;
+        
+        // Optional: Start slightly rotated for extra physical weight
+        uiElement.localRotation = Quaternion.Euler(0, 0, 15f);
+        uiElement.gameObject.SetActive(true);
+
+        // 2. Create a DOTween Sequence to play animations simultaneously
+        Sequence throwSeq = DOTween.Sequence();
+
+        // 3. Animate Position (Moves to the wall)
+        // Ease.InExpo makes it accelerate as it gets further away from the camera
+        throwSeq.Insert(0, uiElement.DOAnchorPos(endPos, duration).SetEase(Ease.InExpo));
+
+        // 4. Animate Scale (Fakes the depth)
+        // Ease.OutBack is the magic here: it shrinks past 1 (e.g., to 0.8) and snaps back to 1, creating the impact
+        throwSeq.Insert(0, uiElement.DOScale(Vector3.one, duration).SetEase(Ease.OutBack));
+
+        // 5. Animate Rotation (Snaps perfectly straight on impact)
+        throwSeq.Insert(0, uiElement.DORotate(Vector3.zero, duration).SetEase(Ease.OutBack));
+
+        return throwSeq;
     }
 }
