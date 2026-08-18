@@ -46,6 +46,8 @@ public class LifeController : MonoBehaviour
     public RectTransform slideGroup1;
     public RectTransform setactivegroup;
 
+    public GameObject RCSimage;
+
 
     // =====================================================================
     //  Minigame canvas / grid
@@ -357,8 +359,35 @@ public class LifeController : MonoBehaviour
         flowRoutine = StartCoroutine(RunFlow());
     }
 
+    private int clickCount = 0;
+    private bool allowThrow = false;
+
+    int[] buttonpos = { 60, 0, 240 ,120};
+    [SerializeField]  RectTransform button;
+     public void PressRSC()
+    {
+        clickCount++;
+        button.DOLocalRotate(new Vector3(0, 0, buttonpos[clickCount % 4]), 0.5f);
+        if (clickCount >= 3)
+        {
+            allowThrow = true;
+            //button.localRotation = Quaternion.Euler(0, 0, buttonpos[clickCount % 4]);
+            clickCount = 0;
+        }
+        
+    }
     private IEnumerator RunFlow()
     {
+
+         // --- 0. set everything disabled before starting the flow --------------------------------------
+        if (minigameCanvasRoot != null) minigameCanvasRoot.gameObject.SetActive(false);
+        if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
+        if (setactivegroup != null) setactivegroup.gameObject.SetActive(false);
+        if (TasksToThrow != null) TasksToThrow.gameObject.SetActive(false);
+        if (slideGroup1 != null) slideGroup1.gameObject.SetActive(false);
+        if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
+        if (RCSimage != null) RCSimage.SetActive(true);
+
         // ---- 1. Fade the intro out -------------------------------------------------
         StopPromptPulse();
         if (introCanvas != null)
@@ -405,6 +434,20 @@ public class LifeController : MonoBehaviour
 
         State = FlowState.GridDelayed;
 
+
+
+        // 2.5 task is thrown from face
+
+
+        // wait for button to be pressed , tunggu 3 detik before throwing the task
+        yield return new WaitUntil(() => allowThrow == true);
+        if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
+        yield return new WaitForSeconds(3f);
+
+        yield return ThrowToWallFakedZ(TasksToThrow,Vector2.zero,TasksToThrow.anchoredPosition,0.5f,5).WaitForCompletion();
+
+
+
         // ---- 3. Short pause, then the grid slides in -------------------------------
         yield return new WaitForSeconds(gridDelay);
 
@@ -413,14 +456,13 @@ public class LifeController : MonoBehaviour
             State = FlowState.GridSlidingIn;
             gridContainerRoot.gameObject.SetActive(true);
             yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
+            RCSimage.SetActive(false);
             yield return new WaitForSeconds(0.2f); // a short pause before the countdown
             setactivegroup.gameObject.SetActive(true);
-
         }
 
-        // 3.5 task is thrown from face
 
-        yield return ThrowToWallFakedZ(TasksToThrow,Vector2.zero,TasksToThrow.anchoredPosition,0.5f,5).WaitForCompletion();
+        
 
 
       
