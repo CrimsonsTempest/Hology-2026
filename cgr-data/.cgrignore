@@ -1,0 +1,26 @@
+# Unity-generated / unnecessary for code-graph-rag analysis
+Library/
+Temp/
+Build/
+obj/
+Bin/
+ExportedObject/
+*.csproj
+*.sln
+# Visual Studio / Rider
+.vs/
+.idea/
+# OS-generated
+Thumbs.db
+.DS_Store
+# Large asset files (skip unless you need them in the graph)
+*.png
+*.jpg
+*.jpeg
+*.fbx
+*.max
+*.blend
+*.mov
+*.mp4
+*.wav
+*.mp3
