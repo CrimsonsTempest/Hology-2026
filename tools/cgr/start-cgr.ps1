@@ -12,6 +12,31 @@
 #  require an API key.
 # ============================================================================
 
+# Ensure ALL Write-Host / log messages go to Stderr ([Console]::Error) so Stdout
+# remains 100% clean for stdio MCP JSON-RPC messages when cgr mcp-server starts.
+function Write-Stderr([string]$Message = "") {
+    if ($null -ne $Message) {
+        [System.Console]::Error.WriteLine($Message)
+    } else {
+        [System.Console]::Error.WriteLine("")
+    }
+}
+
+function Write-Host {
+    param(
+        [Parameter(ValueFromPipeline=$true)]
+        [object]$Object = "",
+        [string]$ForegroundColor,
+        [string]$BackgroundColor,
+        [switch]$NoNewline
+    )
+    if ($null -ne $Object) {
+        [System.Console]::Error.WriteLine($Object.ToString())
+    } else {
+        [System.Console]::Error.WriteLine("")
+    }
+}
+
 $here = $MyInvocation.MyCommand.Path
 $toolsDir   = Split-Path $here -Parent            # ...\tools\cgr
 $toolsRoot  = Split-Path $toolsDir -Parent        # ...\tools
@@ -35,7 +60,7 @@ if ($args.Length -gt 0) {
 
 # --- 1. Confirm Docker is reachable ------------------------------------------
 Write-Host "Checking Docker engine ..." -ForegroundColor Cyan
-$dockerCheck = docker ps 2>$null
+$dockerCheck = docker ps 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Docker is not responding. Start Docker Desktop, then re-run." -ForegroundColor Red
     exit 1
@@ -48,12 +73,17 @@ Push-Location $projectRoot
 try {
     # daemon up returns non-zero even on success (harmless socket-shutdown noise),
     # so do NOT gate on its exit code - verify reachability via `daemon status`.
-    cgr daemon up
+    $daemonUpOut = cgr daemon up 2>&1 | Out-String
+    if ($daemonUpOut.Trim()) {
+        Write-Host $daemonUpOut.Trim()
+    }
 
     $status = cgr daemon status 2>$null | Out-String
     $mgOk  = $status -match "memgraph:.*17447.*reachable=True"
     $qdOk  = $status -match "qdrant:.*6333.*reachable=True"
-    Write-Host $status.Trim()
+    if ($status.Trim()) {
+        Write-Host $status.Trim()
+    }
     if (-not ($mgOk -and $qdOk)) {
         Write-Host "[start-cgr] Stack is not healthy yet (memgraph=$mgOk qdrant=$qdOk)." -ForegroundColor Red
         exit 1
