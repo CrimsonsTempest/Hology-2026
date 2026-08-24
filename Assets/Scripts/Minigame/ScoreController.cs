@@ -21,6 +21,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 /// <summary>
@@ -28,6 +29,26 @@ using UnityEngine.UI;
 /// </summary>
 public class ScoreController : MonoBehaviour
 {
+
+    //  Singleton
+
+    public static ScoreController Instance { get; private set; }
+
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+
+
+
     // ---------------------------------------------------------------------
     //  Scoring & combo tuning  (Inspector)
     // ---------------------------------------------------------------------
@@ -47,11 +68,14 @@ public class ScoreController : MonoBehaviour
     [Tooltip("ScriptableObject holding the goal list (name / value / amount / sprite). " +
              "When null or empty the classic '10 amounts of 10' goal is used.")]
     public AZXGoalConfig goalConfig;
+    public List<AZXGoalConfig> goalConfigs;
+    public int day;
 
     /// <summary>Fallback goal used when no ScriptableObject is configured.</summary>
     public const string DefaultGoalName = "Target";
     public const int DefaultGoalValue = 10;
     public const int DefaultGoalAmount = 10;
+    public const int DefaultLimitWidth = 10;
 
     // ---------------------------------------------------------------------
     //  Goal HUD (left corner)
@@ -116,16 +140,20 @@ public class ScoreController : MonoBehaviour
         public readonly GameObject root;
         public readonly Image icon; // may be null (no sprite / row without an Image)
         public readonly TextMeshProUGUI label;
-        public readonly Slider progressBar; // optional progress bar (may be null)
+        public readonly Slider progressBar; //  progress bar 
+        public readonly RectTransform progresslimit; // progress bar transform
 
-        public GoalRow(GameObject root, Image icon, TextMeshProUGUI label, Slider progressBar )
+
+        public GoalRow(GameObject root, Image icon, TextMeshProUGUI label, Slider progressBar, RectTransform progresslimit)
         {
             this.root = root;
             this.icon = icon;
             this.label = label;
             this.progressBar = progressBar;
+            this.progresslimit = progresslimit;
         }
 
+        private RectTransform fillRect;
         public void SetProgress(int progress, ScoreGoal goal)
         {
             if (label == null) return;
@@ -141,7 +169,15 @@ public class ScoreController : MonoBehaviour
             }
             if (progressBar != null)
             {
-                progressBar.value = Mathf.Clamp01((float)progress / Mathf.Max(1, goal.TotalAmount));
+                progressBar.value = Mathf.Clamp01((float)progress /100f);
+            }
+            if (progresslimit != null)
+            {
+                if (fillRect == null)
+                    fillRect = progressBar.transform.Find("Fill Area/Fill").GetComponent<RectTransform>();
+                float xPos = (-fillRect.rect.width / 2f) + (fillRect.rect.width * (goal.PercentageNeedAmount * 0.01f));
+                progresslimit.anchoredPosition = new Vector2(xPos, fillRect.anchoredPosition.y);
+                progresslimit.sizeDelta = new Vector2(DefaultLimitWidth, fillRect.rect.height);
             }
         }
     }
@@ -224,7 +260,8 @@ public class ScoreController : MonoBehaviour
     }
 
     public void ResetGridPunishment()
-    {
+    {//check if game is started and reset the grid if the game is started
+        if (grid == null || grid.isActiveAndEnabled == false) return;
         ResetForGridRegen();
         ResetCombo();
         grid.Generate();
@@ -281,6 +318,12 @@ public class ScoreController : MonoBehaviour
     private void BuildGoals()
     {
         activeGoals.Clear();
+        if (day<=5){
+        Debug.Log("Day: "+day+" GoalConfig: "+goalConfig.name);
+        goalConfig= goalConfigs[day-1];
+        }
+        else
+        goalConfig= goalConfigs[Random.Range(0,goalConfigs.Count)];
 
         if (goalConfig != null && !goalConfig.IsEmpty)
         {
@@ -390,9 +433,10 @@ public class ScoreController : MonoBehaviour
         }
 
         Slider progressBar = rowGO.GetComponentInChildren<Slider>(true);
+        RectTransform progresslimit = progressBar.transform.Find("ProgressLimit").GetComponent<RectTransform>();
         
 
-        return new GoalRow(rowGO, icon, label, progressBar);
+        return new GoalRow(rowGO, icon, label, progressBar,progresslimit);
     }
 
     /// <summary>

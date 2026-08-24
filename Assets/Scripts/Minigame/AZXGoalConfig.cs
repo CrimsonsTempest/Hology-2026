@@ -26,6 +26,19 @@ public class AZXGoalConfig : ScriptableObject
 
     public List<ScoreGoal> goals = new List<ScoreGoal>();
 
+    [SerializeField] public DayPlantStats dayPlantStats;
+
     /// <summary>True when there is nothing to do because the list is empty.</summary>
     public bool IsEmpty => goals == null || goals.Count == 0;
+
+
+
+}
+
+[System.Serializable]
+public struct DayPlantStats
+{
+    public float ph;
+    public float moist;
+    public float light;
 }
