@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using DG.Tweening;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -366,18 +367,72 @@ public class LifeController : MonoBehaviour
     [SerializeField]  RectTransform button;
      public void PressRSC()
     {
+
         clickCount++;
+
+        //show moist, light and ,ph
+
+        switch(clickCount){
+
+            case 1:
+            resetRCSMetrics();
+            metricsMoist.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.moist;
+            //show moist
+            break;
+            case 2:
+            resetRCSMetrics();
+            metricsLight.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.light;
+            //show light
+            break;
+            case 3:
+            //show ph
+            resetRCSMetrics();
+            metricsPH.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.ph/14;
+            allowThrow = true;
+            break;
+            default:
+            return;
+            
+        }
+        button.localRotation = Quaternion.Euler(0, 0,buttonpos[clickCount-1]);
         button.DOLocalRotate(new Vector3(0, 0, buttonpos[clickCount % 4]), 0.5f);
         if (clickCount >= 3)
         {
             allowThrow = true;
             //button.localRotation = Quaternion.Euler(0, 0, buttonpos[clickCount % 4]);
-            clickCount = 0;
         }
         
     }
+
+    private void resetButtonRCS()
+    {
+        if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
+        allowThrow=false;
+        clickCount=0;
+        resetRCSMetrics();
+    }
+
+
+    public Image metricsLight;
+    public Image metricsMoist;
+    public Image metricsPH;
+    public void resetRCSMetrics()
+    {
+        metricsLight.fillAmount = 0;
+        metricsMoist.fillAmount = 0;
+        metricsPH.fillAmount = 0;
+        
+    }
+    
+   
+
+
+    
+
     private IEnumerator RunFlow()
     {
+        ScoreController.Instance.day = Data.Day;
+
 
          // --- 0. set everything disabled before starting the flow --------------------------------------
         if (minigameCanvasRoot != null) minigameCanvasRoot.gameObject.SetActive(false);
@@ -385,7 +440,7 @@ public class LifeController : MonoBehaviour
         if (setactivegroup != null) setactivegroup.gameObject.SetActive(false);
         if (TasksToThrow != null) TasksToThrow.gameObject.SetActive(false);
         if (slideGroup1 != null) slideGroup1.gameObject.SetActive(false);
-        if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
+        resetButtonRCS();
         if (RCSimage != null) RCSimage.SetActive(true);
 
         // ---- 1. Fade the intro out -------------------------------------------------
@@ -599,6 +654,7 @@ public class LifeController : MonoBehaviour
         // 3. Next day begins.
         State = FlowState.Changing;
         Data.Day++;
+        ScoreController.Instance.day = Data.Day;
         if (PlayerStatsDataManager.instance != null) PlayerStatsDataManager.instance.SaveData();
         LoadDayUI();
 
