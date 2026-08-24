@@ -257,12 +257,13 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
                 Container, eventData.position, eventData.pressEventCamera, out Vector2 currentDragPosition))
             return;
 
-        // Normalise the drag into a stable min/max rectangle (works for any
-        // drag direction -- keeps sizeDelta positive).
+        // Calculate a safe, positive box from the raw mouse points
         Vector2 min = Vector2.Min(startDragPosition, currentDragPosition);
         Vector2 max = Vector2.Max(startDragPosition, currentDragPosition);
 
         HighlightTilesInBounds(min, max);
+        
+        // Pass the raw, positive-sized bounds to the controller
         SelectionChanged?.Invoke(currentlySelectedTiles, GetTotalValue(currentlySelectedTiles), min, max);
     }
 

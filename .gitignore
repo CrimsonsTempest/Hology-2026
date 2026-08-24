@@ -73,4 +73,17 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
-cgr-data/.env
+
+# ------------------------------------------------------------------
+# Code-Graph-RAG (cgr)
+# ------------------------------------------------------------------
+# Secrets / local config: never commit
+/.env
+# cgr sync caches (regenerated automatically)
+/.cgr-hash-cache.json
+/.cgr-dir-mtimes.json
+/.cgr-parser-fingerprint
+# Qdrant local embeddings DB (if ever run with a local vector store)
+/.qdrant_code_embeddings/
+# Old cgr garbage, kept for reference only
+/_cgr_archive/
