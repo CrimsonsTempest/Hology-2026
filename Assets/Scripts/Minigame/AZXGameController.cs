@@ -264,7 +264,15 @@ public class AZXGameController : MonoBehaviour
         if (selectionBox != null)
         {
             selectionBox.gameObject.SetActive(true);
-            selectionBox.anchoredPosition = min + (max - min) / 2f;
+            
+            // 1. Calculate the exact center of the drag in the Grid's local space
+            Vector2 localCenter = min + (max - min) / 2f;
+            
+            // 2. Convert that local center into absolute World Space and assign it.
+            // This bypasses the hierarchy difference completely, placing it exactly under your mouse!
+            selectionBox.position = grid.Container.TransformPoint(localCenter);
+            
+            // 3. Apply the positive size
             selectionBox.sizeDelta = max - min;
         }
 
@@ -273,17 +281,12 @@ public class AZXGameController : MonoBehaviour
             sumPreviewText.gameObject.SetActive(true);
             sumPreviewText.text = sum.ToString();
 
-            // Colour the preview against the goal list:
-            //   green  -> the sum exactly matches a still-open goal;
-            //   red    -> the sum is above every still-open goal, so it can never be a match;
-            //   white  -> otherwise (still buildable).
             bool matchesGoal = score != null && score.IsAnyGoalValue(sum);
             bool impossible  = !matchesGoal && score != null && sum > score.MaxOpenGoalValue;
             sumPreviewText.color = matchesGoal ? Color.green
                                  : impossible  ? Color.red
                                  : Color.white;
 
-            // Keep the preview glued to the selection box.
             if (selectionBox != null) sumPreviewText.rectTransform.position = selectionBox.position;
         }
     }
