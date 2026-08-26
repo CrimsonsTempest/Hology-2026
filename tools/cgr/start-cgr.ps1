@@ -12,6 +12,11 @@
 #  require an API key.
 # ============================================================================
 
+# Force Python UTF-8 mode: cgr's rich console output uses Unicode glyphs that
+# crash under Windows' default cp1252 codepage (UnicodeEncodeError on '\u2713').
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
+
 # Ensure ALL Write-Host / log messages go to Stderr ([Console]::Error) so Stdout
 # remains 100% clean for stdio MCP JSON-RPC messages when cgr mcp-server starts.
 function Write-Stderr([string]$Message = "") {
@@ -58,12 +63,24 @@ if ($args.Length -gt 0) {
     }
 }
 
-# --- 1. Confirm Docker is reachable ------------------------------------------
+# --- 1. Confirm Docker is reachable (start Docker Desktop if needed) ---------
 Write-Host "Checking Docker engine ..." -ForegroundColor Cyan
 $dockerCheck = docker ps 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Docker is not responding. Start Docker Desktop, then re-run." -ForegroundColor Red
-    exit 1
+    $dockerDesktop = "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+    if (Test-Path $dockerDesktop) {
+        Write-Host "Docker not responding - starting Docker Desktop and waiting ..." -ForegroundColor Yellow
+        Start-Process $dockerDesktop | Out-Null
+        $deadline = (Get-Date).AddSeconds(120)
+        do {
+            Start-Sleep -Seconds 5
+            $dockerCheck = docker ps 2>&1 | Out-String
+        } while ($LASTEXITCODE -ne 0 -and (Get-Date) -lt $deadline)
+    }
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Docker is not responding even after waiting. Start Docker Desktop, then re-run." -ForegroundColor Red
+        exit 1
+    }
 }
 Write-Host "Docker OK." -ForegroundColor Green
 
@@ -81,6 +98,15 @@ try {
     $status = cgr daemon status 2>$null | Out-String
     $mgOk  = $status -match "memgraph:.*17447.*reachable=True"
     $qdOk  = $status -match "qdrant:.*6333.*reachable=True"
+    # Memgraph can report unreachable for ~30-60s after first start while it
+    # loads its query modules, so poll instead of checking exactly once.
+    $deadline = (Get-Date).AddSeconds(90)
+    while (-not ($mgOk -and $qdOk) -and (Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 5
+        $status = cgr daemon status 2>$null | Out-String
+        $mgOk  = $status -match "memgraph:.*17447.*reachable=True"
+        $qdOk  = $status -match "qdrant:.*6333.*reachable=True"
+    }
     if ($status.Trim()) {
         Write-Host $status.Trim()
     }
@@ -104,10 +130,6 @@ if ($mode -eq "repl") {
     Write-Host "Leave this window open so Cline can talk to it." -ForegroundColor Yellow
     Write-Host "Client transport : stdio" -ForegroundColor Cyan
     Write-Host "Command / Args   : cgr mcp-server" -ForegroundColor Cyan
-    Write-Host ""
-    Write-Host "Note: the MCP toolset requires a configured LLM (uncomment the" -ForegroundColor DarkGray
-    Write-Host "provider block + add keys in $projectRoot\.env). Otherwise the server" -ForegroundColor DarkGray
-    Write-Host "starts, then exits with 'Failed to initialize CypherGenerator'." -ForegroundColor DarkGray
     Write-Host ""
     Push-Location $projectRoot
     cgr mcp-server
