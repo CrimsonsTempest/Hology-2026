@@ -251,6 +251,7 @@ public class ScoreController : MonoBehaviour
     /// Resets the goals and HUD for grid regeneration (e.g., when no moves left)
     /// without affecting the current score or combo streak.
     /// </summary>
+    [ContextMenu("Reset Goals for Grid Regen")]
     public void ResetForGridRegen()
     {
         BuildGoals();
@@ -262,7 +263,7 @@ public class ScoreController : MonoBehaviour
     public void ResetGridPunishment()
     {//check if game is started and reset the grid if the game is started
         if (grid == null || grid.isActiveAndEnabled == false) return;
-        ResetForGridRegen();
+        //ResetForGridRegen();
         ResetCombo();
         grid.Generate();
     }
@@ -314,7 +315,7 @@ public class ScoreController : MonoBehaviour
     // ---------------------------------------------------------------------
     //  Internals: goal setup
     // ---------------------------------------------------------------------
-
+[ContextMenu("Build Goals")]
     private void BuildGoals()
     {
         activeGoals.Clear();

@@ -48,6 +48,7 @@ public class LifeController : MonoBehaviour
     public RectTransform setactivegroup;
 
     public GameObject RCSimage;
+    public GameObject RCSimage2;
 
 
     // =====================================================================
@@ -442,6 +443,8 @@ public class LifeController : MonoBehaviour
         if (slideGroup1 != null) slideGroup1.gameObject.SetActive(false);
         resetButtonRCS();
         if (RCSimage != null) RCSimage.SetActive(true);
+        if (RCSimage2 != null) RCSimage2.SetActive(true);
+
 
         // ---- 1. Fade the intro out -------------------------------------------------
         StopPromptPulse();
@@ -512,6 +515,7 @@ public class LifeController : MonoBehaviour
             gridContainerRoot.gameObject.SetActive(true);
             yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
             RCSimage.SetActive(false);
+            RCSimage2.SetActive(false);
             yield return new WaitForSeconds(0.2f); // a short pause before the countdown
             setactivegroup.gameObject.SetActive(true);
         }
