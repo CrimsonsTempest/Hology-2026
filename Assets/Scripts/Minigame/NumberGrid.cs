@@ -342,42 +342,104 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     /// O(rows^2 * cols^2) for the horizontal sweeps, with an early-out whenever
     /// a running total overshoots the (non-negative) target.
     /// </summary>
-    public bool HasAvailableMoves(int targetSum)
+public bool HasAvailableMoves(int targetSum)
+{
+    if (grid == null) return false;
+
+    int width  = grid.GetLength(0);
+    int height = grid.GetLength(1);
+    int[] columnSums = new int[width]; 
+
+    for (int rowStart = 0; rowStart < height; rowStart++)
     {
-        if (grid == null) return false;
+        for (int c = 0; c < width; c++) columnSums[c] = 0; 
 
-        int width  = grid.GetLength(0);
-        int height = grid.GetLength(1);
-        int[] columnSums = new int[width]; // per-column totals for the current row band
-
-        for (int rowStart = 0; rowStart < height; rowStart++)
+        for (int rowEnd = rowStart; rowEnd < height; rowEnd++)
         {
-            for (int c = 0; c < width; c++) columnSums[c] = 0; // start a fresh band
-
-            for (int rowEnd = rowStart; rowEnd < height; rowEnd++)
+            // Tambahkan nilai ke band baris (tile yang sudah di-clear tidak dihitung)
+            for (int c = 0; c < width; c++)
             {
-                // Extend the band one row downwards (cleared tiles add nothing).
-                for (int c = 0; c < width; c++)
-                    if (!grid[c, rowEnd].isCleared)
-                        columnSums[c] += grid[c, rowEnd].value;
-
-                // Sweep the horizontal axis: any contiguous column range whose
-                // total equals targetSum is a valid move.
-                for (int colStart = 0; colStart < width; colStart++)
+                if (!grid[c, rowEnd].isCleared)
                 {
-                    int sum = 0;
-                    for (int colEnd = colStart; colEnd < width; colEnd++)
+                    columnSums[c] += grid[c, rowEnd].value;
+                }
+            }
+
+            for (int colStart = 0; colStart < width; colStart++)
+            {
+                int sum = 0;
+                for (int colEnd = colStart; colEnd < width; colEnd++)
+                {
+                    sum += columnSums[colEnd];
+                    
+                    if (sum == targetSum) 
                     {
-                        sum += columnSums[colEnd];
-                        if (sum == targetSum) return true;
-                        if (sum >  targetSum) break; // values are >= 0 -> the sum only grows
+                        // 1. Target ditemukan! Kumpulkan elemen individunya
+                        List<string> hintElements = new List<string>();
+                        
+                        // 2. Loop melalui area kotak yang valid
+                        for (int r = rowStart; r <= rowEnd; r++)
+                        {
+                            for (int c = colStart; c <= colEnd; c++)
+                            {
+                                // Pastikan hanya mengambil nilai yang belum di-clear
+                                if (!grid[c, r].isCleared)
+                                {
+                                    hintElements.Add(grid[c, r].value.ToString());
+                                }
+                            }
+                        }
+
+                        // 3. Gabungkan elemen menjadi satu string dengan spasi
+                        string hintMessage = string.Join(" ", hintElements);
+                        Debug.Log($"Hint: Kombinasi ditemukan pada area [{colStart},{rowStart}] ke [{colEnd},{rowEnd}] dengan nilai: {hintMessage}");
+                        
+                        return true;
                     }
+                    
+                    if (sum > targetSum) break; 
                 }
             }
         }
-
-        return false;
     }
+    return false;
+}
+    // public bool HasAvailableMoves(int targetSum)
+    // {
+    //     if (grid == null) return false;
+
+    //     int width  = grid.GetLength(0);
+    //     int height = grid.GetLength(1);
+    //     int[] columnSums = new int[width]; // per-column totals for the current row band
+
+    //     for (int rowStart = 0; rowStart < height; rowStart++)
+    //     {
+    //         for (int c = 0; c < width; c++) columnSums[c] = 0; // start a fresh band
+
+    //         for (int rowEnd = rowStart; rowEnd < height; rowEnd++)
+    //         {
+    //             // Extend the band one row downwards (cleared tiles add nothing).
+    //             for (int c = 0; c < width; c++)
+    //                 if (!grid[c, rowEnd].isCleared)
+    //                     columnSums[c] += grid[c, rowEnd].value;
+
+    //             // Sweep the horizontal axis: any contiguous column range whose
+    //             // total equals targetSum is a valid move.
+    //             for (int colStart = 0; colStart < width; colStart++)
+    //             {
+    //                 int sum = 0;
+    //                 for (int colEnd = colStart; colEnd < width; colEnd++)
+    //                 {
+    //                     sum += columnSums[colEnd];
+    //                     if (sum == targetSum) return true;
+    //                     if (sum >  targetSum) break; // values are >= 0 -> the sum only grows
+    //                 }
+    //             }
+    //         }
+    //     }
+
+    //     return false;
+    // }
 
     // =====================================================================
     //  Editor tools
