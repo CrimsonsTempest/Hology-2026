@@ -429,7 +429,7 @@ public class AZXGameController : MonoBehaviour
 
         for (int attempt = 0; attempt < maxRegenAttempts && !HasAnyAvailableMoves(); attempt++)
         {
-            if (score != null) score.ResetForGridRegen();
+            //if (score != null) score.ResetForGridRegen();
             if (grid != null) grid.Generate();
 
             if (!showedPopup)
