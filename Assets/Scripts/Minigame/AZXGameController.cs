@@ -25,6 +25,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 /// <summary>
@@ -402,14 +403,15 @@ public class AZXGameController : MonoBehaviour
     {
         if (grid == null || score == null) return false;
 
-        AZXGoalConfig config = score.goalConfig;
-        if (config == null || config.IsEmpty)
+        List <GoalRuntime> activeGoals = ScoreController.Instance.activeGoals;
+        if (activeGoals == null || activeGoals.Count==0)
             return grid.HasAvailableMoves(ScoreController.DefaultGoalValue);
 
-        foreach (ScoreGoal goal in config.goals)
+        foreach (GoalRuntime goal in activeGoals)
         {
-            if (goal == null || goal.itemValue <= 0) continue;
-            if (grid.HasAvailableMoves(goal.itemValue)) return true;
+            if (goal == null || goal.template.itemValue <= 0) continue;
+            if (goal.progress>= goal.template.PercentageNeedAmount) continue;
+            if (grid.HasAvailableMoves(goal.template.itemValue)) return true;
         }
 
         return false;

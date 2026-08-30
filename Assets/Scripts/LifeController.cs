@@ -180,6 +180,7 @@ public class LifeController : MonoBehaviour
         }
 
         State = FlowState.Intro;
+        YButtonStartingPoint = buttonPointer.anchoredPosition.y;
     }
 
     private void Update()
@@ -194,6 +195,10 @@ public class LifeController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Space)) StartFlow();
 #endif
         }
+
+
+        
+
     }
 
     private void OnDisable()
@@ -366,6 +371,7 @@ public class LifeController : MonoBehaviour
 
     int[] buttonpos = { 60, 0, 240 ,120};
     [SerializeField]  RectTransform button;
+
      public void PressRSC()
     {
 
@@ -376,32 +382,46 @@ public class LifeController : MonoBehaviour
         switch(clickCount){
 
             case 1:
-            resetRCSMetrics();
-            metricsMoist.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.moist;
+            //metricsMoist.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.moist;
+            setRCSMetrics(metricsMoist);
             //show moist
             break;
+
+
             case 2:
-            resetRCSMetrics();
-            metricsLight.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.light;
             //show light
+
+            //metricsLight.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.light;
+            setRCSMetrics(metricsLight);
             break;
+
+
             case 3:
             //show ph
-            resetRCSMetrics();
-            metricsPH.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.ph/14;
+            
+            //resetRCSMetrics();
+            //metricsPH.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.ph/14;
+            //metricsPH.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.ph/14,0.5f);
+
+            setRCSMetrics(metricsPH);
+
             allowThrow = true;
+            stopButtonPointer();
+            buttonPointer.gameObject.SetActive(false);
             break;
+
+
             default:
             return;
             
         }
         button.localRotation = Quaternion.Euler(0, 0,buttonpos[clickCount-1]);
         button.DOLocalRotate(new Vector3(0, 0, buttonpos[clickCount % 4]), 0.5f);
-        if (clickCount >= 3)
-        {
-            allowThrow = true;
-            //button.localRotation = Quaternion.Euler(0, 0, buttonpos[clickCount % 4]);
-        }
+        // if (clickCount >= 3)
+        // {
+        //     allowThrow = true;
+        //     //button.localRotation = Quaternion.Euler(0, 0, buttonpos[clickCount % 4]);
+        // }
         
     }
 
@@ -410,18 +430,75 @@ public class LifeController : MonoBehaviour
         if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
         allowThrow=false;
         clickCount=0;
-        resetRCSMetrics();
+        resetRCSMetrics(instantly: true);
+        stopButtonPointer();
     }
 
 
     public Image metricsLight;
     public Image metricsMoist;
     public Image metricsPH;
-    public void resetRCSMetrics()
+    public void resetRCSMetrics(Image exclude = null, bool instantly = false)
     {
-        metricsLight.fillAmount = 0;
-        metricsMoist.fillAmount = 0;
-        metricsPH.fillAmount = 0;
+        if(instantly) {
+        if (metricsLight != exclude) metricsLight.fillAmount = 0;
+        if (metricsMoist != exclude) metricsMoist.fillAmount = 0;
+        if (metricsPH != exclude) metricsPH.fillAmount = 0;
+        return;
+        }
+        else
+        {
+        if (metricsLight != exclude) metricsLight.DOFillAmount(0f, 0.5f);
+        if (metricsMoist != exclude) metricsMoist.DOFillAmount(0f, 0.5f);
+        if (metricsPH != exclude) metricsPH.DOFillAmount(0f, 0.5f);
+        }
+    }
+
+    public void setRCSMetrics(Image setted )
+    {
+        if (ReferenceEquals(metricsLight, setted)) {
+            metricsLight.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.light, 0.5f);
+            metricsMoist.DOFillAmount(0f, 0.5f);
+            metricsPH.DOFillAmount(0f, 0.5f);
+
+        }
+        else if (ReferenceEquals(metricsMoist, setted)) {
+            metricsMoist.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.moist, 0.5f);
+            metricsLight.DOFillAmount(0f, 0.5f);
+            metricsPH.DOFillAmount(0f, 0.5f);
+
+        }
+        else if (ReferenceEquals(metricsPH, setted)) {
+            metricsPH.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.ph/14, 0.5f);
+            metricsLight.DOFillAmount(0f, 0.5f);
+            metricsMoist.DOFillAmount(0f, 0.5f);
+
+        }
+    }
+
+    [SerializeField] public RectTransform buttonPointer;
+    public float moveDistance = 2f;
+    public float duration = 1f; // Time to go UP once
+    public float YButtonStartingPoint;
+    void moveButtonPointer()
+    {
+        buttonPointer.DOAnchorPosY(YButtonStartingPoint + moveDistance, duration)
+                 .SetLoops(-1, LoopType.Yoyo)
+                 .SetEase(Ease.InOutSine)
+                 .SetLink(buttonPointer.gameObject);
+    }
+
+    void stopButtonPointer()
+    {
+        buttonPointer.DOKill();
+        buttonPointer.gameObject.SetActive(false);
+        
+    }
+      void startButtonPointer()
+    {
+        buttonPointer.anchoredPosition = new Vector2(buttonPointer.anchoredPosition.x,YButtonStartingPoint);
+        buttonPointer.gameObject.SetActive(true);
+        moveButtonPointer();
         
     }
     
@@ -486,6 +563,7 @@ public class LifeController : MonoBehaviour
         if (setactivegroup != null) setactivegroup.gameObject.SetActive(false);
 
         yield return SlideFromBelow(slideGroup1, canvasSlideDuration,minigameCanvasRoot,CanvasOffsetMultiplier);
+        startButtonPointer();
 
         
         // Regenerate grid and reset goals before sliding in
@@ -500,7 +578,7 @@ public class LifeController : MonoBehaviour
         // wait for button to be pressed , tunggu 3 detik before throwing the task
         yield return new WaitUntil(() => allowThrow == true);
         if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(1.5f);
 
         yield return ThrowToWallFakedZ(TasksToThrow,Vector2.zero,TasksToThrow.anchoredPosition,0.5f,5).WaitForCompletion();
 
@@ -508,14 +586,14 @@ public class LifeController : MonoBehaviour
 
         // ---- 3. Short pause, then the grid slides in -------------------------------
         yield return new WaitForSeconds(gridDelay);
-
+            RCSimage.SetActive(false);
+            RCSimage2.SetActive(false);
         if (gridContainerRoot != null)
         {
             State = FlowState.GridSlidingIn;
             gridContainerRoot.gameObject.SetActive(true);
             yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
-            RCSimage.SetActive(false);
-            RCSimage2.SetActive(false);
+
             yield return new WaitForSeconds(0.2f); // a short pause before the countdown
             setactivegroup.gameObject.SetActive(true);
         }
