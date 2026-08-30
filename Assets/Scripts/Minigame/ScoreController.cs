@@ -75,7 +75,7 @@ public class ScoreController : MonoBehaviour
     public const string DefaultGoalName = "Target";
     public const int DefaultGoalValue = 10;
     public const int DefaultGoalAmount = 10;
-    public const int DefaultLimitWidth = 10;
+    [SerializeField] public int DefaultLimitWidth = 10;
 
     // ---------------------------------------------------------------------
     //  Goal HUD (left corner)
@@ -116,23 +116,7 @@ public class ScoreController : MonoBehaviour
     // ---------------------------------------------------------------------
 
     /// <summary>A goal plus its live "how many matched out of the total" counter.</summary>
-    private sealed class GoalRuntime
-    {
-        public readonly ScoreGoal template;
-        public int progress;
-
-        public GoalRuntime(ScoreGoal template)
-        {
-            this.template = template;
-            progress = 0;
-        }
-
-        /// <summary>Total number of matches required to complete this goal.</summary>
-        public int Total => Mathf.Max(0, template.TotalAmount);
-
-        /// <summary>True while the goal still has matches left to complete.</summary>
-        public bool IsOpen => progress < Total;
-    }
+   
 
     /// <summary>One generated HUD row (icon + label) driven by a GoalRuntime.</summary>
     private sealed class GoalRow
@@ -177,12 +161,12 @@ public class ScoreController : MonoBehaviour
                     fillRect = progressBar.transform.Find("Fill Area/Fill").GetComponent<RectTransform>();
                 float xPos = (-fillRect.rect.width / 2f) + (fillRect.rect.width * (goal.PercentageNeedAmount * 0.01f));
                 progresslimit.anchoredPosition = new Vector2(xPos, fillRect.anchoredPosition.y);
-                progresslimit.sizeDelta = new Vector2(DefaultLimitWidth, fillRect.rect.height);
+                progresslimit.sizeDelta = new Vector2(ScoreController.Instance.DefaultLimitWidth, fillRect.rect.height);
             }
         }
     }
 
-    private readonly List<GoalRuntime> activeGoals = new List<GoalRuntime>();
+    public readonly List<GoalRuntime> activeGoals = new List<GoalRuntime>();
     private readonly List<GoalRow> goalRows = new List<GoalRow>();
 
     private int score = 0;                  // Total round score (NOT reset by a grid reset).
@@ -503,3 +487,21 @@ public class ScoreController : MonoBehaviour
         }
     }
 }
+
+ public class GoalRuntime
+    {
+        public readonly ScoreGoal template;
+        public int progress;
+
+        public GoalRuntime(ScoreGoal template)
+        {
+            this.template = template;
+            progress = 0;
+        }
+
+        /// <summary>Total number of matches required to complete this goal.</summary>
+        public int Total => Mathf.Max(0, template.TotalAmount);
+
+        /// <summary>True while the goal still has matches left to complete.</summary>
+        public bool IsOpen => progress < Total;
+    }
