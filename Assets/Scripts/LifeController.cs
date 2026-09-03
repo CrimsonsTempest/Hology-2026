@@ -443,14 +443,14 @@ public class LifeController : MonoBehaviour
         if(instantly) {
         if (metricsLight != exclude) metricsLight.fillAmount = 0;
         if (metricsMoist != exclude) metricsMoist.fillAmount = 0;
-        if (metricsPH != exclude) metricsPH.fillAmount = 0;
+            phSetter.instance.resetPH();
         return;
         }
         else
         {
         if (metricsLight != exclude) metricsLight.DOFillAmount(0f, 0.5f);
         if (metricsMoist != exclude) metricsMoist.DOFillAmount(0f, 0.5f);
-        if (metricsPH != exclude) metricsPH.DOFillAmount(0f, 0.5f);
+            phSetter.instance.resetPH(0.5f);
         }
     }
 
@@ -459,17 +459,19 @@ public class LifeController : MonoBehaviour
         if (ReferenceEquals(metricsLight, setted)) {
             metricsLight.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.light, 0.5f);
             metricsMoist.DOFillAmount(0f, 0.5f);
-            metricsPH.DOFillAmount(0f, 0.5f);
+            phSetter.instance.resetPH();
+
 
         }
         else if (ReferenceEquals(metricsMoist, setted)) {
             metricsMoist.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.moist, 0.5f);
             metricsLight.DOFillAmount(0f, 0.5f);
-            metricsPH.DOFillAmount(0f, 0.5f);
+            phSetter.instance.resetPH();
 
         }
         else if (ReferenceEquals(metricsPH, setted)) {
-            metricsPH.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.ph/14, 0.5f);
+
+            phSetter.instance.setPH(ScoreController.Instance.goalConfig.dayPlantStats.ph, 0.5f);
             metricsLight.DOFillAmount(0f, 0.5f);
             metricsMoist.DOFillAmount(0f, 0.5f);
 
@@ -521,6 +523,7 @@ public class LifeController : MonoBehaviour
         resetButtonRCS();
         if (RCSimage != null) RCSimage.SetActive(true);
         if (RCSimage2 != null) RCSimage2.SetActive(true);
+        if (phSetter.instance != null) phSetter.instance.resetPH();
 
 
         // ---- 1. Fade the intro out -------------------------------------------------
@@ -592,7 +595,7 @@ public class LifeController : MonoBehaviour
         {
             State = FlowState.GridSlidingIn;
             gridContainerRoot.gameObject.SetActive(true);
-            yield return SlideFromBelow(gridContainerRoot, gridSlideDuration);
+            yield return  NumberGrid.Instance.AnimateTilesToPosition(0.5f); //SlideFromBelow(gridContainerRoot, gridSlideDuration);
 
             yield return new WaitForSeconds(0.2f); // a short pause before the countdown
             setactivegroup.gameObject.SetActive(true);

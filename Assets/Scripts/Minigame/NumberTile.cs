@@ -1,6 +1,8 @@
     using System.Collections;
     using UnityEngine;
     using UnityEngine.UI;
+    using DG.Tweening;
+
     using TMPro;
 
     /// <summary>
@@ -31,6 +33,12 @@
                 "offset DOWN from this point and stay there.")]
         public Vector2 gridPosition;
 
+        [Tooltip("The time for the anim for hiding tile when succesfull")]
+        public float hideDuration = 0.25f;
+
+
+        public static Vector2 tileSpawnPoint;
+
         // --- Visual references ------------------------------------------------
 
         [Header("Visual References")]
@@ -47,6 +55,30 @@
         /// (Re)initialises the tile with a fresh position, value and visual state.
         /// Called both at board generation and when a tile must be re-rolled.
         /// </summary>
+        
+
+
+    void OnDisable()
+    {
+transform.DOKill();    
+}
+
+    void OnDestroy()
+    {
+transform.DOKill();    
+}
+
+
+    public static RectTransform container;    
+        public static void setSpawnPoint()
+    {
+        float x= container.rect.width*1.5f;
+        float y= container.rect.height/2f;
+
+        tileSpawnPoint=new Vector2(x,y);
+        
+    }
+        
         public void Setup(int x, int y, int val, Sprite numberSprite)
         {
             this.x = x;
@@ -54,6 +86,7 @@
             this.value = val;
             this.isCleared = false;
 
+            //SpawnTileAnimated();
             if (bgImage != null)
             {
                 bgImage.sprite = numberSprite;
@@ -68,11 +101,75 @@
         }
 
         /// <summary>Removes the tile from play: hides its number and background.</summary>
-        public void ClearTile()
+        public void ClearTile(bool UseDeprecated)
         {
+            if(!UseDeprecated){
+            ClearTile();
+            return;
+            }
+
             isCleared = true;
             if (bgImage != null) bgImage.color = clearedColor;
         }
+
+        public void ClearTile()
+    {
+        if (!gameObject.activeSelf) return;
+
+       
+
+          transform.DOScale(Vector3.zero, hideDuration)
+            .SetEase(Ease.InBack)
+            .SetUpdate(true)
+            .SetLink(gameObject)
+            .OnComplete(() =>
+            {
+            isCleared = true;
+            if (bgImage != null) bgImage.color = clearedColor; 
+
+                     });
+    }
+
+
+    void toggleTransparency(bool transparent)
+    {
+        if (bgImage != null)
+        {
+            Color color = bgImage.color;
+            color.a = transparent ? 0f : 1f;
+            bgImage.color = color;
+        }
+    }
+
+
+
+    public void SpawnTileAnimated(float duration=0.5f)
+    {
+        // turn transparent and move to spawn point, then animate to grid position with rotation
+        toggleTransparency(true);
+
+        RectTransform rt = gameObject.GetComponent<RectTransform>();
+            rt.anchoredPosition = tileSpawnPoint;
+            rt.rotation = Quaternion.Euler(0, 0, -90f);
+
+toggleTransparency(false);
+    rt.DOAnchorPos(gridPosition, duration)
+        .SetEase(Ease.OutBack)
+        .SetUpdate(true)
+        .SetLink(gameObject);
+   
+    rt.DORotate(new Vector3(0, 0, 0f), duration)
+        .SetEase(Ease.OutBack)
+        .SetUpdate(true)
+        .SetLink(gameObject);
+        
+
+
+
+
+    }
+
+
 
         /// <summary>
         /// Auto-wires the visual references by searching this tile's own hierarchy,

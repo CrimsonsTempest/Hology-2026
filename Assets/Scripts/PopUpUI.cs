@@ -115,6 +115,11 @@ public class PopUpUI : MonoBehaviour
             });
     }
 
+    public void HideSelf()
+    {
+        Hide();
+    }
+
     /// <summary>
     /// Instantly hides the popup without animation.
     /// </summary>

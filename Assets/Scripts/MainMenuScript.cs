@@ -10,6 +10,10 @@ public class MainMenuScript : MonoBehaviour
     [Header("Save Data UI")]
     [SerializeField] private Button deleteDataButton;
 
+
+    [Header("Play Option panel")]
+    public RectTransform playPanel;
+
     private void Start()
     {
         UpdateDeleteDataButtonState();
@@ -32,7 +36,7 @@ public class MainMenuScript : MonoBehaviour
     /// Dipanggil saat tombol Play ditekan.
     /// Akan memuat scene selanjutnya berdasarkan nama.
     /// </summary>
-    public void PlayGame()
+    public void PlayGameNarative()
     {
         // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         if (!string.IsNullOrEmpty(nextSceneName))
@@ -44,6 +48,28 @@ public class MainMenuScript : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
+
+    public void PlayGameInfinite()
+    {
+        // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        }
+    }
+
+    public void PlayOptionsPanel()
+    {
+        if (playPanel != null)
+        {
+            playPanel.gameObject.SetActive(true);
+        }
+    }
+
 
     /// <summary>
     /// Dipanggil saat tombol Settings ditekan.
