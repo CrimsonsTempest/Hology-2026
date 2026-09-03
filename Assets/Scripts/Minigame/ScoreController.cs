@@ -250,6 +250,7 @@ public class ScoreController : MonoBehaviour
         //ResetForGridRegen();
         ResetCombo();
         grid.Generate();
+        StartCoroutine(grid.AnimateTilesToPosition(0.5f));
     }
 
     // ---------------------------------------------------------------------

@@ -21,6 +21,7 @@
 // ============================================================================
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -36,6 +37,15 @@ using UnityEditor.SceneManagement;
 /// </summary>
 public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
+
+
+
+    public static NumberGrid Instance;
+
+    void Awake()
+    {
+        Instance = this;
+    }
     // ---------------------------------------------------------------------
     //  Grid configuration  (tuned in the Inspector)
     // ---------------------------------------------------------------------
@@ -121,6 +131,10 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     /// </summary>
     public void Generate()
     {
+        if(NumberTile.container==null){
+            NumberTile.container=Container;
+            NumberTile.setSpawnPoint();
+        }
 
         if (tilePrefab == null)
         {
@@ -141,15 +155,41 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
                 RectTransform rt = tileObj.GetComponent<RectTransform>();
 
                 rt.anchoredPosition = metrics.GetTilePosition(x, y);
+
                 rt.sizeDelta = tileSize;
 
                 NumberTile tile = tileObj.GetComponent<NumberTile>();
                 tile.AutoBind();             
 
                 _tileval = UnityEngine.Random.Range(1, 10);
+
+
+                tile.gridPosition = rt.anchoredPosition;
+
                 tile.Setup(x, y, _tileval, numberSprites[_tileval-1]);
                 tile.gridPosition = rt.anchoredPosition;   // remember the slot for the miss-jump settle
                 grid[x, y] = tile;
+            }
+        }
+    }
+
+    public IEnumerator AnimateTilesToPosition(float duration = 0.5f)
+    {       
+         string stackTrace = StackTraceUtility.ExtractStackTrace();
+
+                Debug.Log($"Something happened! \nStack Trace:\n{stackTrace}");
+        if (grid == null)
+            yield break;
+
+        for (int x = 0; x < grid.GetLength(0); x++)
+        {
+            for (int y = 0; y < grid.GetLength(1); y++)
+            {
+                NumberTile tile = grid[x, y];
+                if (tile != null && !tile.isCleared)
+                {
+                    tile.SpawnTileAnimated(duration);
+                }
             }
         }
     }

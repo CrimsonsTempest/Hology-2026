@@ -27,6 +27,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
+using DG.Tweening;
 
 /// <summary>
 /// Round controller for the AZX minigame. Coordinates the grid and the score
@@ -119,6 +120,12 @@ public class AZXGameController : MonoBehaviour
             grid.SelectionResolved += OnSelectionResolved;
         }
         if (autoStartOnStart) StartGame();
+    }
+
+    
+        void Awake()
+    {
+        DOTween.SetTweensCapacity(1000, 100);
     }
 
     private void OnDisable()
@@ -428,9 +435,10 @@ public class AZXGameController : MonoBehaviour
 
         const int maxRegenAttempts = 10; // safety valve against infinite regeneration
         bool showedPopup = false;
-
+        bool regenerated = false;
         for (int attempt = 0; attempt < maxRegenAttempts && !HasAnyAvailableMoves(); attempt++)
         {
+            Debug.Log("NO AVAILABLE MOVES: regenerating the board (attempt " + (attempt + 1) + ")");
             //if (score != null) score.ResetForGridRegen();
             if (grid != null) grid.Generate();
 
@@ -439,6 +447,10 @@ public class AZXGameController : MonoBehaviour
                 showedPopup = true;
                 ShowPopup("SHUFFLE!", new Color(0.2f, 0.8f, 1f));
             }
+        }
+        if (regenerated)
+        {
+            StartCoroutine(NumberGrid.Instance.AnimateTilesToPosition(0.5f));
         }
     }
 }

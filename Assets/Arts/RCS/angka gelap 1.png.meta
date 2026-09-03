@@ -1,0 +1,207 @@
+fileFormatVersion: 2
+guid: 8c4409dc4b74755449135d3910e1714d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3110707322204885290
+    second: angka gelap_0
+  - first:
+      213: -1004762832782950614
+    second: angka gelap_1
+  - first:
+      213: -6876344656061322642
+    second: angka gelap_2
+  - first:
+      213: 3918942912069996556
+    second: angka gelap_3
+  - first:
+      213: 7399062672467327910
+    second: angka gelap_4
+  - first:
+      213: 2045031167269931361
+    second: angka gelap_5
+  - first:
+      213: 6351683755335847001
+    second: angka gelap_6
+  - first:
+      213: 3624359586259322680
+    second: angka gelap_7
+  - first:
+      213: 649658319415417748
+    second: angka gelap_8
+  - first:
+      213: 1235428696821841416
+    second: angka gelap_9
+  - first:
+      213: -7257447474181965327
+    second: angka gelap_10
+  - first:
+      213: -2716226504900202513
+    second: angka gelap_11
+  - first:
+      213: -8768045472977743537
+    second: angka gelap_12
+  - first:
+      213: -2067709376138477048
+    second: angka gelap_13
+  - first:
+      213: -2746986974944510866
+    second: angka gelap_14
+  - first:
+      213: -9084472349581171692
+    second: angka gelap_15
+  - first:
+      213: 4565394192472022997
+    second: angka gelap_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: angka gelap_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 491
+        width: 449
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ff47ce68d5e02f0800000000000000
+      internalID: -1004762832782950614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      angka gelap_0: 3110707322204885290
+      angka gelap_1: -1004762832782950614
+      angka gelap_10: -7257447474181965327
+      angka gelap_11: -2716226504900202513
+      angka gelap_12: -8768045472977743537
+      angka gelap_13: -2067709376138477048
+      angka gelap_14: -2746986974944510866
+      angka gelap_15: -9084472349581171692
+      angka gelap_16: 4565394192472022997
+      angka gelap_2: -6876344656061322642
+      angka gelap_3: 3918942912069996556
+      angka gelap_4: 7399062672467327910
+      angka gelap_5: 2045031167269931361
+      angka gelap_6: 6351683755335847001
+      angka gelap_7: 3624359586259322680
+      angka gelap_8: 649658319415417748
+      angka gelap_9: 1235428696821841416
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
