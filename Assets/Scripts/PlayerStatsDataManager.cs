@@ -8,9 +8,11 @@ public class PlayerStatsDataManager : MonoBehaviour
     //singleton
     public static PlayerStatsDataManager instance{ get; private set; }
 
+    private GameModes gameModes = GameModes.Null;
+
     void Awake()
     {
-        if (FindObjectsOfType<PlayerStatsDataManager>().Length > 1)
+        if ( instance != null)
         {
             Destroy(gameObject);
         }
@@ -20,6 +22,8 @@ public class PlayerStatsDataManager : MonoBehaviour
 
             DontDestroyOnLoad(gameObject);
         }
+
+        gameModes = GameModeManager.Instance.GetGameMode();
     }
     
 
