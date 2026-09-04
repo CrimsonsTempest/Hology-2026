@@ -15,13 +15,13 @@ MonoBehaviour:
   goals:
   - itemName: Pupuk
     itemValue: 10
-    PercentageNeedAmount: 60
+    PercentageNeedAmount: 40
     RegisterValue: 2
-    pointsPerTile: 0
+    pointsPerTile: 100
     itemSprite: {fileID: 6492291968588292749, guid: 275b5c93231bf0a41af0174c31bc5f5a, type: 3}
   - itemName: Air
     itemValue: 20
-    PercentageNeedAmount: 80
+    PercentageNeedAmount: 40
     RegisterValue: 2
     pointsPerTile: 250
     itemSprite: {fileID: 2694547001657381694, guid: 1d108456f9c4c1f4990efe7a4e9928e9, type: 3}
