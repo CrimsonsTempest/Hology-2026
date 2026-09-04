@@ -283,6 +283,12 @@ public class ScoreController : MonoBehaviour
         if (index >= 0 && index < goalRows.Count)
             goalRows[index].SetProgress(goal.progress, goal.template);
 
+        //if this goal is complete, show pupup this goal is complete
+        if (goal.progress >= goal.Total)
+        {
+            StartCoroutine(AZXGameController.Instance.ShowPopup(goal.template.itemName + " Cukup!", Color.green));
+        }
+
         IsRoundComplete = true;
         foreach (GoalRuntime g in activeGoals)
             if (g.IsOpen) { IsRoundComplete = false; break; }
@@ -304,7 +310,7 @@ public class ScoreController : MonoBehaviour
     private void BuildGoals()
     {
         activeGoals.Clear();
-        if (day<=5){
+        if (day<=3){
         Debug.Log("Day: "+day+" GoalConfig: "+goalConfig.name);
         goalConfig= goalConfigs[day-1];
         }
