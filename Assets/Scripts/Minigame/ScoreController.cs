@@ -69,6 +69,8 @@ public class ScoreController : MonoBehaviour
              "When null or empty the classic '10 amounts of 10' goal is used.")]
     public AZXGoalConfig goalConfig;
     public List<AZXGoalConfig> goalConfigs;
+    public List<AZXGoalConfig> goalConfigsInfinite;
+
     public int day;
 
     /// <summary>Fallback goal used when no ScriptableObject is configured.</summary>
@@ -310,12 +312,23 @@ public class ScoreController : MonoBehaviour
     private void BuildGoals()
     {
         activeGoals.Clear();
-        if (day<=3){
+        if (PlayerStatsDataManager.instance != null && GameModeManager.Instance.IsStoryMode())
+        {
+            int day = PlayerStatsDataManager.instance.Playerdata.DayStory;
         Debug.Log("Day: "+day+" GoalConfig: "+goalConfig.name);
         goalConfig= goalConfigs[day-1];
         }
+        else if (PlayerStatsDataManager.instance != null && GameModeManager.Instance.IsInfiniteMode())
+        {
+            int day = PlayerStatsDataManager.instance.Playerdata.DayInfinite;
+            goalConfig = goalConfigsInfinite[Random.Range(0, goalConfigsInfinite.Count)];
+
+            Debug.Log("Day: " + day + " GoalConfig: " + goalConfig.name);
+        }
         else
-        goalConfig= goalConfigs[Random.Range(0,goalConfigs.Count)];
+        {
+            goalConfig = goalConfigs[Random.Range(0, goalConfigs.Count)];
+        }
 
         if (goalConfig != null && !goalConfig.IsEmpty)
         {

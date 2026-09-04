@@ -30,7 +30,8 @@ public class MainMenuScript : MonoBehaviour
 
     [Header("Scene Settings")]
     [Tooltip("Nama scene yang akan diload saat tombol Play ditekan")]
-    [SerializeField] private string nextSceneName = "Main";
+    [SerializeField] private string mainSceneName = "Main";
+    [SerializeField] private string prologueSceneName = "Prologue";
 
     /// <summary>
     /// Dipanggil saat tombol Play ditekan.
@@ -39,9 +40,10 @@ public class MainMenuScript : MonoBehaviour
     public void PlayGameNarative()
     {
         // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        if (!string.IsNullOrEmpty(nextSceneName))
+        GameModeManager.Instance.SetStoryMode();
+        if (!string.IsNullOrEmpty(prologueSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneManager.LoadScene(prologueSceneName);
         }
         else
         {
@@ -52,9 +54,10 @@ public class MainMenuScript : MonoBehaviour
     public void PlayGameInfinite()
     {
         // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        if (!string.IsNullOrEmpty(nextSceneName))
+        GameModeManager.Instance.SetInfiniteMode();
+        if (!string.IsNullOrEmpty(mainSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneManager.LoadScene(mainSceneName);
         }
         else
         {

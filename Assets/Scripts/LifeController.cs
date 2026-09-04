@@ -148,6 +148,13 @@ public class LifeController : MonoBehaviour
         }
         LoadDayUI();
 
+        //check if story mode and day is 4, go to epilogue scene
+
+        if (GameModeManager.Instance.IsStoryMode() && Data.DayStory >= 4)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Epilogue");
+        }
+
         EnsureReferences();
         BuildIntroCanvasFallback();
         BuildDayChangeBackgroundFallback();
@@ -371,10 +378,11 @@ public class LifeController : MonoBehaviour
 
     int[] buttonpos = { 60, 0, 240 ,120};
     [SerializeField]  RectTransform button;
-
+    
+    Tween buttonTween;
      public void PressRSC()
     {
-
+    buttonTween?.Kill();
         clickCount++;
 
         //show moist, light and ,ph
@@ -416,7 +424,7 @@ public class LifeController : MonoBehaviour
             
         }
         button.localRotation = Quaternion.Euler(0, 0,buttonpos[clickCount-1]);
-        button.DOLocalRotate(new Vector3(0, 0, buttonpos[clickCount % 4]), 0.5f);
+        buttonTween= button.DOLocalRotate(new Vector3(0, 0, buttonpos[clickCount % 4]), 0.5f);
         // if (clickCount >= 3)
         // {
         //     allowThrow = true;
@@ -511,7 +519,8 @@ public class LifeController : MonoBehaviour
 
     private IEnumerator RunFlow()
     {
-        ScoreController.Instance.day = Data.Day;
+
+        ScoreController.Instance.day = GameModeManager.Instance.IsStoryMode() ? PlayerStatsDataManager.instance.Playerdata.DayStory : PlayerStatsDataManager.instance.Playerdata.DayInfinite;
 
 
          // --- 0. set everything disabled before starting the flow --------------------------------------
@@ -734,13 +743,32 @@ public class LifeController : MonoBehaviour
         }
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
         
-        
+
 
         // 3. Next day begins.
         State = FlowState.Changing;
-        Data.Day++;
-        ScoreController.Instance.day = Data.Day;
+        if (GameModeManager.Instance.IsStoryMode())
+        {
+            Data.DayStory++;
+        }
+        else if (GameModeManager.Instance.IsInfiniteMode())
+        {
+            Data.DayInfinite++;
+        }
+        ScoreController.Instance.day = GameModeManager.Instance.IsStoryMode() ? Data.DayStory : Data.DayInfinite;
+        
         if (PlayerStatsDataManager.instance != null) PlayerStatsDataManager.instance.SaveData();
+
+        //3.1 if story mode (check on GameModeManager) and day is 4, go to epliogue scene, else continue till infinite day
+        if (ScoreController.Instance != null && GameModeManager.Instance.IsStoryMode() && ScoreController.Instance.day >= 4)
+        {
+            // Load the epilogue scene
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Epilogue");
+            yield break; // Exit the coroutine since we're changing scenes
+        }
+
+
+   
         LoadDayUI();
 
        
@@ -774,13 +802,22 @@ public class LifeController : MonoBehaviour
     void LoadDayUI()
     {
         if (DayText != null && Data != null)
-            DayText.text = "Day: " + Data.Day.ToString();
+            DayText.text =  "Day: " + (GameModeManager.Instance.IsStoryMode() ? Data.DayStory.ToString() : Data.DayInfinite.ToString());
     }
 
     /// <summary>Legacy one-shot kept in case a scene button still calls it.</summary>
     public void ChangeDay()
     {
-        Data.Day++;
+        //Data.Day++;
+
+        if (GameModeManager.Instance.IsStoryMode())
+        {
+            Data.DayStory++;
+        }
+        else if (GameModeManager.Instance.IsInfiniteMode())
+        {
+            Data.DayInfinite++;
+        }
         if (minigameController != null) minigameController.StopGame();
         if (PlayerStatsDataManager.instance != null) PlayerStatsDataManager.instance.SaveData();
         if (UIController.instance != null) UIController.instance.ChangeDay();

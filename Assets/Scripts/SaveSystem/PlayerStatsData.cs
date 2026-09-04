@@ -1,6 +1,7 @@
 [System.Serializable] 
 public class PlayerStatsData 
 {
-    public int Day=1;
+    public int DayStory=1;
+    public int DayInfinite=1;
        
 }
