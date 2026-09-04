@@ -10070,7 +10070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsDataManager
   Playerdata:
-    Day: 0
+    Day: 1
 --- !u!4 &677574758
 Transform:
   m_ObjectHideFlags: 0
@@ -26513,10 +26513,8 @@ MonoBehaviour:
   goalConfig: {fileID: 11400000, guid: 0fb77b3c9261fd24b801b7ce099dd0c2, type: 2}
   goalConfigs:
   - {fileID: 11400000, guid: 0fb77b3c9261fd24b801b7ce099dd0c2, type: 2}
-  - {fileID: 11400000, guid: e0b576ef5b2ce594b80fa0dfca064754, type: 2}
-  - {fileID: 11400000, guid: 8f70d69bdb65523499b669ac12353ee5, type: 2}
-  - {fileID: 11400000, guid: a46f2b1deb31fca4180ffc35b4e85a42, type: 2}
-  - {fileID: 11400000, guid: 200ad96090a917945af5d55acc2b0e1c, type: 2}
+  - {fileID: 11400000, guid: 16ce13970ee7053499ac738e82b72efc, type: 2}
+  - {fileID: 11400000, guid: 60fe1b97373dfe348a4c4bd628e87e47, type: 2}
   day: 0
   DefaultLimitWidth: 5
   goalListRoot: {fileID: 350778648}
