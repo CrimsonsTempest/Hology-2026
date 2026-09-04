@@ -230,6 +230,29 @@ public class PrologueManager : MonoBehaviour
         }
     }
 
+    public void SkipPrologue()
+    {
+        if (isEnd)
+            return;
+
+        if (typingRoutine != null)
+        {
+            StopCoroutine(typingRoutine);
+            typingRoutine = null;
+        }
+
+        isTyping = false;
+        isEnd = true;
+        StopCharacterAnimation();
+
+        if (dialogueGroup != null)
+            dialogueGroup.SetActive(false);
+
+        Debug.Log("Prolog di-skip! Menuju Hari Pertama (The Soil Code)...");
+        StartCoroutine(LoadNextSceneRoutine());
+    }
+
+
     void StartDialogue()
     {
         index = 0;
@@ -332,9 +355,9 @@ public class PrologueManager : MonoBehaviour
         {
             nameText.text = currentLine.characterName;
             if (currentLine.characterName == "Rian")
-                nameText.color = new Color(0.35f, 0.9f, 0.45f); // Hijau - Rian (Pemain / MC)
+                nameText.color = new Color(45/255f, 31/255f, 18/255f); 
             else if (currentLine.characterName == "Kakek")
-                nameText.color = new Color(1f, 0.55f, 0.2f);    // Oranye - Kakek
+                nameText.color = new Color(45/255f, 31/255f, 18/255f);    
             else
                 nameText.color = Color.cyan;                    // Sistem / Narator
         }

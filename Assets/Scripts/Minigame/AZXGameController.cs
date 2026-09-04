@@ -35,6 +35,12 @@ using DG.Tweening;
 /// </summary>
 public class AZXGameController : MonoBehaviour
 {
+    public static AZXGameController Instance { get; private set; }
+
+
+
+
+
     // ---------------------------------------------------------------------
     //  The other two parts
     // ---------------------------------------------------------------------
@@ -126,6 +132,7 @@ public class AZXGameController : MonoBehaviour
         void Awake()
     {
         DOTween.SetTweensCapacity(1000, 100);
+        Instance = this;
     }
 
     private void OnDisable()
@@ -208,7 +215,6 @@ public class AZXGameController : MonoBehaviour
 
         score.ResetCombo();
         grid.Generate();
-        ShowPopup("RESET!", new Color(0.2f, 0.8f, 1f));
     }
 
     /// <summary>
@@ -335,7 +341,6 @@ public class AZXGameController : MonoBehaviour
     {
         if (grid != null) grid.ClearTiles(tiles);
 
-        ShowPopup("NICE!", Color.green);
 
         // If satisfying this goal was the last one needed, the player has won.
         if (score != null && score.IsRoundComplete)
@@ -358,7 +363,6 @@ public class AZXGameController : MonoBehaviour
                 if (tiles[i] != null)
                     tiles[i].StartMissFall(missJumpHeight, missJumpDuration);
 
-            ShowPopup("MISS", Color.red);
         }
     }
 
@@ -390,14 +394,15 @@ public class AZXGameController : MonoBehaviour
     }
 
     /// <summary>Flashes a short-lived message in the popup label.</summary>
-    private IEnumerator ShowPopup(string text, Color color)
+    public  IEnumerator ShowPopup(string text, Color color)
     {
+        Vector2 originalPos = popupText.rectTransform.anchoredPosition;
         if (popupText == null) yield break;
         popupText.text = text;
         popupText.color = color;
         popupText.gameObject.SetActive(true);
-        yield return new WaitForSeconds(0.5f);
-        popupText.gameObject.SetActive(false);
+        popupText.rectTransform.DOAnchorPos(popupText.rectTransform.anchoredPosition + Vector2.up * popupText.rectTransform.rect.height * 2f, 3f).onComplete = () => SetActive(popupText, false);
+        popupText.rectTransform.anchoredPosition = originalPos;
     }
 
 
@@ -442,11 +447,7 @@ public class AZXGameController : MonoBehaviour
             //if (score != null) score.ResetForGridRegen();
             if (grid != null) grid.Generate();
 
-            if (!showedPopup)
-            {
-                showedPopup = true;
-                ShowPopup("SHUFFLE!", new Color(0.2f, 0.8f, 1f));
-            }
+            
         }
         if (regenerated)
         {
