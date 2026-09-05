@@ -155,6 +155,11 @@ public class EpilogueManager : MonoBehaviour
     private bool isEnd = false;
     private Coroutine typingRoutine;
 
+    [Header("Input Settings")]
+    [Tooltip("Jeda minimum (detik) antar input. Mencegah satu klik fisik terhitung dua kali (press via Update + release via Button onClick).")]
+    [SerializeField] private float inputDebounce = 0.15f;
+    private float lastInputTime = -999f;
+
     void Awake()
     {
         instance = this;
@@ -185,7 +190,7 @@ public class EpilogueManager : MonoBehaviour
         {
             index = 0;
             UpdateUI();
-            typingRoutine = StartCoroutine(TypeLine());
+            StartTypingLine();
         }
     }
 
@@ -223,6 +228,12 @@ public class EpilogueManager : MonoBehaviour
     {
         if (isEnd)
             return;
+
+        // Debounce: satu klik fisik bisa memicu OnInputReceived dua kali
+        // (pointer press dari Update + Button onClick saat release). Abaikan yang kedua.
+        if (Time.unscaledTime - lastInputTime < inputDebounce)
+            return;
+        lastInputTime = Time.unscaledTime;
 
         if (isTyping)
         {
@@ -270,6 +281,21 @@ public class EpilogueManager : MonoBehaviour
     {
         index = 0;
         UpdateUI();
+        StartTypingLine();
+    }
+
+    /// <summary>
+    /// Mulai mengetik baris baru dengan aman: hentikan dulu coroutine pengetikan
+    /// yang masih berjalan agar tidak ada dua coroutine yang menulis ke teks yang
+    /// sama secara bersamaan (menyebabkan teks tampil acak/tercampur).
+    /// </summary>
+    void StartTypingLine()
+    {
+        if (typingRoutine != null)
+        {
+            StopCoroutine(typingRoutine);
+            typingRoutine = null;
+        }
         typingRoutine = StartCoroutine(TypeLine());
     }
 
@@ -321,7 +347,7 @@ public class EpilogueManager : MonoBehaviour
         {
             index++;
             UpdateUI();
-            typingRoutine = StartCoroutine(TypeLine());
+            StartTypingLine();
         }
         else
         {

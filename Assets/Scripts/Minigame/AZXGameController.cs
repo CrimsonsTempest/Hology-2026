@@ -341,6 +341,8 @@ public class AZXGameController : MonoBehaviour
     {
         if (grid != null) grid.ClearTiles(tiles);
 
+        AudioManager.Instance.playMatchSoundEffect();
+
 
         // If satisfying this goal was the last one needed, the player has won.
         if (score != null && score.IsRoundComplete)
@@ -350,6 +352,8 @@ public class AZXGameController : MonoBehaviour
     /// <summary>An invalid selection: drop the highlight and break the combo.</summary>
     private void ResolveMiss(IReadOnlyList<NumberTile> tiles, int sum)
     {
+        AudioManager.Instance.playRejectSoundEffect();
+
         if (grid != null) grid.ClearSelection();
 
         if (sum > 0) // dragging over empty space shouldn't break the combo
@@ -451,6 +455,7 @@ public class AZXGameController : MonoBehaviour
         }
         if (regenerated)
         {
+            AudioManager.Instance.playShuffleSoundEffect();
             StartCoroutine(NumberGrid.Instance.AnimateTilesToPosition(0.5f));
         }
     }
