@@ -13,6 +13,10 @@ public class AudioManager : MonoBehaviour
     public AudioClip matchSoundEffect;
     public AudioClip dragSoundEffect;
     public AudioClip shuffleSoundEffect;
+    public AudioClip crossoutSoundEffect;
+    [Min(0f)] public float matchSoundCooldown = 0.12f;
+
+    private float lastMatchSoundTime = float.NegativeInfinity;
 
     public static AudioManager Instance { get; private set; }
 
@@ -104,6 +108,10 @@ public class AudioManager : MonoBehaviour
 
     public void playMatchSoundEffect()
     {
+        if (Time.unscaledTime - lastMatchSoundTime < matchSoundCooldown)
+            return;
+
+        lastMatchSoundTime = Time.unscaledTime;
         PlaySoundEffect(matchSoundEffect);
     }
 
@@ -116,4 +124,9 @@ public class AudioManager : MonoBehaviour
     {
         PlaySoundEffect(shuffleSoundEffect);
     }
-}
+
+    public void playCrossoutSoundEffect()
+    {
+        PlaySoundEffect(crossoutSoundEffect);
+    }
+    }
