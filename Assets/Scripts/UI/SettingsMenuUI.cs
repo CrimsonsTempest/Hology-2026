@@ -6,34 +6,34 @@ public class SettingsMenuUI : MonoBehaviour
     [Header("UI Sliders")]
     [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private Slider musicVolumeSlider;
-    [SerializeField] private Slider sfxVolumeSlider;
+    [SerializeField] private Slider SoundEffectVolumeSlider;
 
     // Keys for saving data in PlayerPrefs
     private const string masterParam = "Master";
     private const string musicParam = "Music";
-    private const string sfxParam = "SFX";
+    private const string SoundEffectParam = "SoundEffect";
 
     private void Start()
     {
         // Load saved settings or default to 1 (max volume)
         float savedMaster = PlayerPrefs.GetFloat(masterParam, 1f);
         float savedMusic = PlayerPrefs.GetFloat(musicParam, 1f);
-        float savedSfx = PlayerPrefs.GetFloat(sfxParam, 1f);
+        float savedSoundEffect = PlayerPrefs.GetFloat(SoundEffectParam, 1f);
 
         // Apply saved values to sliders
         if (masterVolumeSlider != null) masterVolumeSlider.value = savedMaster;
         if (musicVolumeSlider != null) musicVolumeSlider.value = savedMusic;
-        if (sfxVolumeSlider != null) sfxVolumeSlider.value = savedSfx;
+        if (SoundEffectVolumeSlider != null) SoundEffectVolumeSlider.value = savedSoundEffect;
 
         // Apply saved values to audio sources
         SetMasterVolume(savedMaster);
         SetMusicVolume(savedMusic);
-        SetSFXVolume(savedSfx);
+        SetSoundEffectVolume(savedSoundEffect);
 
         // Add listeners to sliders to handle value changes
         if (masterVolumeSlider != null) masterVolumeSlider.onValueChanged.AddListener(SetMasterVolume);
         if (musicVolumeSlider != null) musicVolumeSlider.onValueChanged.AddListener(SetMusicVolume);
-        if (sfxVolumeSlider != null) sfxVolumeSlider.onValueChanged.AddListener(SetSFXVolume);
+        if (SoundEffectVolumeSlider != null) SoundEffectVolumeSlider.onValueChanged.AddListener(SetSoundEffectVolume);
     }
 
     public void SetMasterVolume(float sliderValue)
@@ -48,22 +48,22 @@ public class SettingsMenuUI : MonoBehaviour
     public void SetMusicVolume(float sliderValue)
     {
         // Control AudioManager music source directly
-        if (AudioManager.instance != null && AudioManager.instance.musicSource != null)
+        if (AudioManager.Instance != null && AudioManager.Instance.musicSource != null)
         {
-            AudioManager.instance.musicSource.volume = sliderValue;
+            AudioManager.Instance.musicSource.volume = sliderValue;
         }
 
         PlayerPrefs.SetFloat(musicParam, sliderValue);
     }
 
-    public void SetSFXVolume(float sliderValue)
+    public void SetSoundEffectVolume(float sliderValue)
     {
-        // Control AudioManager sfx source directly
-        if (AudioManager.instance != null && AudioManager.instance.sfxSource != null)
+        // Control AudioManager SoundEffect source directly
+        if (AudioManager.Instance != null && AudioManager.Instance.SoundEffectSource != null)
         {
-            AudioManager.instance.sfxSource.volume = sliderValue;
+            AudioManager.Instance.SoundEffectSource.volume = sliderValue;
         }
 
-        PlayerPrefs.SetFloat(sfxParam, sliderValue);
+        PlayerPrefs.SetFloat(SoundEffectParam, sliderValue);
     }
 }

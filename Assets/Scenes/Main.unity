@@ -8785,7 +8785,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsDataManager
   Playerdata:
-    Day: 1
+    DayStory: 1
+    DayInfinite: 1
 --- !u!4 &677574758
 Transform:
   m_ObjectHideFlags: 0
@@ -14909,6 +14910,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1113624539}
   m_CullTransparentMesh: 1
+--- !u!1001 &1113668453
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2220793973780616716, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 850.72925
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 498.9514
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4863345177843254780, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
 --- !u!1 &1117861126
 GameObject:
   m_ObjectHideFlags: 0
@@ -26204,6 +26262,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0fb77b3c9261fd24b801b7ce099dd0c2, type: 2}
   - {fileID: 11400000, guid: 16ce13970ee7053499ac738e82b72efc, type: 2}
   - {fileID: 11400000, guid: 60fe1b97373dfe348a4c4bd628e87e47, type: 2}
+  goalConfigsInfinite:
+  - {fileID: 11400000, guid: 59448b32c46df4849957b789b88560b0, type: 2}
+  - {fileID: 11400000, guid: f48627f0760b1804fa29997af67e69df, type: 2}
+  - {fileID: 11400000, guid: 2490635c84290844695d9cc9180f5d43, type: 2}
+  - {fileID: 11400000, guid: 8a255498a6f9adb46a360e5a40bfa83d, type: 2}
+  - {fileID: 11400000, guid: 0a281d9ee47590a4385df92de46ce7d4, type: 2}
   day: 0
   DefaultLimitWidth: 5
   goalListRoot: {fileID: 350778648}
@@ -28083,7 +28147,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   Data:
-    Day: 0
+    DayStory: 1
+    DayInfinite: 1
   DayText: {fileID: 1684744999}
   minigameController: {fileID: 2068807287}
   introCanvas: {fileID: 1502894617}
@@ -30384,3 +30449,4 @@ SceneRoots:
   - {fileID: 2099353295}
   - {fileID: 859083761}
   - {fileID: 2341892882669978236}
+  - {fileID: 1113668453}

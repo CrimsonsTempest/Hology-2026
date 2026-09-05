@@ -253,6 +253,7 @@ public class ScoreController : MonoBehaviour
         ResetCombo();
         grid.Generate();
         StartCoroutine(grid.AnimateTilesToPosition(0.5f));
+        AudioManager.Instance.playShuffleSoundEffect();
     }
 
     // ---------------------------------------------------------------------

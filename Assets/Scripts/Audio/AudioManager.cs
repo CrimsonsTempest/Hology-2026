@@ -5,22 +5,22 @@ using UnityEngine.SceneManagement;
 public class AudioManager : MonoBehaviour
 {
     public AudioSource musicSource;
-    public AudioSource sfxSource;
+    public AudioSource SoundEffectSource;
 
     // public AudioClip menuMusic;
     public AudioClip gameMusic;
+    public AudioClip rejectSoundEffect;
+    public AudioClip matchSoundEffect;
+    public AudioClip dragSoundEffect;
+    public AudioClip shuffleSoundEffect;
 
-    public AudioClip splashSFX;
-    public AudioClip bubbleSFX;
-    public AudioClip ReelSFX;
+    public static AudioManager Instance { get; private set; }
 
-    public static AudioManager instance;
-    
     void Awake()
     {
-        if (instance == null)
+        if (Instance == null)
         {
-            instance = this;
+            Instance = this;
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -34,11 +34,11 @@ public class AudioManager : MonoBehaviour
         // Apply saved volume settings directly on startup
         float savedMaster = PlayerPrefs.GetFloat("Master", 1f);
         float savedMusic = PlayerPrefs.GetFloat("Music", 1f);
-        float savedSfx = PlayerPrefs.GetFloat("SFX", 1f);
+        float savedSoundEffect = PlayerPrefs.GetFloat("SoundEffect", 1f);
 
         AudioListener.volume = savedMaster;
         if (musicSource != null) musicSource.volume = savedMusic;
-        if (sfxSource != null) sfxSource.volume = savedSfx;
+        if (SoundEffectSource != null) SoundEffectSource.volume = savedSoundEffect;
     }
     
     void OnEnable()
@@ -55,7 +55,7 @@ public class AudioManager : MonoBehaviour
         string currentScene = scene.name;
         if(currentScene == "Main Menu")
         {
-            PlayGameMusic();
+          //  PlayGameMusic();
         }
         else if (currentScene == "Main")
         {
@@ -82,17 +82,38 @@ public class AudioManager : MonoBehaviour
         musicSource.Stop();
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySoundEffect(AudioClip clip)
     {
         if (clip != null)
         {
-            sfxSource.PlayOneShot(clip);
+            SoundEffectSource.PlayOneShot(clip);
         }
     }
 
     public void toggleMute()
     {
         musicSource.mute = !musicSource.mute;
-        sfxSource.mute = !sfxSource.mute;
+        SoundEffectSource.mute = !SoundEffectSource.mute;
+    }
+
+
+    public void playRejectSoundEffect()
+    {
+        PlaySoundEffect(rejectSoundEffect);
+    }
+
+    public void playMatchSoundEffect()
+    {
+        PlaySoundEffect(matchSoundEffect);
+    }
+
+    public void playDragSoundEffect()
+    {
+        PlaySoundEffect(dragSoundEffect);
+    }
+
+    public void playShuffleSoundEffect()
+    {
+        PlaySoundEffect(shuffleSoundEffect);
     }
 }

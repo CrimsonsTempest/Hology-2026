@@ -94,10 +94,23 @@ transform.DOKill();
         }
 
         /// <summary>Highlights (or un-highlights) the tile. Cleared tiles are ignored.</summary>
+        
+        bool selectToggle=false;
         public void SetSelected(bool selected)
         {
             if (isCleared) return; // dead tiles must never be re-highlighted
+
             if (bgImage != null) bgImage.color = selected ? selectedColor : defaultColor;
+
+            if (selected && !selectToggle){ 
+                selectToggle=true;
+                AudioManager.Instance.playDragSoundEffect();
+                }
+
+            else if (!selected && selectToggle){
+                selectToggle=false;
+            }
+    
         }
 
         /// <summary>Removes the tile from play: hides its number and background.</summary>
