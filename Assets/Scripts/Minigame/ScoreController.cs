@@ -290,6 +290,7 @@ public class ScoreController : MonoBehaviour
         if (goal.progress >= goal.Total)
         {
             StartCoroutine(AZXGameController.Instance.ShowPopup(goal.template.itemName + " Cukup!", Color.green));
+            AudioManager.Instance.playCrossoutSoundEffect();
         }
 
         IsRoundComplete = true;
