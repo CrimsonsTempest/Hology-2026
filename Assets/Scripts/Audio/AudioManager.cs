@@ -14,8 +14,11 @@ public class AudioManager : MonoBehaviour
     public AudioClip prologueMusic;
 
 
-
-
+     [Header("Scene Names")]
+    public string mainMenuSceneName = "MainMenuScene";
+    public string prologueSceneName = "Prologue";
+    public string epilogueSceneName = "Epilogue";
+    public string mainSceneName = "Main";
 
 
      [Header("Sound Effect")]
@@ -77,23 +80,28 @@ public class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         string currentScene = scene.name;
-        if(currentScene == "MainMenuScene")
+        switch (currentScene)
         {
-            musicSource.clip = mainMenuMusic;
-            musicSource.Play();
+            case "MainMenuScene":
+                musicSource.clip = mainMenuMusic;
+                musicSource.Play();
+                break;
+            case "Prologue":
+                musicSource.clip = prologueMusic;
+                musicSource.Play();
+                break;
+            case "Main":
+                PlayGameMusic();
+                break;
+            case "Epilogue":
+                musicSource.clip = prologueMusic;
+                musicSource.Play();
+                break;
+            default:
+                musicSource.Stop();
+                break;
         }
-        else if (currentScene == "Prologue")
-        {
-            musicSource.clip = prologueMusic;
-            musicSource.Play();
-        }
-        else if (currentScene == "Main")
-        {
-            PlayGameMusic();
-        }
-        else{
-            musicSource.Stop();
-        }
+        
     }
 
     // public void PlayMenuMusic()
@@ -197,6 +205,7 @@ public class AudioManager : MonoBehaviour
             SoundEffectSource.Stop(); // Stop the current sound effect if it's playing
         }
     }
+
 
 
 
