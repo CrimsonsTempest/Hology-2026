@@ -6,8 +6,11 @@ public class TutorialScript : MonoBehaviour
 {
     [Header("UI References")]
     [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private Image tutorialImage;
+
     [SerializeField] private Image targetImage;
     [SerializeField] private TextMeshProUGUI targetText;
+    [SerializeField] Image backgroundImage;
 
 
     [Header("Tutorial Data")]
@@ -36,6 +39,13 @@ public class TutorialScript : MonoBehaviour
         {
             // Buka panel dan mulai dari awal
             currentIndex = 0;
+            if (tutorialImage == null)
+            {
+                tutorialImage = tutorialPanel.GetComponent<Image>();
+                Debug.LogWarning("Tutorial panel belum di-assign di Inspector!");
+                return;
+            }
+            tutorialImage.sprite = backgroundImage.sprite;
             tutorialPanel.SetActive(true);
             UpdateTutorialImage();
         }

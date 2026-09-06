@@ -5,6 +5,7 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 /// <summary>
 /// Orchestrates the whole "day in the game" flow around the AZX minigame.
@@ -49,6 +50,23 @@ public class LifeController : MonoBehaviour
 
     public GameObject RCSimage;
     public GameObject RCSimage2;
+
+
+
+    // =====================================================================
+    //  Dynamic Background Plot
+    // =====================================================================
+
+
+
+    [Header("Dynamic Background Plot")]
+    public Image backgroundImage;
+    public List<Sprite> backgroundImages;
+    public float afterRcsWait = 3f;
+    public float fadeDuration = 0.5f;
+
+
+
 
 
     // =====================================================================
@@ -153,6 +171,19 @@ public class LifeController : MonoBehaviour
         if (GameModeManager.Instance.IsStoryMode() && Data.DayStory >= 4)
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene("Epilogue");
+        }
+        
+if (GameModeManager.Instance.IsStoryMode())
+{
+         int day =  PlayerStatsDataManager.instance.Playerdata.DayStory;
+        if (day>=3) day=3;
+
+        backgroundImage.sprite = backgroundImages[day-1];
+        
+        }
+        else if (GameModeManager.Instance.IsInfiniteMode())
+        {
+            backgroundImage.sprite = backgroundImages[1];
         }
 
         EnsureReferences();
@@ -535,6 +566,19 @@ public class LifeController : MonoBehaviour
         if (phSetter.instance != null) phSetter.instance.resetPH();
 
 
+if (GameModeManager.Instance.IsStoryMode())
+{
+         int day =  PlayerStatsDataManager.instance.Playerdata.DayStory;
+        if (day>=3) day=3;
+
+        backgroundImage.sprite = backgroundImages[day-1];
+        
+        }
+        else if (GameModeManager.Instance.IsInfiniteMode())
+        {
+            backgroundImage.sprite = backgroundImages[1];
+        }
+       
         // ---- 1. Fade the intro out -------------------------------------------------
         StopPromptPulse();
         if (introCanvas != null)
@@ -729,6 +773,7 @@ public class LifeController : MonoBehaviour
 
     private IEnumerator TransitionToNextDay()
     {
+
         // 1. Freeze the minigame for good.
         if (minigameController != null) minigameController.StopGame();
 
@@ -745,8 +790,26 @@ public class LifeController : MonoBehaviour
         }
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
         
+{
+        GameObject duplicateObj = Instantiate(backgroundImage.gameObject, backgroundImage.transform.parent);
+        duplicateObj.transform.position = backgroundImage.transform.position;
+        duplicateObj.transform.rotation = backgroundImage.transform.rotation;
+        duplicateObj.transform.localScale = backgroundImage.transform.localScale;
 
+        backgroundImage.sprite = backgroundImages[2];
+        backgroundImage.transform.SetAsLastSibling();
 
+        Color originalColor = backgroundImage.color;
+        originalColor.a = 0f;
+        backgroundImage.color = originalColor;
+
+        Tween fadeInTween = backgroundImage.DOFade(1f, fadeDuration);
+        yield return fadeInTween.WaitForCompletion();
+
+        Destroy(duplicateObj);
+
+        yield return new WaitForSeconds(afterRcsWait); // a short pause before the next day background appears
+}
         // 3. Next day begins.
         State = FlowState.Changing;
         if (GameModeManager.Instance.IsStoryMode())

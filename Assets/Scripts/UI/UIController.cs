@@ -50,7 +50,7 @@ public class UIController : MonoBehaviour
         
         if (KeyboardController.Instance!=null && KeyboardController.Instance.IsKeyPressed("Escape"))
         {
-            PauseMenu.SetActive(!PauseMenu.activeSelf);
+            PauseMenu.SetActive(true);
         }
     }
 

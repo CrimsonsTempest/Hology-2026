@@ -589,47 +589,47 @@ public class EpilogueManager : MonoBehaviour
 
         // DG_EPI_02 - Kakek (Terkejut) muncul di tengah + SFX_Level_Clear_Fanfare
         AddLine("Kakek", "Astaga, Rian... Kakek tidak salah lihat, kan? Hanya dalam beberapa hari, tanaman cabai kita yang tadinya layu dan mengering kini berdiri tegak, segar, dan buahnya merah lebat sekali!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekTerkejutSprite), null, null, null, null, sfxFanfare);
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekTerkejutSprite));
 
         // DG_EPI_03 - Kakek + RCS di tangan: metode AWD, hemat air 42%
         AddLine("Rian", "Kalibrasi kita berhasil 100%, Kek! Alat RCS kita sukses menerapkan metode AWD (Alternate Wetting and Drying) atau irigasi berselang. Kita berhasil menghemat penggunaan air hingga 42% dibandingkan penyiraman tradisional!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekTerkejutSprite), null, null, rcs);
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekTerkejutSprite), bottom:rcs);
 
         // DG_EPI_04 - Kakek + RCS di tangan
         AddLine("Kakek", "Hebat sekali... Biasanya di musim kemarau begini air sumur kita habis, tapi sekarang tanahnya tetap lembap pas tanpa becek. Pinggang Kakek pun tidak sakit lagi!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite), null, null, rcs);
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite), bottom:rcs);
 
         // DG_EPI_05 - Kakek + RCS di tangan: emisi metana turun 46%
         AddLine("Rian", "Tidak hanya hemat air, Kek. Formulasi Sandi Pupuk presisi yang kita pecahkan berhasil mengurangi ketergantungan pupuk kimia sintetis secara drastis. Berdasarkan data sensor, lahan kita berhasil menurunkan emisi gas metana (CH4) dan potensi pemanasan global hingga 46%!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite), null, null, rcs);
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite), bottom:rcs);
 
         // DG_EPI_06 - Kamera zoom-out: RCS tidak lagi menutupi layar bawah
         AddLine("Kakek", "Luar biasa, Cu... Lalu bagaimana dengan hasil panen kita besok? Apakah buah cabainya berbobot?",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite));
 
         // DG_EPI_07 - Data riil CSA-SIMURP Kementan: 7,44 ton per hektar GKP
         AddLine("Rian", "Sangat berbobot, Kek! Dengan pendekatan pertanian cerdas iklim (CSA) ini, produktivitas lahan kita diproyeksikan melonjak pesat. Dari yang biasanya bertani tradisional hanya menghasilkan 5 hingga 6 ton per hektar, sekarang demplot kita terbukti mampu menghasilkan hingga 7,44 ton per hektar Gabah Kering Panen (GKP)!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite));
 
         // DG_EPI_08 - Kakek (Terharu) menangis bahagia
         AddLine("Kakek", "Kakek... Kakek minta maaf ya, Cu. Kemarin Kakek sempat meragukan barang-barang kabel rakitanmu itu. Ternyata, teknologi buatanmu inilah yang menyelamatkan impian Kakek untuk mempertahankan lahan warisan keluarga kita...",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekTerharuSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekTerharuSprite));
 
         // DG_EPI_09 - Urgensi regenerasi petani milenial
         AddLine("Rian", "Rian yang berterima kasih pada Kakek karena sudah mengizinkan Rian mencoba. Selama ini, banyak anak muda enggan bertani karena dianggap kotor dan melelahkan. Tapi RCS ini membuktikan bahwa pertanian di tangan generasi milenial bisa menjadi agribisnis digital modern yang sangat menguntungkan.",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekTerharuSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekTerharuSprite));
 
         // DG_EPI_10 - Kakek (Sangat Bahagia & Bangga), pundak ditepuk hangat
         AddLine("Kakek", "Kamu benar, Cu. Masa depan pertanian Indonesia memang ada di tangan anak muda cerdas sepertimu. Sesuai dengan tema belajarmu di kampus...",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite));
 
         // DG_EPI_11 - Slogan HOLOGY 9.0 sebagai penutup filosofis
         AddLine("Rian", "Benar, Kek. Kita harus terus maju dan berkembang melampaui batas tradisional - Bloom Beyond: Where Ideas Take Root and Reach Further!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite));
 
         // DG_EPI_12 - Kakek melambaikan tangan ke arah saung
         AddLine("Kakek", "Mari kita panen cabai-cabai terbaik ini, Rian! Kakek buatkan teh hangat dan pisang goreng favoritmu di saung setelah ini!",
-            bgSubur, PortraitSlot.Center, GetKakekEpilogueSprite(kakekBahagiaSprite));
+            bgSubur, PortraitSlot.Center, left:GetKakekEpilogueSprite(kakekBahagiaSprite));
 
         // DG_EPI_13 - Sistem (Narator) + SFX_Score_Counter_Tick, fade-out ke putih lalu Credits Roll
         AddLine("Sistem", "Berkat inovasi teknologi RCS (Rapid Soil Controller) dan kecerdasan matematika Anda, lahan Kakek berhasil diselamatkan menuju pertanian berkelanjutan Indonesia Emas 2045! TERIMA KASIH TELAH BERMAIN!",
