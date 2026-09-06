@@ -134,15 +134,16 @@ public class AudioManager : MonoBehaviour
 
     public void playMatchSoundEffect()
     {
-        if (Time.unscaledTime - lastMatchSoundTime < matchSoundCooldown)
-            return;
-
-        lastMatchSoundTime = Time.unscaledTime;
+   
         PlaySoundEffect(matchSoundEffect);
     }
 
     public void playDragSoundEffect()
     {
+             if (Time.unscaledTime - lastMatchSoundTime < matchSoundCooldown)
+            return;
+
+        lastMatchSoundTime = Time.unscaledTime;
         PlaySoundEffect(dragSoundEffect);
     }
 

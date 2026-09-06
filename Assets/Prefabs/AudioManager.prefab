@@ -53,11 +53,11 @@ MonoBehaviour:
   prologueMusic: {fileID: 8300000, guid: b41f224061670714bad6314ff98b9128, type: 3}
   rejectSoundEffect: {fileID: 8300000, guid: 49c4bdb6fc4869a40a648b8c19a0d850, type: 3}
   matchSoundEffect: {fileID: 8300000, guid: 9b960cdedd6890943a2182f96f1eaa49, type: 3}
-  dragSoundEffect: {fileID: 8300000, guid: 4f5b859d1eab0e14781667ed6b13fd23, type: 3}
+  dragSoundEffect: {fileID: 8300000, guid: 586d139b3ece11544b91524800bfba13, type: 3}
   shuffleSoundEffect: {fileID: 8300000, guid: 0c4e016284b38dc4dbc6fda7752f783e, type: 3}
   crossoutSoundEffect: {fileID: 8300000, guid: be237fb6d242a70459c04475e0179b4d, type: 3}
   winSoundEffect: {fileID: 8300000, guid: fceb8e38fffad8a4ea8dee86b5acdb75, type: 3}
-  uiHoverSoundEffect: {fileID: 8300000, guid: 8487c14f338d21b4d8549550a8150d65, type: 3}
+  uiHoverSoundEffect: {fileID: 8300000, guid: dbecd77b261ea4b4d83278732c098113, type: 3}
   uiClickSoundEffect: {fileID: 8300000, guid: 520431b7ca925ae468f5cf65f586885d, type: 3}
   uiLoadingSunSoundEffect: {fileID: 8300000, guid: 52404a5e08ff527499eb5297557e898e, type: 3}
   uiLoadingMoonSoundEffect: {fileID: 8300000, guid: a8e987055bd1e17489b0ccc8275d8842, type: 3}

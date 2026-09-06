@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +7,13 @@ public class TutorialScript : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private Image targetImage;
+    [SerializeField] private TextMeshProUGUI targetText;
+
 
     [Header("Tutorial Data")]
     [SerializeField] private Sprite[] tutorialSprites;
+    [SerializeField] private string[] tutorialTexts;
+
 
     private int currentIndex = 0;
 
@@ -56,6 +61,8 @@ public class TutorialScript : MonoBehaviour
         if (targetImage != null)
         {
             targetImage.sprite = tutorialSprites[currentIndex];
+            targetText.text = tutorialTexts[currentIndex];
+
         }
         else
         {

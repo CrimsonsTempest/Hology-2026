@@ -661,8 +661,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 895, y: 232}
-  m_SizeDelta: {x: 718.0217, y: 598.0765}
+  m_AnchoredPosition: {x: 883, y: 342}
+  m_SizeDelta: {x: 356, y: 447}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &119237771
 MonoBehaviour:
@@ -700,7 +700,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 4953203440937943453, guid: c1cbb6bfbbbd00046b663a2ebbc9e7dc, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1139,7 +1139,7 @@ MonoBehaviour:
   sfxLaugh: {fileID: 0}
   sfxRcsBoot: {fileID: 0}
   sfxRcsZoom: {fileID: 0}
-  gersangSiangBg: {fileID: 0}
+  gersangSiangBg: {fileID: 4726590157931818631, guid: 810b5c0902a506840a1134d90726cccd, type: 3}
   mejaRakitBg: {fileID: 0}
   kakekSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
   kakekLelahSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
@@ -1148,7 +1148,7 @@ MonoBehaviour:
   kakekKecewaSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
   nodeMCUSprite: {fileID: 4953203440937943453, guid: c1cbb6bfbbbd00046b663a2ebbc9e7dc, type: 3}
   soilMoistureSprite: {fileID: 838803446545517542, guid: 27af249e4ec03ee46a8c3532003629a1, type: 3}
-  dht11Sprite: {fileID: -2141114538212371262, guid: 10b8fa95fd058594d9eda755db1b14f9, type: 3}
+  dht11Sprite: {fileID: -2141114538212371262, guid: 0ce4c0fa4429e154fa12874f9cf56d90, type: 3}
   rcsAssembledSprite: {fileID: 4022840191314250635, guid: c49dbed5b8a65e44bbae233bd94a4af4, type: 3}
   rcsHandSprite: {fileID: 4022840191314250635, guid: c49dbed5b8a65e44bbae233bd94a4af4, type: 3}
   normalBubbleSprite: {fileID: 811325546426524553, guid: fcb2cbb4e33cf784386dbb92ba66d017, type: 3}
@@ -1225,8 +1225,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1432, y: 248}
-  m_SizeDelta: {x: 718.0217, y: 598.0765}
+  m_AnchoredPosition: {x: 1420, y: 318}
+  m_SizeDelta: {x: 356, y: 447}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &777902780
 MonoBehaviour:
@@ -1264,7 +1264,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
+  m_Sprite: {fileID: -2141114538212371262, guid: 0ce4c0fa4429e154fa12874f9cf56d90, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1599,8 +1599,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 308, y: 232}
-  m_SizeDelta: {x: 718.0217, y: 598.0765}
+  m_AnchoredPosition: {x: 308, y: 318}
+  m_SizeDelta: {x: 356, y: 447}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1090838464
 MonoBehaviour:
@@ -1949,14 +1949,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5999999, g: 0.50150937, b: 0.50150937, a: 1}
+  m_Color: {r: 0.8792453, g: 0.71500885, b: 0.71500885, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -42217855470804982, guid: 6797afa1d0715c345ae12b03b1f3b019, type: 3}
+  m_Sprite: {fileID: 4726590157931818631, guid: 810b5c0902a506840a1134d90726cccd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

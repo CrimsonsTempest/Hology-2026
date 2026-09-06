@@ -104,6 +104,7 @@ public class UIController : MonoBehaviour
         // Preserve current Y and Z positions so they don't snap vertically
 
         // 1. Spawn Sun in middle, Moon on FirstQueue, wait $WaitSun secs
+        AudioManager.Instance.StopMusic();
         BackgroundObject.color = sunBGColor;
        SunObject.anchoredPosition = Middle;
        MoonObject.anchoredPosition = FirstQueue;
@@ -133,6 +134,7 @@ public class UIController : MonoBehaviour
         yield return new WaitForSeconds(slideDuration/2 );
         AudioManager.Instance.playUILoadingSunSoundEffect();
         yield return new WaitForSeconds(slideDuration/2 + WaitEnd);
+        AudioManager.Instance.PlayGameMusic();
 
 
 
