@@ -186,6 +186,11 @@ public class UIController : MonoBehaviour
 #endif
     }
 
+    public void toMainMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenuScene");
+    }
+
   public  void ToggleSettings()
     {
         if (SettingsMenu != null)

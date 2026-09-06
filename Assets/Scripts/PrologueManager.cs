@@ -494,27 +494,27 @@ public class PrologueManager : MonoBehaviour
 
         // DG_003 - Trigger: Kakek (Lelah) berjalan masuk ke tengah layar, menatap ke arah kamera
         AddLine("Kakek", "Aduh... pinggang Kakek rasanya mau patah, Rian... Cuaca sekarang makin tidak menentu. Lebih dari 444.000 hektar lahan pertanian di Indonesia rusak akibat banjir dan kemarau ekstrem beberapa tahun terakhir ini. Lahan cabai kita juga terkena dampaknya...",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Lelah));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Lelah));
 
         // DG_004
         AddLine("Rian", "Kakek! Rian pulang, Kek! Kakek jangan dipaksakan kalau memang fisik sudah kelelahan. Istirahat dulu di saung, biar Rian yang bantu urus!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Lelah));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Lelah));
 
         // DG_005 - Kakek (Khawatir)
         AddLine("Kakek", "Eh, Rian? Kamu sudah pulang, Cu? Tapi merawat lahan cabai di era krisis iklim ini sulit. Selama ini Kakek cuma bertani pakai intuisi, perasaan, dan tebakan saja. Memangnya ilmu komputermu bisa dipakai mencangkul?",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Khawatir));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Khawatir));
 
         // DG_006 - Data ilmiah: kenaikan suhu 1 derajat Celsius = produktivitas turun hingga 3,85%
         AddLine("Rian", "Justru itu, Kek! Bertani dengan intuisi tradisional kini menghadapi ancaman besar. Berdasarkan data ilmiah, kenaikan suhu udara hanya sebesar 1 derajat Celsius saja dapat menurunkan produktivitas padi dan hortikultura di Indonesia hingga 3,85%! Kita butuh pendekatan berbasis data!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Khawatir));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Khawatir));
 
         // DG_007 - Kakek (Bingung)
         AddLine("Kakek", "Turun sampai hampir empat persen hanya karena beda satu derajat saja? Astaga... Lalu bagaimana caramu membaca suhu dan tanah sekecil itu?",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung));
 
         // DG_008 - Cross-fade ke scene perakitan sensor terjadi pada baris berikutnya
         AddLine("Rian", "Rian sudah membawa perangkat Internet of Things (IoT). Dengan sistem ini, kita bisa mengumpulkan data parameter lingkungan secara real-time agar pengambilan keputusan untuk menyiram atau memupuk menjadi sangat presisi!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung));
 
         // ============ BG_Meja_Rakit - Fase DIY perakitan sensor ============
 
@@ -531,35 +531,35 @@ public class PrologueManager : MonoBehaviour
 
         // DG_011
         AddLine("Kakek", "Tapi Rian, Kakek dengar biaya awal untuk membeli teknologi pertanian pintar itu sangat mahal dan sulit dijangkau petani kecil seperti kita yang lahannya terbatas. Apa alat kecil ini bisa menyiram dan memupuk sawah sendiri?",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung));
 
         // DG_012 - Plot twist + tawa ringan Rian (SFX_Button_Hover)
         AddLine("Rian", "Hahaha! Tentu saja alat ini tidak bisa mengeksekusi sendiri, Kek! Sekitar 70% petani kita memang mengalami kendala biaya teknologi, makanya Rian merancang ini sebagai perangkat mandiri berbiaya rendah dengan memanfaatkan suku cadang lokal yang ramah lingkungan!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung), null, null, null, null, sfxLaugh);
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung));
 
         // DG_013 - Kakek (Kecewa / menghela napas berat)
         AddLine("Kakek", "Lho... lalu bagaimana cara kita memberikan air dan pupuk tanpa perlu memikul ember lagi?",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Kecewa));
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Kecewa));
 
         // DG_014 - Sprite_RCS_Physical_Hand (bawah) + SFX_RCS_Boot_Up
         AddLine("Rian", "Rian sudah memasang katup solenoid otomatis di pipa air dan dispenser pupuk cair lahan kita. Pengendali utamanya adalah alat fisik di tangan Rian ini: RCS (Rapid Soil Controller)! Alat ini menerapkan asas Climate Smart Agriculture (CSA) untuk memulihkan nutrisi tanah Kakek secara instan.",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Kecewa), null, null, rcsHandSprite, null, sfxRcsBoot);
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Kecewa), right:rcsHandSprite, sfx:sfxRcsBoot);
 
         // DG_015
         AddLine("Kakek", "R-RCS? Alat kotak abu-abu yang ada layar menyalanya ini, Cu? Bagaimana cara pakainya?",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung), null, null, rcsHandSprite);
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung), right:rcsHandSprite);
 
         // DG_016 - Data: hemat air & pupuk 40%, panen +35%, tema HOLOGY 9.0 "Bloom Beyond"
         AddLine("Rian", "Dengan algoritma presisi alat ini, kita bisa menghemat pemborosan air dan pupuk hingga 40%, sekaligus meningkatkan produktivitas hasil panen hingga 35%! Ini saatnya pertanian Kakek berkembang melampaui batas tradisional - Bloom Beyond: Where Ideas Take Root and Reach Further!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Bingung), null, null, rcsHandSprite);
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Bingung), right:rcsHandSprite);
 
         // DG_017 - Panel grid RCS berkedip: "Awaiting Calibration / Input Code..."
         AddLine("Rian", "Namun karena alat ini masih prototipe ilmiah, Rian harus menyelaraskan frekuensi sinyal sensor dengan memecahkan kode matematika tanah (The Soil Code) pada panel grid RCS ini agar katup air dan pupuknya terbuka dengan dosis yang sangat presisi!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Khawatir), null, null, rcsHandSprite);
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:rcsHandSprite);
 
         // DG_018 - SFX_RCS_Zoom_In, lalu pindah ke scene Hari Pertama (The Soil Code)
         AddLine("Rian", "Kakek tenang saja, biar Rian yang kalibrasi langsung dari alat RCS ini! Kita mulai dari Hari Pertama (Day 1) ya!",
-            bgKebun, PortraitSlot.Center, GetKakekSprite(KakekExpression.Khawatir), null, null, rcsHandSprite, null, sfxRcsZoom);
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:rcsHandSprite, sfx:sfxRcsZoom);
     }
 
     void AddLine(string name, string text, Sprite bg = null, PortraitSlot slot = PortraitSlot.None,

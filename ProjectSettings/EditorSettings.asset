@@ -38,12 +38,12 @@ EditorSettings:
   m_ShadowmaskStitching: 0
   m_AssetPipelineMode: 1
   m_RefreshImportMode: 0
-  m_CacheServerMode: 0
-  m_CacheServerEndpoint: 
+  m_CacheServerMode: 2
+  m_CacheServerEndpoint: 'localhost:10443 '
   m_CacheServerNamespacePrefix: default
   m_CacheServerEnableDownload: 1
   m_CacheServerEnableUpload: 1
-  m_CacheServerEnableTls: 0
+  m_CacheServerEnableTls: 1
   m_CacheServerValidationMode: 2
   m_CacheServerDownloadBatchSize: 128
   m_EnableEnlightenBakedGI: 0

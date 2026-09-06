@@ -52,6 +52,9 @@ public class AZXGameController : MonoBehaviour
     [Tooltip("The score object (ScoreController).")]
     public ScoreController score;
 
+    public RectTransform canvasRectTransform; // Reference to the Canvas RectTransform for scaling purposes
+
+
     // ---------------------------------------------------------------------
     //  Gameplay tuning
     // ---------------------------------------------------------------------
@@ -256,9 +259,11 @@ public class AZXGameController : MonoBehaviour
         SetActive(gameOverPanel, true);
         if (finalScoreText != null)
         {
-            finalScoreText.text = victory
+            finalScoreText.text =  score.Score.ToString();
+            
+            /* victory
                 ? $"ALL GOALS COMPLETE!\nYOU WIN\nFinal score: {score.Score}"
-                : $"TIME'S UP\nFINAL SCORE\n{score.Score}";
+                : $"TIME'S UP\nFINAL SCORE\n{score.Score}"; */
         }
         if (finalComboText != null) finalComboText.text = $"MAX COMBO\n{score.MaxCombo}";
         // Let the flow controller (LifeController) drive the panel entrance animation.
@@ -400,14 +405,17 @@ public class AZXGameController : MonoBehaviour
 
     /// <summary>Flashes a short-lived message in the popup label.</summary>
     public  IEnumerator ShowPopup(string text, Color color)
-    {
+    { 
         Vector2 originalPos = popupText.rectTransform.anchoredPosition;
         if (popupText == null) yield break;
         popupText.text = text;
         popupText.color = color;
         popupText.gameObject.SetActive(true);
-        popupText.rectTransform.DOAnchorPos(popupText.rectTransform.anchoredPosition + Vector2.up * popupText.rectTransform.rect.height * 2f, 3f).onComplete = () => SetActive(popupText, false);
-        popupText.rectTransform.anchoredPosition = originalPos;
+        popupText.rectTransform.DOAnchorPos(popupText.rectTransform.anchoredPosition + Vector2.up * popupText.rectTransform.rect.height * 2f, 3f)
+        .onComplete = () => {
+            SetActive(popupText, false);
+            popupText.rectTransform.anchoredPosition = originalPos;
+            };
     }
 
 
