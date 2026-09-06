@@ -249,6 +249,7 @@ public class AZXGameController : MonoBehaviour
     void EndGameContextMenu() => EndGame(true);
     private void EndGame(bool victory = false)
     {
+        AudioManager.Instance.playWinSoundEffect();
         StopGame(); // freeze the round, cancel animations and clear the drag HUD
 
         // Now reveal the panel so the player can review the results.

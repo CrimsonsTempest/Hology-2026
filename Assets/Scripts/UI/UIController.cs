@@ -31,14 +31,13 @@ public class UIController : MonoBehaviour
 
     void Awake()
     {
-        if (FindObjectsOfType<UIController>().Length > 1)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
         }
         else
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
         }
 
         // Fetch the root Canvas RectTransform to calculate screen edges dynamically
@@ -108,22 +107,32 @@ public class UIController : MonoBehaviour
         BackgroundObject.color = sunBGColor;
        SunObject.anchoredPosition = Middle;
        MoonObject.anchoredPosition = FirstQueue;
+       AudioManager.Instance.playUILoadingSunSoundEffect();
        yield return new WaitForSeconds(WaitSun);
 
 
         // 2. Animate Sun to Offscreen, Moon to Middle
 
+
         BackgroundObject.DOColor(moonBGColor,slideDuration).SetEase(Ease.InOutSine);
         SunObject.DOAnchorPos( OffScreen, slideDuration).SetEase(ease,BounceModifier);
         MoonObject.DOAnchorPos( Middle, slideDuration).SetEase(ease,BounceModifier);
-        yield return new WaitForSeconds(slideDuration + WaitMoon);
+                
+        
+        yield return new WaitForSeconds(slideDuration /2);
+        AudioManager.Instance.playUILoadingMoonSoundEffect();
+        yield return new WaitForSeconds(slideDuration/2 + WaitMoon);
 
         // 3. Animate Moon to Offscreen, Sun from FirstQueue to Middle
         BackgroundObject.DOColor(sunBGColor,slideDuration).SetEase(Ease.InOutSine);
         SunObject.anchoredPosition = FirstQueue;
         MoonObject.DOAnchorPos( OffScreen, slideDuration).SetEase(ease,BounceModifier);
         SunObject.DOAnchorPos( Middle, slideDuration).SetEase(ease,BounceModifier);
-        yield return new WaitForSeconds(slideDuration + WaitEnd);
+
+
+        yield return new WaitForSeconds(slideDuration/2 );
+        AudioManager.Instance.playUILoadingSunSoundEffect();
+        yield return new WaitForSeconds(slideDuration/2 + WaitEnd);
 
 
 
@@ -134,6 +143,8 @@ public class UIController : MonoBehaviour
 
         Debug.Log("Optional pause at the end of the animation");
         yield return new WaitForSeconds(1f); // Optional pause at the end of the animation
+
+        AudioManager.Instance.stopUILoadingSoundEffect();
 
         if (MoonObject != null) MoonObject.gameObject.SetActive(false);
         if (SunObject != null) SunObject.gameObject.SetActive(false);

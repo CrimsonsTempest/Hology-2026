@@ -4,7 +4,6 @@ using UnityEngine.UI;
 public class SettingsMenuUI : MonoBehaviour
 {
     [Header("UI Sliders")]
-    [SerializeField] private Slider masterVolumeSlider;
     [SerializeField] private Slider musicVolumeSlider;
     [SerializeField] private Slider SoundEffectVolumeSlider;
 
@@ -21,7 +20,6 @@ public class SettingsMenuUI : MonoBehaviour
         float savedSoundEffect = PlayerPrefs.GetFloat(SoundEffectParam, 1f);
 
         // Apply saved values to sliders
-        if (masterVolumeSlider != null) masterVolumeSlider.value = savedMaster;
         if (musicVolumeSlider != null) musicVolumeSlider.value = savedMusic;
         if (SoundEffectVolumeSlider != null) SoundEffectVolumeSlider.value = savedSoundEffect;
 
@@ -31,11 +29,16 @@ public class SettingsMenuUI : MonoBehaviour
         SetSoundEffectVolume(savedSoundEffect);
 
         // Add listeners to sliders to handle value changes
-        if (masterVolumeSlider != null) masterVolumeSlider.onValueChanged.AddListener(SetMasterVolume);
         if (musicVolumeSlider != null) musicVolumeSlider.onValueChanged.AddListener(SetMusicVolume);
         if (SoundEffectVolumeSlider != null) SoundEffectVolumeSlider.onValueChanged.AddListener(SetSoundEffectVolume);
     }
 
+[ContextMenu("Set Master Volume to MAX")]
+public void SetMasterVolumeMAX()
+    {
+        AudioListener.volume = 1;
+        PlayerPrefs.SetFloat(masterParam, 1);
+    }
     public void SetMasterVolume(float sliderValue)
     {
         // Control global AudioListener volume

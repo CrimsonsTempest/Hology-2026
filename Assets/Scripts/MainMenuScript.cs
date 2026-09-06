@@ -39,6 +39,8 @@ public class MainMenuScript : MonoBehaviour
     /// </summary>
     public void PlayGameNarative()
     {
+
+        AudioManager.Instance.playUIClickSoundEffect();
         // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         GameModeManager.Instance.SetStoryMode();
         if (!string.IsNullOrEmpty(prologueSceneName))
@@ -53,6 +55,7 @@ public class MainMenuScript : MonoBehaviour
 
     public void PlayGameInfinite()
     {
+        AudioManager.Instance.playUIClickSoundEffect();
         // Bisa juga pakai index: SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         GameModeManager.Instance.SetInfiniteMode();
         if (!string.IsNullOrEmpty(mainSceneName))
@@ -67,6 +70,7 @@ public class MainMenuScript : MonoBehaviour
 
     public void PlayOptionsPanel()
     {
+        AudioManager.Instance.playUIClickSoundEffect();
         if (playPanel != null)
         {
             playPanel.gameObject.SetActive(true);
@@ -80,6 +84,7 @@ public class MainMenuScript : MonoBehaviour
     /// </summary>
     public void ToggleSettingsMenu()
     {
+        AudioManager.Instance.playUIClickSoundEffect();
         if (settingsPanel != null)
         {
             bool isActive = settingsPanel.activeSelf;
@@ -95,7 +100,7 @@ public class MainMenuScript : MonoBehaviour
     /// Dipanggil saat tombol Exit/Quit ditekan.
     /// </summary>
     public void QuitGame()
-    {
+    {AudioManager.Instance.playUIClickSoundEffect();
         Debug.Log("Keluar dari game...");
         Application.Quit();
     }
@@ -105,8 +110,18 @@ public class MainMenuScript : MonoBehaviour
     /// </summary>
     public void DeleteData()
     {
+        AudioManager.Instance.playUIClickSoundEffect();
         SaveSystem.FlushAll();
         UpdateDeleteDataButtonState();
         Debug.Log("Semua save data telah dihapus dari Main Menu.");
+    }
+
+    public void playHoverSoundEffect()
+    {
+        AudioManager.Instance.playUIHoverSoundEffect();
+    }
+    public void playClickSoundEffect()
+    {
+        AudioManager.Instance.playUIClickSoundEffect();
     }
 }
