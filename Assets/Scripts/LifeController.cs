@@ -687,25 +687,27 @@ public class LifeController : MonoBehaviour
 
     private IEnumerator RevealGameOverPanel()
     {
-        RectTransform panel = null;
-        if (minigameController != null && minigameController.gameOverPanel != null)
-            panel = minigameController.gameOverPanel.transform as RectTransform;
+        // RectTransform panel = null;
+        // if (minigameController != null && minigameController.gameOverPanel != null)
+        //     panel = minigameController.gameOverPanel.transform as RectTransform;
 
-        if (panel != null)
-        {
-            Vector2 home = panel.anchoredPosition;
-            Vector2 start = home;
-            start.y += panel.rect.height * 1.2f; // fully above the screen
-            panel.anchoredPosition = start;
-            yield return panel.DOAnchorPos(home, panelSlideDuration).SetEase(Ease.OutBack).WaitForCompletion();
-            panel.anchoredPosition = home;
-        }
+        // if (panel != null)
+        // {
+        //     Vector2 home = panel.anchoredPosition;
+        //     Vector2 start = home;
+        //     start.y += panel.rect.height * 1.2f; // fully above the screen
+        //     panel.anchoredPosition = start;
+        //     yield return panel.DOAnchorPos(home, panelSlideDuration).SetEase(Ease.OutBack).WaitForCompletion();
+        //     panel.anchoredPosition = home;
+        // }
 
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(true);
             continueButton.interactable = true;
         }
+
+        yield return null;
     }
 
     /// <summary>Called by the "Continue to Next Day" button on the game-over panel.</summary>
