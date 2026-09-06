@@ -8,12 +8,33 @@ public class AudioManager : MonoBehaviour
     public AudioSource SoundEffectSource;
 
     // public AudioClip menuMusic;
+     [Header("BGM")]
     public AudioClip gameMusic;
+    public AudioClip mainMenuMusic;
+    public AudioClip prologueMusic;
+
+
+
+
+
+
+     [Header("Sound Effect")]
     public AudioClip rejectSoundEffect;
     public AudioClip matchSoundEffect;
     public AudioClip dragSoundEffect;
     public AudioClip shuffleSoundEffect;
     public AudioClip crossoutSoundEffect;
+    public AudioClip winSoundEffect;
+
+
+    [Header("Sound Effect - UI")]
+    public AudioClip uiHoverSoundEffect;
+    public AudioClip uiClickSoundEffect;
+    public AudioClip uiLoadingSunSoundEffect;
+    public AudioClip uiLoadingMoonSoundEffect;
+
+    
+
     [Min(0f)] public float matchSoundCooldown = 0.12f;
 
     private float lastMatchSoundTime = float.NegativeInfinity;
@@ -22,15 +43,14 @@ public class AudioManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
         }
+        else
+        {
+   Instance = this;
+            DontDestroyOnLoad(gameObject);        }
     }
 
     void Start()
@@ -57,9 +77,15 @@ public class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         string currentScene = scene.name;
-        if(currentScene == "Main Menu")
+        if(currentScene == "MainMenuScene")
         {
-          //  PlayGameMusic();
+            musicSource.clip = mainMenuMusic;
+            musicSource.Play();
+        }
+        else if (currentScene == "Prologue")
+        {
+            musicSource.clip = prologueMusic;
+            musicSource.Play();
         }
         else if (currentScene == "Main")
         {
@@ -129,4 +155,50 @@ public class AudioManager : MonoBehaviour
     {
         PlaySoundEffect(crossoutSoundEffect);
     }
+    
+    public void playWinSoundEffect()
+    {
+        PlaySoundEffect(winSoundEffect);
     }
+
+    public void playUIHoverSoundEffect()
+    {
+        PlaySoundEffect(uiHoverSoundEffect);
+    }
+
+    public void playUIClickSoundEffect()
+    {
+        PlaySoundEffect(uiClickSoundEffect);
+    }
+
+    public void playUILoadingSunSoundEffect()
+    {
+        if (SoundEffectSource.isPlaying)
+        {
+            SoundEffectSource.Stop(); // Stop the current sound effect if it's playing
+        }
+        PlaySoundEffect(uiLoadingSunSoundEffect);
+    }
+    
+    public void playUILoadingMoonSoundEffect()
+    {
+               if (SoundEffectSource.isPlaying)
+        {
+            SoundEffectSource.Stop(); // Stop the current sound effect if it's playing
+        }
+        PlaySoundEffect(uiLoadingMoonSoundEffect);
+    }
+
+    public void stopUILoadingSoundEffect()
+    {
+        if (SoundEffectSource.isPlaying)
+        {
+            SoundEffectSource.Stop(); // Stop the current sound effect if it's playing
+        }
+    }
+
+
+
+
+
+}
