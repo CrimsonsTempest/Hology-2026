@@ -134,6 +134,7 @@ public class UIController : MonoBehaviour
         yield return new WaitForSeconds(slideDuration/2 );
         AudioManager.Instance.playUILoadingSunSoundEffect();
         yield return new WaitForSeconds(slideDuration/2 + WaitEnd);
+        LifeController.Instance.updateBackground();
         AudioManager.Instance.PlayGameMusic();
 
 

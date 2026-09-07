@@ -14801,6 +14801,10 @@ PrefabInstance:
       propertyPath: matchSoundCooldown
       value: 0.12
       objectReference: {fileID: 0}
+    - target: {fileID: 141824359822528324, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
+      propertyPath: uiHoverSoundEffect
+      value: 
+      objectReference: {fileID: 8300000, guid: f1723d8d248abb2458d19e1956622c0a, type: 3}
     - target: {fileID: 2220793973780616716, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
       propertyPath: m_Name
       value: AudioManager
@@ -30421,7 +30425,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7099833769238283759, guid: 814d07e807f8a744185cb56b0fe4e642, type: 3}
       propertyPath: gameModes
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

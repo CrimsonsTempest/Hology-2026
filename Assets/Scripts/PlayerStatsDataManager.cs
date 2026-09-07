@@ -48,6 +48,14 @@ public class PlayerStatsDataManager : MonoBehaviour
         else
         {
             Playerdata = JsonUtility.FromJson<PlayerStatsData>(SaveSystem.LoadPlayerStats());
+            if (Playerdata == null)
+            {
+            Playerdata = new PlayerStatsData();
+            SaveData();
+            }
+            if (Playerdata.DayInfinite == 0) Playerdata.DayInfinite=1;
+            
+            if (Playerdata.DayStory == 0) Playerdata.DayStory=1;
         }
 
     }

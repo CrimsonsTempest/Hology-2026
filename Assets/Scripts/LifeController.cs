@@ -22,6 +22,23 @@ using System.Collections.Generic;
 /// </summary>
 public class LifeController : MonoBehaviour
 {
+
+
+    public static LifeController Instance {get; private set;}
+
+
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            return;
+        }
+        else
+        {
+            Destroy(this);
+        }
+    }
     // =====================================================================
     //  Save data (kept from the original controller)
     // =====================================================================
@@ -173,18 +190,7 @@ public class LifeController : MonoBehaviour
             UnityEngine.SceneManagement.SceneManager.LoadScene("Epilogue");
         }
         
-if (GameModeManager.Instance.IsStoryMode())
-{
-         int day =  PlayerStatsDataManager.instance.Playerdata.DayStory;
-        if (day>=3) day=3;
-
-        backgroundImage.sprite = backgroundImages[day-1];
-        
-        }
-        else if (GameModeManager.Instance.IsInfiniteMode())
-        {
-            backgroundImage.sprite = backgroundImages[1];
-        }
+        updateBackground();
 
         EnsureReferences();
         BuildIntroCanvasFallback();
@@ -551,6 +557,7 @@ if (GameModeManager.Instance.IsStoryMode())
     private IEnumerator RunFlow()
     {
 
+        
         ScoreController.Instance.day = GameModeManager.Instance.IsStoryMode() ? PlayerStatsDataManager.instance.Playerdata.DayStory : PlayerStatsDataManager.instance.Playerdata.DayInfinite;
 
 
@@ -791,12 +798,29 @@ if (GameModeManager.Instance.IsStoryMode())
         if (gridContainerRoot != null) gridContainerRoot.gameObject.SetActive(false);
         
 {
+    
         GameObject duplicateObj = Instantiate(backgroundImage.gameObject, backgroundImage.transform.parent);
         duplicateObj.transform.position = backgroundImage.transform.position;
         duplicateObj.transform.rotation = backgroundImage.transform.rotation;
         duplicateObj.transform.localScale = backgroundImage.transform.localScale;
 
+        if (GameModeManager.Instance.IsStoryMode())
+            {
+                
+        int day =  PlayerStatsDataManager.instance.Playerdata.DayStory;
+        if (day>=2) day=2;
+
+        backgroundImage.sprite = backgroundImages[day];
+        
+        }
+
+        
+            else if (GameModeManager.Instance.IsInfiniteMode())
+            {
         backgroundImage.sprite = backgroundImages[2];
+        }
+
+
         backgroundImage.transform.SetAsLastSibling();
 
         Color originalColor = backgroundImage.color;
@@ -843,6 +867,8 @@ if (GameModeManager.Instance.IsStoryMode())
 
         
         yield return new WaitForSeconds(changeDayAnimationWait);
+
+        updateBackground();
         
 
         // 5. Back to the intro screen of the new day.
@@ -883,6 +909,7 @@ if (GameModeManager.Instance.IsStoryMode())
         {
             Data.DayInfinite++;
         }
+        updateBackground();
         if (minigameController != null) minigameController.StopGame();
         if (PlayerStatsDataManager.instance != null) PlayerStatsDataManager.instance.SaveData();
         if (UIController.instance != null) UIController.instance.ChangeDay();
@@ -946,5 +973,21 @@ if (GameModeManager.Instance.IsStoryMode())
         throwSeq.Insert(0, uiElement.DORotate(Vector3.zero, duration).SetEase(Ease.OutBack));
 
         return throwSeq;
+    }
+
+
+    public void updateBackground(){
+if (GameModeManager.Instance.IsStoryMode())
+{
+         int day =  PlayerStatsDataManager.instance.Playerdata.DayStory;
+        if (day>=3) day=3;
+
+        backgroundImage.sprite = backgroundImages[day-1];
+        
+        }
+        else if (GameModeManager.Instance.IsInfiniteMode())
+        {
+            backgroundImage.sprite = backgroundImages[1];
+        }
     }
 }

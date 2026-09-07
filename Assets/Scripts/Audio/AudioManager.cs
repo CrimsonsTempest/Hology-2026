@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -163,6 +164,7 @@ public class AudioManager : MonoBehaviour
     public void playCrossoutSoundEffect()
     {
         PlaySoundEffect(crossoutSoundEffect);
+        cutSoundEffect(2);
     }
     
     public void playWinSoundEffect()
@@ -204,6 +206,12 @@ public class AudioManager : MonoBehaviour
         {
             SoundEffectSource.Stop(); // Stop the current sound effect if it's playing
         }
+    }
+
+    public IEnumerator cutSoundEffect(float secs)
+    {
+        yield return new WaitForSeconds(secs);
+        SoundEffectSource.Stop();
     }
 
 

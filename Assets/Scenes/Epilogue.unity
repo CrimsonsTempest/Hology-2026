@@ -945,11 +945,11 @@ MonoBehaviour:
   kakekKhawatirSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
   kakekBingungSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
   kakekKecewaSprite: {fileID: 1560040334870438831, guid: 1baae6b8dc71d6845ab802609ddf0adb, type: 3}
-  nodeMCUSprite: {fileID: 0}
-  soilMoistureSprite: {fileID: 0}
-  dht11Sprite: {fileID: 0}
-  rcsAssembledSprite: {fileID: 4022840191314250635, guid: c49dbed5b8a65e44bbae233bd94a4af4, type: 3}
-  rcsHandSprite: {fileID: 8151188852763865962, guid: 9a9c97585a2e27841b288677a47f5a62, type: 3}
+  nodeMCUSprite: {fileID: 4953203440937943453, guid: c1cbb6bfbbbd00046b663a2ebbc9e7dc, type: 3}
+  soilMoistureSprite: {fileID: 838803446545517542, guid: 27af249e4ec03ee46a8c3532003629a1, type: 3}
+  dht11Sprite: {fileID: -2141114538212371262, guid: 0ce4c0fa4429e154fa12874f9cf56d90, type: 3}
+  rcsAssembledSprite: {fileID: -1207028808823959063, guid: 7c7b6b86430bd624dba01c44ceeb4e4b, type: 3}
+  rcsHandSprite: {fileID: -1207028808823959063, guid: 7c7b6b86430bd624dba01c44ceeb4e4b, type: 3}
   normalBubbleSprite: {fileID: 811325546426524553, guid: fcb2cbb4e33cf784386dbb92ba66d017, type: 3}
   suburSiangBg: {fileID: 0}
   kakekTerkejutSprite: {fileID: 0}
