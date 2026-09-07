@@ -23,7 +23,7 @@ public enum PortraitSlot
     Center,  // Sprite di tengah layar (Kakek / komponen IoT)
     Left,    // Sprite di sisi kiri layar
     Right,   // Sprite di sisi kanan layar
-    Bottom   // Sprite di bawah layar (RCS di tangan)
+    Bottom   // Sprite di bawah layar (RSC di tangan)
 }
 
 public enum KakekExpression

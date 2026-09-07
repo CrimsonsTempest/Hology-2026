@@ -65,8 +65,8 @@ public class LifeController : MonoBehaviour
     public RectTransform slideGroup1;
     public RectTransform setactivegroup;
 
-    public GameObject RCSimage;
-    public GameObject RCSimage2;
+    public GameObject RSCimage;
+    public GameObject RSCimage2;
 
 
 
@@ -79,7 +79,7 @@ public class LifeController : MonoBehaviour
     [Header("Dynamic Background Plot")]
     public Image backgroundImage;
     public List<Sprite> backgroundImages;
-    public float afterRcsWait = 3f;
+    public float afterRSCWait = 3f;
     public float fadeDuration = 0.5f;
 
 
@@ -428,7 +428,7 @@ public class LifeController : MonoBehaviour
 
             case 1:
             //metricsMoist.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.moist;
-            setRCSMetrics(metricsMoist);
+            setRSCMetrics(metricsMoist);
             //show moist
             break;
 
@@ -437,18 +437,18 @@ public class LifeController : MonoBehaviour
             //show light
 
             //metricsLight.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.light;
-            setRCSMetrics(metricsLight);
+            setRSCMetrics(metricsLight);
             break;
 
 
             case 3:
             //show ph
             
-            //resetRCSMetrics();
+            //resetRSCMetrics();
             //metricsPH.fillAmount =ScoreController.Instance.goalConfig.dayPlantStats.ph/14;
             //metricsPH.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.ph/14,0.5f);
 
-            setRCSMetrics(metricsPH);
+            setRSCMetrics(metricsPH);
 
             allowThrow = true;
             stopButtonPointer();
@@ -470,12 +470,12 @@ public class LifeController : MonoBehaviour
         
     }
 
-    private void resetButtonRCS()
+    private void resetButtonRSC()
     {
         if(button != null )button.localRotation = Quaternion.Euler(0, 0, buttonpos[0]);
         allowThrow=false;
         clickCount=0;
-        resetRCSMetrics(instantly: true);
+        resetRSCMetrics(instantly: true);
         stopButtonPointer();
     }
 
@@ -483,7 +483,7 @@ public class LifeController : MonoBehaviour
     public Image metricsLight;
     public Image metricsMoist;
     public Image metricsPH;
-    public void resetRCSMetrics(Image exclude = null, bool instantly = false)
+    public void resetRSCMetrics(Image exclude = null, bool instantly = false)
     {
         if(instantly) {
         if (metricsLight != exclude) metricsLight.fillAmount = 0;
@@ -499,7 +499,7 @@ public class LifeController : MonoBehaviour
         }
     }
 
-    public void setRCSMetrics(Image setted )
+    public void setRSCMetrics(Image setted )
     {
         if (ReferenceEquals(metricsLight, setted)) {
             metricsLight.DOFillAmount(ScoreController.Instance.goalConfig.dayPlantStats.light, 0.5f);
@@ -567,9 +567,9 @@ public class LifeController : MonoBehaviour
         if (setactivegroup != null) setactivegroup.gameObject.SetActive(false);
         if (TasksToThrow != null) TasksToThrow.gameObject.SetActive(false);
         if (slideGroup1 != null) slideGroup1.gameObject.SetActive(false);
-        resetButtonRCS();
-        if (RCSimage != null) RCSimage.SetActive(true);
-        if (RCSimage2 != null) RCSimage2.SetActive(true);
+        resetButtonRSC();
+        if (RSCimage != null) RSCimage.SetActive(true);
+        if (RSCimage2 != null) RSCimage2.SetActive(true);
         if (phSetter.instance != null) phSetter.instance.resetPH();
 
 
@@ -649,8 +649,8 @@ if (GameModeManager.Instance.IsStoryMode())
 
         // ---- 3. Short pause, then the grid slides in -------------------------------
         yield return new WaitForSeconds(gridDelay);
-            RCSimage.SetActive(false);
-            RCSimage2.SetActive(false);
+            RSCimage.SetActive(false);
+            RSCimage2.SetActive(false);
         if (gridContainerRoot != null)
         {
             State = FlowState.GridSlidingIn;
@@ -832,7 +832,7 @@ if (GameModeManager.Instance.IsStoryMode())
 
         Destroy(duplicateObj);
 
-        yield return new WaitForSeconds(afterRcsWait); // a short pause before the next day background appears
+        yield return new WaitForSeconds(afterRSCWait); // a short pause before the next day background appears
 }
         // 3. Next day begins.
         State = FlowState.Changing;

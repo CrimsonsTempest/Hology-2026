@@ -14797,14 +14797,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 141824359822528324, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
-      propertyPath: matchSoundCooldown
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 141824359822528324, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
-      propertyPath: uiHoverSoundEffect
-      value: 
-      objectReference: {fileID: 8300000, guid: f1723d8d248abb2458d19e1956622c0a, type: 3}
     - target: {fileID: 2220793973780616716, guid: 9b6f1d633d3c1584f91c6532f480f2da, type: 3}
       propertyPath: m_Name
       value: AudioManager
@@ -28252,14 +28244,14 @@ MonoBehaviour:
   pressSpaceText: {fileID: 467166747}
   slideGroup1: {fileID: 796791223}
   setactivegroup: {fileID: 701504626}
-  RCSimage: {fileID: 824810803}
-  RCSimage2: {fileID: 706209020}
+  RSCimage: {fileID: 706209020}
+  RSCimage2: {fileID: 824810803}
   backgroundImage: {fileID: 1847313951}
   backgroundImages:
   - {fileID: 4726590157931818631, guid: 810b5c0902a506840a1134d90726cccd, type: 3}
   - {fileID: 7980911253148995525, guid: 2a49ee91f5dda464d9251da106818b1f, type: 3}
   - {fileID: -42217855470804982, guid: 6797afa1d0715c345ae12b03b1f3b019, type: 3}
-  afterRcsWait: 3
+  afterRSCWait: 3
   fadeDuration: 0.5
   minigameCanvasRoot: {fileID: 341427893}
   gridContainerRoot: {fileID: 1728737175}

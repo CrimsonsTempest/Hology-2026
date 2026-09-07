@@ -99,6 +99,8 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
 
     private Vector2 startDragPosition;          // Drag start in grid-local space.
     private bool isDragging;
+    private int activePointerId = NoPointer;    // pointer/button that started the drag (NoPointer = none)
+    private const int NoPointer = int.MinValue;
     private readonly List<NumberTile> currentlySelectedTiles = new List<NumberTile>();
 
     /// <summary>
@@ -247,6 +249,7 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     public void CancelSelection()
     {
         isDragging = false;
+        activePointerId = NoPointer;   // no stale drag state can survive a round restart
         ClearSelection();
     }
 
@@ -258,6 +261,16 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     {
         if (!InteractionEnabled || grid == null) return;
 
+        // Only the initial LEFT press may start a drag. Extra buttons (right /
+        // middle) and extra touch fingers are ignored while a drag is active,
+        // so a right click can never reset the drag anchor or "cancel" a bad
+        // selection mid-drag. (Mouse buttons and touch fingers each get their
+        // own pointerId from the EventSystem, so the id check below blocks
+        // them all with one mechanism.)
+        if (isDragging) return;
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        activePointerId = eventData.pointerId;
         isDragging = true;
 
         // Record where the drag began in grid-local space so later positions
@@ -271,14 +284,24 @@ public class NumberGrid : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (!isDragging || !InteractionEnabled || grid == null) return;
+        // Only the pointer that started the drag may update the selection box;
+        // right/middle/other-finger drags are ignored entirely. The button
+        // check also guards against input modules that reuse the same
+        // pointerId for every mouse button.
+        if (!isDragging || eventData.pointerId != activePointerId || eventData.button != PointerEventData.InputButton.Left || !InteractionEnabled || grid == null) return;
         UpdateSelectionBox(eventData);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (!isDragging) return;
+        // Only the release of the pointer that started the drag resolves it;
+        // right/middle/other-finger releases are ignored entirely. The button
+        // check also guards against input modules that reuse the same
+        // pointerId for every mouse button.
+        if (!isDragging || eventData.pointerId != activePointerId) return;
+        if (eventData.button != PointerEventData.InputButton.Left) return;
         isDragging = false;
+        activePointerId = NoPointer;
 
         // Hand the final selection to the controller, then drop the highlight.
         var resolved = new List<NumberTile>(currentlySelectedTiles);

@@ -78,10 +78,10 @@ public class PrologueManager : MonoBehaviour
     [Header("Story Assets - SFX")]
     [Tooltip("DG_012 - tawa ringan Rian (SFX_Button_Hover)")]
     public AudioClip sfxLaugh;
-    [Tooltip("DG_014 - denting perangkat elektronik menyala (SFX_RCS_Boot_Up)")]
-    public AudioClip sfxRcsBoot;
-    [Tooltip("DG_018 - deru mekanis berat (SFX_RCS_Zoom_In)")]
-    public AudioClip sfxRcsZoom;
+    [Tooltip("DG_014 - denting perangkat elektronik menyala (SFX_RSC_Boot_Up)")]
+    public AudioClip sfxRSCBoot;
+    [Tooltip("DG_018 - deru mekanis berat (SFX_RSC_Zoom_In)")]
+    public AudioClip sfxRSCZoom;
 
     [Header("Story Assets - Backgrounds")]
     [Tooltip("BG_Gersang_Siang - ladang cabai gersang siang hari")]
@@ -109,9 +109,9 @@ public class PrologueManager : MonoBehaviour
     [Tooltip("Sprite_DHT11")]
     public Sprite dht11Sprite;
     [Tooltip("Sprite_RSC_Assembled")]
-    public Sprite rcsAssembledSprite;
-    [Tooltip("Sprite_RCS_Physical_Hand")]
-    public Sprite rcsHandSprite;
+    public Sprite RSCAssembledSprite;
+    [Tooltip("Sprite_RSC_Physical_Hand")]
+    public Sprite RSCHandSprite;
 
     [Header("Story Assets - Bubbles")]
     public Sprite normalBubbleSprite;
@@ -525,9 +525,9 @@ public class PrologueManager : MonoBehaviour
 
         // DG_010 - Sprite_RSC_Assembled (tengah), pembicara: Sistem (Narator)
         AddLine("Sistem", "Sip! Seluruh komponen Sensor IoT berhasil terpasang utuh dan siap ditancapkan ke tanah!",
-            bgMeja, PortraitSlot.Center, rcsAssembledSprite);
+            bgMeja, PortraitSlot.Center, RSCAssembledSprite);
 
-        // ============ BG_Gersang_Siang - Diskusi biaya & perkenalan RCS ============
+        // ============ BG_Gersang_Siang - Diskusi biaya & perkenalan RSC ============
 
         // DG_011
         AddLine("Kakek", "Tapi Rian, Kakek dengar biaya awal untuk membeli teknologi pertanian pintar itu sangat mahal dan sulit dijangkau petani kecil seperti kita yang lahannya terbatas. Apa alat kecil ini bisa menyiram dan memupuk sawah sendiri?",
@@ -541,25 +541,25 @@ public class PrologueManager : MonoBehaviour
         AddLine("Kakek", "Lho... lalu bagaimana cara kita memberikan air dan pupuk tanpa perlu memikul ember lagi?",
             bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Kecewa));
 
-        // DG_014 - Sprite_RCS_Physical_Hand (bawah) + SFX_RCS_Boot_Up
-        AddLine("Rian", "Rian sudah memasang katup solenoid otomatis di pipa air dan dispenser pupuk cair lahan kita. Pengendali utamanya adalah alat fisik di tangan Rian ini: RCS (Rapid Soil Controller)! Alat ini menerapkan asas Climate Smart Agriculture (CSA) untuk memulihkan nutrisi tanah Kakek secara instan.",
-            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Kecewa), right:rcsHandSprite, sfx:sfxRcsBoot);
+        // DG_014 - Sprite_RSC_Physical_Hand (bawah) + SFX_RSC_Boot_Up
+        AddLine("Rian", "Rian sudah memasang katup solenoid otomatis di pipa air dan dispenser pupuk cair lahan kita. Pengendali utamanya adalah alat fisik di tangan Rian ini: RSC (Rapid Soil Controller)! Alat ini menerapkan asas Climate Smart Agriculture (CSA) untuk memulihkan nutrisi tanah Kakek secara instan.",
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Kecewa), right:RSCHandSprite, sfx:sfxRSCBoot);
 
         // DG_015
-        AddLine("Kakek", "R-RCS? Alat kotak abu-abu yang ada layar menyalanya ini, Cu? Bagaimana cara pakainya?",
-            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung), right:rcsHandSprite);
+        AddLine("Kakek", "R-RSC? Alat kotak abu-abu yang ada layar menyalanya ini, Cu? Bagaimana cara pakainya?",
+            bgKebun, PortraitSlot.Left, left:GetKakekSprite(KakekExpression.Bingung), right:RSCHandSprite);
 
         // DG_016 - Data: hemat air & pupuk 40%, panen +35%, tema HOLOGY 9.0 "Bloom Beyond"
         AddLine("Rian", "Dengan algoritma presisi alat ini, kita bisa menghemat pemborosan air dan pupuk hingga 40%, sekaligus meningkatkan produktivitas hasil panen hingga 35%! Ini saatnya pertanian Kakek berkembang melampaui batas tradisional - Bloom Beyond: Where Ideas Take Root and Reach Further!",
-            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Bingung), right:rcsHandSprite);
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Bingung), right:RSCHandSprite);
 
-        // DG_017 - Panel grid RCS berkedip: "Awaiting Calibration / Input Code..."
-        AddLine("Rian", "Namun karena alat ini masih prototipe ilmiah, Rian harus menyelaraskan frekuensi sinyal sensor dengan memecahkan kode matematika tanah (The Soil Code) pada panel grid RCS ini agar katup air dan pupuknya terbuka dengan dosis yang sangat presisi!",
-            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:rcsHandSprite);
+        // DG_017 - Panel grid RSC berkedip: "Awaiting Calibration / Input Code..."
+        AddLine("Rian", "Namun karena alat ini masih prototipe ilmiah, Rian harus menyelaraskan frekuensi sinyal sensor dengan memecahkan kode matematika tanah (The Soil Code) pada panel grid RSC ini agar katup air dan pupuknya terbuka dengan dosis yang sangat presisi!",
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:RSCHandSprite);
 
-        // DG_018 - SFX_RCS_Zoom_In, lalu pindah ke scene Hari Pertama (The Soil Code)
-        AddLine("Rian", "Kakek tenang saja, biar Rian yang kalibrasi langsung dari alat RCS ini! Kita mulai dari Hari Pertama (Day 1) ya!",
-            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:rcsHandSprite, sfx:sfxRcsZoom);
+        // DG_018 - SFX_RSC_Zoom_In, lalu pindah ke scene Hari Pertama (The Soil Code)
+        AddLine("Rian", "Kakek tenang saja, biar Rian yang kalibrasi langsung dari alat RSC ini! Kita mulai dari Hari Pertama (Day 1) ya!",
+            bgKebun, PortraitSlot.Center, left:GetKakekSprite(KakekExpression.Khawatir), right:RSCHandSprite, sfx:sfxRSCZoom);
     }
 
     void AddLine(string name, string text, Sprite bg = null, PortraitSlot slot = PortraitSlot.None,
@@ -585,217 +585,217 @@ public class PrologueManager : MonoBehaviour
         return isEnd;
     }
 
-#if UNITY_EDITOR
-    [ContextMenu("Generate UI Structure")]
-    public void GenerateUI()
-    {
-        // 1. Canvas (pakai canvas dengan children terbanyak supaya tidak membuat duplikat)
-        Canvas canvas = null;
-        int bestChildren = -1;
-        foreach (Canvas c in FindObjectsOfType<Canvas>())
-        {
-            if (c.transform.childCount > bestChildren)
-            {
-                bestChildren = c.transform.childCount;
-                canvas = c;
-            }
-        }
-        if (canvas == null)
-        {
-            GameObject canvasGo = new GameObject("Canvas");
-            canvas = canvasGo.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            canvasGo.AddComponent<GraphicRaycaster>();
-            UnityEditor.Undo.RegisterCreatedObjectUndo(canvasGo, "Create Canvas");
-        }
+// #if UNITY_EDITOR
+//     [ContextMenu("Generate UI Structure")]
+//     public void GenerateUI()
+//     {
+//         // 1. Canvas (pakai canvas dengan children terbanyak supaya tidak membuat duplikat)
+//         Canvas canvas = null;
+//         int bestChildren = -1;
+//         foreach (Canvas c in FindObjectsOfType<Canvas>())
+//         {
+//             if (c.transform.childCount > bestChildren)
+//             {
+//                 bestChildren = c.transform.childCount;
+//                 canvas = c;
+//             }
+//         }
+//         if (canvas == null)
+//         {
+//             GameObject canvasGo = new GameObject("Canvas");
+//             canvas = canvasGo.AddComponent<Canvas>();
+//             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+//             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
+//             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+//             scaler.referenceResolution = new Vector2(1920, 1080);
+//             canvasGo.AddComponent<GraphicRaycaster>();
+//             UnityEditor.Undo.RegisterCreatedObjectUndo(canvasGo, "Create Canvas");
+//         }
 
-        // 2. EventSystem
-        if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
-        {
-            GameObject esGo = new GameObject("EventSystem");
-            esGo.AddComponent<UnityEngine.EventSystems.EventSystem>();
-            esGo.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
-            UnityEditor.Undo.RegisterCreatedObjectUndo(esGo, "Create EventSystem");
-        }
+//         // 2. EventSystem
+//         if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+//         {
+//             GameObject esGo = new GameObject("EventSystem");
+//             esGo.AddComponent<UnityEngine.EventSystems.EventSystem>();
+//             esGo.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+//             UnityEditor.Undo.RegisterCreatedObjectUndo(esGo, "Create EventSystem");
+//         }
 
-        // 3. Background
-        GameObject bgGo = new GameObject("Background", typeof(RectTransform), typeof(Image));
-        bgGo.transform.SetParent(canvas.transform, false);
-        RectTransform bgRt = bgGo.GetComponent<RectTransform>();
-        bgRt.anchorMin = Vector2.zero;
-        bgRt.anchorMax = Vector2.one;
-        bgRt.sizeDelta = Vector2.zero;
-        backgroundImage = bgGo.GetComponent<Image>();
-        backgroundImage.color = Color.black;
+//         // 3. Background
+//         GameObject bgGo = new GameObject("Background", typeof(RectTransform), typeof(Image));
+//         bgGo.transform.SetParent(canvas.transform, false);
+//         RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+//         bgRt.anchorMin = Vector2.zero;
+//         bgRt.anchorMax = Vector2.one;
+//         bgRt.sizeDelta = Vector2.zero;
+//         backgroundImage = bgGo.GetComponent<Image>();
+//         backgroundImage.color = Color.black;
 
-        Sprite fallbackBg = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Main/Arts/Background/background_final.png");
-        if (fallbackBg != null) backgroundImage.sprite = fallbackBg;
+//         Sprite fallbackBg = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Main/Arts/Background/background_final.png");
+//         if (fallbackBg != null) backgroundImage.sprite = fallbackBg;
 
-        // 4. Dialogue Group
-        GameObject groupGo = new GameObject("Dialogue Group", typeof(RectTransform));
-        groupGo.transform.SetParent(canvas.transform, false);
-        RectTransform groupRt = groupGo.GetComponent<RectTransform>();
-        groupRt.anchorMin = new Vector2(0f, 0f);
-        groupRt.anchorMax = new Vector2(1f, 0f);
-        groupRt.pivot = new Vector2(0.5f, 0f);
-        groupRt.anchoredPosition = new Vector2(0, 50);
-        groupRt.sizeDelta = new Vector2(-200, 250);
-        dialogueGroup = groupGo;
+//         // 4. Dialogue Group
+//         GameObject groupGo = new GameObject("Dialogue Group", typeof(RectTransform));
+//         groupGo.transform.SetParent(canvas.transform, false);
+//         RectTransform groupRt = groupGo.GetComponent<RectTransform>();
+//         groupRt.anchorMin = new Vector2(0f, 0f);
+//         groupRt.anchorMax = new Vector2(1f, 0f);
+//         groupRt.pivot = new Vector2(0.5f, 0f);
+//         groupRt.anchoredPosition = new Vector2(0, 50);
+//         groupRt.sizeDelta = new Vector2(-200, 250);
+//         dialogueGroup = groupGo;
 
-        // 5. Bubble Image (klik untuk lanjut dialog)
-        GameObject bubbleGo = new GameObject("Bubble Image", typeof(RectTransform), typeof(Image));
-        bubbleGo.transform.SetParent(groupRt, false);
-        RectTransform bubbleRt = bubbleGo.GetComponent<RectTransform>();
-        bubbleRt.anchorMin = Vector2.zero;
-        bubbleRt.anchorMax = Vector2.one;
-        bubbleRt.sizeDelta = Vector2.zero;
-        bubbleImage = bubbleGo.GetComponent<Image>();
-        bubbleImage.color = new Color(0f, 0f, 0f, 0.8f);
+//         // 5. Bubble Image (klik untuk lanjut dialog)
+//         GameObject bubbleGo = new GameObject("Bubble Image", typeof(RectTransform), typeof(Image));
+//         bubbleGo.transform.SetParent(groupRt, false);
+//         RectTransform bubbleRt = bubbleGo.GetComponent<RectTransform>();
+//         bubbleRt.anchorMin = Vector2.zero;
+//         bubbleRt.anchorMax = Vector2.one;
+//         bubbleRt.sizeDelta = Vector2.zero;
+//         bubbleImage = bubbleGo.GetComponent<Image>();
+//         bubbleImage.color = new Color(0f, 0f, 0f, 0.8f);
 
-        Button bubbleBtn = bubbleGo.AddComponent<Button>();
-        UnityEditor.Events.UnityEventTools.AddPersistentListener(bubbleBtn.onClick, OnInputReceived);
+//         Button bubbleBtn = bubbleGo.AddComponent<Button>();
+//         UnityEditor.Events.UnityEventTools.AddPersistentListener(bubbleBtn.onClick, OnInputReceived);
 
-        // 6. Portrait Left
-        GameObject leftGo = new GameObject("Portrait Left", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
-        leftGo.transform.SetParent(groupRt, false);
-        RectTransform leftRt = leftGo.GetComponent<RectTransform>();
-        leftRt.anchorMin = new Vector2(0, 0);
-        leftRt.anchorMax = new Vector2(0, 0);
-        leftRt.pivot = new Vector2(0.5f, 0);
-        leftRt.anchoredPosition = new Vector2(100, 250);
-        leftRt.sizeDelta = new Vector2(250, 250);
-        portraitLeft = leftGo.GetComponent<Image>();
-        leftAnimator = leftGo.GetComponent<PortraitAnimator>();
+//         // 6. Portrait Left
+//         GameObject leftGo = new GameObject("Portrait Left", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
+//         leftGo.transform.SetParent(groupRt, false);
+//         RectTransform leftRt = leftGo.GetComponent<RectTransform>();
+//         leftRt.anchorMin = new Vector2(0, 0);
+//         leftRt.anchorMax = new Vector2(0, 0);
+//         leftRt.pivot = new Vector2(0.5f, 0);
+//         leftRt.anchoredPosition = new Vector2(100, 250);
+//         leftRt.sizeDelta = new Vector2(250, 250);
+//         portraitLeft = leftGo.GetComponent<Image>();
+//         leftAnimator = leftGo.GetComponent<PortraitAnimator>();
 
-        // 7. Portrait Right
-        GameObject rightGo = new GameObject("Portrait Right", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
-        rightGo.transform.SetParent(groupRt, false);
-        RectTransform rightRt = rightGo.GetComponent<RectTransform>();
-        rightRt.anchorMin = new Vector2(1, 0);
-        rightRt.anchorMax = new Vector2(1, 0);
-        rightRt.pivot = new Vector2(0.5f, 0);
-        rightRt.anchoredPosition = new Vector2(-100, 250);
-        rightRt.sizeDelta = new Vector2(250, 250);
-        portraitRight = rightGo.GetComponent<Image>();
-        rightAnimator = rightGo.GetComponent<PortraitAnimator>();
+//         // 7. Portrait Right
+//         GameObject rightGo = new GameObject("Portrait Right", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
+//         rightGo.transform.SetParent(groupRt, false);
+//         RectTransform rightRt = rightGo.GetComponent<RectTransform>();
+//         rightRt.anchorMin = new Vector2(1, 0);
+//         rightRt.anchorMax = new Vector2(1, 0);
+//         rightRt.pivot = new Vector2(0.5f, 0);
+//         rightRt.anchoredPosition = new Vector2(-100, 250);
+//         rightRt.sizeDelta = new Vector2(250, 250);
+//         portraitRight = rightGo.GetComponent<Image>();
+//         rightAnimator = rightGo.GetComponent<PortraitAnimator>();
 
-        // 8. Portrait Center (Kakek)
-        GameObject centerGo = new GameObject("Portrait Center (Kakek)", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
-        centerGo.transform.SetParent(groupRt, false);
-        RectTransform centerRt = centerGo.GetComponent<RectTransform>();
-        centerRt.anchorMin = new Vector2(0.5f, 0f);
-        centerRt.anchorMax = new Vector2(0.5f, 0f);
-        centerRt.pivot = new Vector2(0.5f, 0f);
-        centerRt.anchoredPosition = new Vector2(0f, 270f);
-        centerRt.sizeDelta = new Vector2(500f, 500f);
-        portraitCenter = centerGo.GetComponent<Image>();
-        centerAnimator = centerGo.GetComponent<PortraitAnimator>();
+//         // 8. Portrait Center (Kakek)
+//         GameObject centerGo = new GameObject("Portrait Center (Kakek)", typeof(RectTransform), typeof(Image), typeof(PortraitAnimator));
+//         centerGo.transform.SetParent(groupRt, false);
+//         RectTransform centerRt = centerGo.GetComponent<RectTransform>();
+//         centerRt.anchorMin = new Vector2(0.5f, 0f);
+//         centerRt.anchorMax = new Vector2(0.5f, 0f);
+//         centerRt.pivot = new Vector2(0.5f, 0f);
+//         centerRt.anchoredPosition = new Vector2(0f, 270f);
+//         centerRt.sizeDelta = new Vector2(500f, 500f);
+//         portraitCenter = centerGo.GetComponent<Image>();
+//         centerAnimator = centerGo.GetComponent<PortraitAnimator>();
 
-        // 9. Portrait Bottom (RCS di tangan Rian)
-        GameObject bottomGo = new GameObject("Portrait Bottom (RCS)", typeof(RectTransform), typeof(Image));
-        bottomGo.transform.SetParent(groupRt, false);
-        RectTransform bottomRt = bottomGo.GetComponent<RectTransform>();
-        bottomRt.anchorMin = new Vector2(1f, 0f);
-        bottomRt.anchorMax = new Vector2(1f, 0f);
-        bottomRt.pivot = new Vector2(0.5f, 0f);
-        bottomRt.anchoredPosition = new Vector2(-160f, 210f);
-        bottomRt.sizeDelta = new Vector2(280f, 280f);
-        portraitBottom = bottomGo.GetComponent<Image>();
+//         // 9. Portrait Bottom (RSC di tangan Rian)
+//         GameObject bottomGo = new GameObject("Portrait Bottom (RSC)", typeof(RectTransform), typeof(Image));
+//         bottomGo.transform.SetParent(groupRt, false);
+//         RectTransform bottomRt = bottomGo.GetComponent<RectTransform>();
+//         bottomRt.anchorMin = new Vector2(1f, 0f);
+//         bottomRt.anchorMax = new Vector2(1f, 0f);
+//         bottomRt.pivot = new Vector2(0.5f, 0f);
+//         bottomRt.anchoredPosition = new Vector2(-160f, 210f);
+//         bottomRt.sizeDelta = new Vector2(280f, 280f);
+//         portraitBottom = bottomGo.GetComponent<Image>();
 
-        // 10. Text Container
-        GameObject containerGo = new GameObject("Text Container", typeof(RectTransform));
-        containerGo.transform.SetParent(groupRt, false);
-        RectTransform containerRt = containerGo.GetComponent<RectTransform>();
-        containerRt.anchorMin = Vector2.zero;
-        containerRt.anchorMax = Vector2.one;
-        containerRt.sizeDelta = new Vector2(-100, -60);
-        textContainer = containerRt;
+//         // 10. Text Container
+//         GameObject containerGo = new GameObject("Text Container", typeof(RectTransform));
+//         containerGo.transform.SetParent(groupRt, false);
+//         RectTransform containerRt = containerGo.GetComponent<RectTransform>();
+//         containerRt.anchorMin = Vector2.zero;
+//         containerRt.anchorMax = Vector2.one;
+//         containerRt.sizeDelta = new Vector2(-100, -60);
+//         textContainer = containerRt;
 
-        // 11. Name Text
-        GameObject nameGo = new GameObject("Name Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-        nameGo.transform.SetParent(containerRt, false);
-        RectTransform nameRt = nameGo.GetComponent<RectTransform>();
-        nameRt.anchorMin = new Vector2(0, 1);
-        nameRt.anchorMax = new Vector2(0, 1);
-        nameRt.pivot = new Vector2(0, 1);
-        nameRt.anchoredPosition = new Vector2(20, -10);
-        nameRt.sizeDelta = new Vector2(300, 50);
-        nameText = nameGo.GetComponent<TextMeshProUGUI>();
-        nameText.fontSize = 32;
-        nameText.fontStyle = FontStyles.Bold;
-        nameText.text = "Rian";
+//         // 11. Name Text
+//         GameObject nameGo = new GameObject("Name Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+//         nameGo.transform.SetParent(containerRt, false);
+//         RectTransform nameRt = nameGo.GetComponent<RectTransform>();
+//         nameRt.anchorMin = new Vector2(0, 1);
+//         nameRt.anchorMax = new Vector2(0, 1);
+//         nameRt.pivot = new Vector2(0, 1);
+//         nameRt.anchoredPosition = new Vector2(20, -10);
+//         nameRt.sizeDelta = new Vector2(300, 50);
+//         nameText = nameGo.GetComponent<TextMeshProUGUI>();
+//         nameText.fontSize = 32;
+//         nameText.fontStyle = FontStyles.Bold;
+//         nameText.text = "Rian";
 
-        // 12. Dialogue Text
-        GameObject dialGo = new GameObject("Dialogue Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-        dialGo.transform.SetParent(containerRt, false);
-        RectTransform dialRt = dialGo.GetComponent<RectTransform>();
-        dialRt.anchorMin = Vector2.zero;
-        dialRt.anchorMax = Vector2.one;
-        dialRt.pivot = new Vector2(0.5f, 0.5f);
-        dialRt.offsetMin = new Vector2(20, 20);
-        dialRt.offsetMax = new Vector2(-20, -60);
-        dialogueText = dialGo.GetComponent<TextMeshProUGUI>();
-        dialogueText.fontSize = 24;
-        dialogueText.text = "Halo...";
+//         // 12. Dialogue Text
+//         GameObject dialGo = new GameObject("Dialogue Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+//         dialGo.transform.SetParent(containerRt, false);
+//         RectTransform dialRt = dialGo.GetComponent<RectTransform>();
+//         dialRt.anchorMin = Vector2.zero;
+//         dialRt.anchorMax = Vector2.one;
+//         dialRt.pivot = new Vector2(0.5f, 0.5f);
+//         dialRt.offsetMin = new Vector2(20, 20);
+//         dialRt.offsetMax = new Vector2(-20, -60);
+//         dialogueText = dialGo.GetComponent<TextMeshProUGUI>();
+//         dialogueText.fontSize = 24;
+//         dialogueText.text = "Halo...";
 
-        // 13. Fade Overlay (layer paling atas, hitam penuh)
-        GameObject fadeGo = new GameObject("Fade Overlay", typeof(RectTransform), typeof(Image), typeof(Canvas), typeof(GraphicRaycaster));
-        fadeGo.transform.SetParent(canvas.transform, false);
-        RectTransform fadeRt = fadeGo.GetComponent<RectTransform>();
-        fadeRt.anchorMin = Vector2.zero;
-        fadeRt.anchorMax = Vector2.one;
-        fadeRt.sizeDelta = Vector2.zero;
-        Canvas fadeCanvas = fadeGo.GetComponent<Canvas>();
-        fadeCanvas.overrideSorting = true;
-        fadeCanvas.sortingOrder = 100;
-        fadeImage = fadeGo.GetComponent<Image>();
-        fadeImage.color = Color.black;
-        fadeImage.raycastTarget = true;
+//         // 13. Fade Overlay (layer paling atas, hitam penuh)
+//         GameObject fadeGo = new GameObject("Fade Overlay", typeof(RectTransform), typeof(Image), typeof(Canvas), typeof(GraphicRaycaster));
+//         fadeGo.transform.SetParent(canvas.transform, false);
+//         RectTransform fadeRt = fadeGo.GetComponent<RectTransform>();
+//         fadeRt.anchorMin = Vector2.zero;
+//         fadeRt.anchorMax = Vector2.one;
+//         fadeRt.sizeDelta = Vector2.zero;
+//         Canvas fadeCanvas = fadeGo.GetComponent<Canvas>();
+//         fadeCanvas.overrideSorting = true;
+//         fadeCanvas.sortingOrder = 100;
+//         fadeImage = fadeGo.GetComponent<Image>();
+//         fadeImage.color = Color.black;
+//         fadeImage.raycastTarget = true;
 
-        // 14. BGM AudioSource
-        if (bgmAudioSource == null)
-        {
-            GameObject bgmGo = new GameObject("Prologue BGM", typeof(AudioSource));
-            bgmAudioSource = bgmGo.GetComponent<AudioSource>();
-            bgmAudioSource.playOnAwake = false;
-            bgmAudioSource.loop = true;
-            bgmAudioSource.spatialBlend = 0f;
-            UnityEditor.Undo.RegisterCreatedObjectUndo(bgmGo, "Create BGM");
-        }
+//         // 14. BGM AudioSource
+//         if (bgmAudioSource == null)
+//         {
+//             GameObject bgmGo = new GameObject("Prologue BGM", typeof(AudioSource));
+//             bgmAudioSource = bgmGo.GetComponent<AudioSource>();
+//             bgmAudioSource.playOnAwake = false;
+//             bgmAudioSource.loop = true;
+//             bgmAudioSource.spatialBlend = 0f;
+//             UnityEditor.Undo.RegisterCreatedObjectUndo(bgmGo, "Create BGM");
+//         }
 
-        // 15. Auto-assign aset yang tersedia di project
-        kakekSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/Kakek/Kakek.png");
-        if (kakekSprite != null && portraitCenter != null)
-            portraitCenter.sprite = kakekSprite;
+//         // 15. Auto-assign aset yang tersedia di project
+//         kakekSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/Kakek/Kakek.png");
+//         if (kakekSprite != null && portraitCenter != null)
+//             portraitCenter.sprite = kakekSprite;
 
-        normalBubbleSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/Chat box/Chat box.png");
-        rcsHandSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/RCS/RCS.png");
+//         normalBubbleSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/Chat box/Chat box.png");
+//         RSCHandSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Arts/RSC/RSC.png");
 
-        // Font TMP default
-        TMP_FontAsset fontAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
-        if (fontAsset != null)
-        {
-            nameText.font = fontAsset;
-            dialogueText.font = fontAsset;
-        }
+//         // Font TMP default
+//         TMP_FontAsset fontAsset = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+//         if (fontAsset != null)
+//         {
+//             nameText.font = fontAsset;
+//             dialogueText.font = fontAsset;
+//         }
 
-        // Register Undos
-        UnityEditor.Undo.RegisterCreatedObjectUndo(bgGo, "Create BG");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(groupGo, "Create Group");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(leftGo, "Create Left");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(rightGo, "Create Right");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(centerGo, "Create Center");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(bottomGo, "Create Bottom");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(containerGo, "Create Container");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(nameGo, "Create Name");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(dialGo, "Create Dial");
-        UnityEditor.Undo.RegisterCreatedObjectUndo(fadeGo, "Create Fade");
+//         // Register Undos
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(bgGo, "Create BG");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(groupGo, "Create Group");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(leftGo, "Create Left");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(rightGo, "Create Right");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(centerGo, "Create Center");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(bottomGo, "Create Bottom");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(containerGo, "Create Container");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(nameGo, "Create Name");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(dialGo, "Create Dial");
+//         UnityEditor.Undo.RegisterCreatedObjectUndo(fadeGo, "Create Fade");
 
-        UnityEditor.EditorUtility.SetDirty(this);
-        Debug.Log("UI Structure successfully generated! Save your scene.");
-    }
-#endif
+//         UnityEditor.EditorUtility.SetDirty(this);
+//         Debug.Log("UI Structure successfully generated! Save your scene.");
+//     }
+// #endif
 }

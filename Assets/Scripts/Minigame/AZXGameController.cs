@@ -452,7 +452,6 @@ public class AZXGameController : MonoBehaviour
         if (!isGameActive) return;
 
         const int maxRegenAttempts = 10; // safety valve against infinite regeneration
-        bool showedPopup = false;
         bool regenerated = false;
         for (int attempt = 0; attempt < maxRegenAttempts && !HasAnyAvailableMoves(); attempt++)
         {
