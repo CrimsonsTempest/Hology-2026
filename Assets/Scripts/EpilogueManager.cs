@@ -160,6 +160,9 @@ public class EpilogueManager : MonoBehaviour
     [SerializeField] private float inputDebounce = 0.15f;
     private float lastInputTime = -999f;
 
+    [Tooltip("True setelah dialog epilog benar-benar dimulai (fade-in awal selesai). Mencegah klik selama fade-in memajukan dialog lalu di-reset dari 0 oleh Start().")]
+    [SerializeField] private bool dialogueStarted = false;
+
     void Awake()
     {
         instance = this;
@@ -188,9 +191,7 @@ public class EpilogueManager : MonoBehaviour
 
         if (dialogueGroup != null)
         {
-            index = 0;
-            UpdateUI();
-            StartTypingLine();
+            StartDialogue();
         }
     }
 
@@ -226,7 +227,7 @@ public class EpilogueManager : MonoBehaviour
 
     public void OnInputReceived()
     {
-        if (isEnd)
+        if (isEnd || !dialogueStarted)
             return;
 
         // Debounce: satu klik fisik bisa memicu OnInputReceived dua kali
@@ -282,6 +283,7 @@ public class EpilogueManager : MonoBehaviour
         index = 0;
         UpdateUI();
         StartTypingLine();
+        dialogueStarted = true;
     }
 
     /// <summary>
